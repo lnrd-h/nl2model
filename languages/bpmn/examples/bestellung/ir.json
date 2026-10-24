@@ -1,0 +1,58 @@
+{
+  "models": [
+    {
+      "id": "c_bestellung",
+      "type": "Collaboration",
+      "name": "Bestellung",
+      "objects": [
+        {"id": "pool_kunde", "class": "Participant", "attributes": {"name": "Kunde", "process": "p_kunde"}},
+        {"id": "pool_shop", "class": "Participant", "attributes": {"name": "Onlineshop", "process": "p_shop"}}
+      ],
+      "relations": [
+        {"id": "m_bestellung", "type": "MessageFlow", "from": "k_bestellen", "to": "s_start", "attributes": {"name": "Bestellung"}},
+        {"id": "m_absage", "type": "MessageFlow", "from": "s_absage", "to": "k_warten", "attributes": {"name": "Absage"}},
+        {"id": "m_lieferung", "type": "MessageFlow", "from": "s_versenden", "to": "k_warten", "attributes": {"name": "Lieferung"}}
+      ]
+    },
+    {
+      "id": "p_kunde",
+      "type": "Process",
+      "name": "Bestellen",
+      "objects": [
+        {"id": "k_start", "class": "StartEvent", "attributes": {"name": "Bedarf"}},
+        {"id": "k_bestellen", "class": "UserTask", "attributes": {"name": "Ware bestellen"}},
+        {"id": "k_warten", "class": "IntermediateCatchEvent", "attributes": {"name": "Antwort erhalten", "trigger": "message"}},
+        {"id": "k_ende", "class": "EndEvent", "attributes": {"name": "Bestellung abgeschlossen"}}
+      ],
+      "relations": [
+        {"id": "kf1", "type": "SequenceFlow", "from": "k_start", "to": "k_bestellen", "attributes": {}},
+        {"id": "kf2", "type": "SequenceFlow", "from": "k_bestellen", "to": "k_warten", "attributes": {}},
+        {"id": "kf3", "type": "SequenceFlow", "from": "k_warten", "to": "k_ende", "attributes": {}}
+      ]
+    },
+    {
+      "id": "p_shop",
+      "type": "Process",
+      "name": "Bestellung bearbeiten",
+      "objects": [
+        {"id": "l_vertrieb", "class": "Lane", "attributes": {"name": "Vertrieb"}},
+        {"id": "l_lager", "class": "Lane", "attributes": {"name": "Lager"}},
+        {"id": "s_start", "class": "StartEvent", "in": "l_vertrieb", "attributes": {"name": "Bestellung eingegangen", "trigger": "message"}},
+        {"id": "s_pruefen", "class": "Task", "in": "l_vertrieb", "attributes": {"name": "Vorrat prüfen"}},
+        {"id": "s_vorraetig", "class": "ExclusiveGateway", "in": "l_vertrieb", "attributes": {"name": "Vorrätig?"}},
+        {"id": "s_absage", "class": "EndEvent", "in": "l_vertrieb", "attributes": {"name": "Absage gesendet", "trigger": "message"}},
+        {"id": "s_verpacken", "class": "ManualTask", "in": "l_lager", "attributes": {"name": "Ware verpacken"}},
+        {"id": "s_versenden", "class": "Task", "in": "l_lager", "attributes": {"name": "Ware versenden"}},
+        {"id": "s_ende", "class": "EndEvent", "in": "l_lager", "attributes": {"name": "Ware versandt"}}
+      ],
+      "relations": [
+        {"id": "sf1", "type": "SequenceFlow", "from": "s_start", "to": "s_pruefen", "attributes": {}},
+        {"id": "sf2", "type": "SequenceFlow", "from": "s_pruefen", "to": "s_vorraetig", "attributes": {}},
+        {"id": "sf3", "type": "SequenceFlow", "from": "s_vorraetig", "to": "s_absage", "attributes": {"name": "nein"}},
+        {"id": "sf4", "type": "SequenceFlow", "from": "s_vorraetig", "to": "s_verpacken", "attributes": {"name": "ja"}},
+        {"id": "sf5", "type": "SequenceFlow", "from": "s_verpacken", "to": "s_versenden", "attributes": {}},
+        {"id": "sf6", "type": "SequenceFlow", "from": "s_versenden", "to": "s_ende", "attributes": {}}
+      ]
+    }
+  ]
+}

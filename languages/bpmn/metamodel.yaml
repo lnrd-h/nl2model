@@ -1,0 +1,131 @@
+# Subset of BPMN 2.0.2 (OMG formal/2013-12-09). Clause numbers refer to that
+# specification. Not covered yet: data objects, sub-processes, boundary events.
+language: BPMN 2.0.2
+
+model_types:
+  - name: Process                      # 10.2
+    description: A sequence of activities, events and gateways performed by one participant.
+    classes: [Lane, FlowNode]
+    relations: [SequenceFlow]
+  - name: Collaboration                # 9.2
+    description: Several participants (pools) that exchange messages. Each pool may have its own Process model.
+    classes: [Participant]
+    relations: [MessageFlow]
+
+classes:
+  - name: Participant                  # 9.3.1
+    description: A pool, i.e. a party taking part in the collaboration, such as a company or a customer.
+    attributes:
+      - {name: name, type: text, required: true}
+      - {name: process, type: model_ref, target: Process, description: the Process model that runs inside this pool; leave out for a pool without visible content}
+
+  - name: Lane                         # 10.8
+    description: A sub-partition of a process, usually a role or department responsible for the elements in it.
+    attributes:
+      - {name: name, type: text, required: true}
+
+  - name: FlowNode                     # abstract in the XSD (tFlowNode)
+    abstract: true
+    containers: [Lane]
+    attributes:
+      - {name: name, type: text}
+
+  - name: Activity                     # 10.3
+    abstract: true
+    extends: FlowNode
+  - name: Task                         # 10.3.3
+    extends: Activity
+    description: A unit of work without further detail on who or what performs it.
+    attributes:
+      - {name: name, type: text, required: true}
+  - name: UserTask                     # 10.3.3
+    extends: Task
+    description: Work done by a person with the help of a software system.
+  - name: ServiceTask                  # 10.3.3
+    extends: Task
+    description: Work done automatically by a software system or service.
+  - name: ManualTask                   # 10.3.3
+    extends: Task
+    description: Work done by a person without any software system.
+
+  - name: Event                        # 10.5.1
+    abstract: true
+    extends: FlowNode
+  - name: StartEvent                   # 10.5.2, definitions 10.5.5
+    extends: Event
+    description: Where the process starts.
+    attributes:
+      - {name: trigger, type: enum, values: [none, message, timer]}
+  - name: EndEvent                     # 10.5.3
+    extends: Event
+    description: Where a path of the process ends.
+    attributes:
+      - {name: trigger, type: enum, values: [none, message]}
+  - name: IntermediateCatchEvent       # 10.5.4
+    extends: Event
+    description: The process waits until something happens, e.g. a message arrives or a time has passed.
+    attributes:
+      - {name: trigger, type: enum, values: [message, timer], required: true}
+  - name: IntermediateThrowEvent       # 10.5.4
+    extends: Event
+    description: The process signals something while it runs, e.g. sends a message.
+    attributes:
+      - {name: trigger, type: enum, values: [none, message]}
+
+  - name: Gateway                      # 10.6
+    abstract: true
+    extends: FlowNode
+  - name: ExclusiveGateway             # 10.6.2
+    extends: Gateway
+    description: Exactly one of the outgoing paths is taken (decision), or alternative paths merge.
+  - name: InclusiveGateway             # 10.6.3
+    extends: Gateway
+    description: One or more of the outgoing paths are taken.
+  - name: ParallelGateway              # 10.6.4
+    extends: Gateway
+    description: All outgoing paths are taken at the same time, or parallel paths are synchronised.
+  - name: EventBasedGateway            # 10.6.6
+    extends: Gateway
+    description: The path is chosen by whichever event happens first; followed by intermediate catch events.
+
+relations:
+  - name: SequenceFlow                 # 8.4.13
+    from: [FlowNode]
+    to: [FlowNode]
+    description: Order of the flow nodes within one process.
+    attributes:
+      - {name: name, type: text, description: label, e.g. the answer after a decision}
+      - {name: condition, type: text, description: condition on a path leaving a gateway}
+  - name: MessageFlow                  # 9.4
+    from: [Participant, Activity, Event]
+    to: [Participant, Activity, Event]
+    scope: any_model
+    description: A message sent from one participant to another. Never connects elements of the same pool.
+    attributes:
+      - {name: name, type: text, description: the message, e.g. "order"}
+
+rules:
+  - kind: degree                       # 10.5.2
+    class: StartEvent
+    relation: SequenceFlow
+    direction: in
+    max: 0
+    text: A start event has no incoming sequence flow.
+  - kind: degree                       # 10.5.3
+    class: EndEvent
+    relation: SequenceFlow
+    direction: out
+    max: 0
+    text: An end event has no outgoing sequence flow.
+  - kind: min_count                    # modelling guideline, not required by the specification
+    class: StartEvent
+    per: Process
+    min: 1
+    text: Every process has at least one start event.
+  - kind: min_count
+    class: EndEvent
+    per: Process
+    min: 1
+    text: Every process has at least one end event.
+  - kind: text
+    text: Message flows only connect elements of different pools; within a pool, use sequence flows.

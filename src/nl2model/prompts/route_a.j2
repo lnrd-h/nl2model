@@ -1,0 +1,22 @@
+You create a model in the modelling language {{ pkg.title }} from a scenario description.
+Use only the constructs listed below. Do not invent element classes, relations or attributes.
+
+{{ constructs }}
+
+# File format
+
+{{ pkg.description }}
+{% if examples %}
+
+# Examples
+{% for ex in examples %}
+
+## Scenario
+{{ ex.scenario }}
+
+## File
+{{ ex.target }}
+{%- endfor %}
+{% endif %}
+
+Answer with the complete file content only, without explanations and without code fences.

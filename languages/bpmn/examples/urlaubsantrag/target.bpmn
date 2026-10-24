@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+                  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+                  xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  id="definitions" targetNamespace="http://nl2model/bpmn">
+  <bpmn:collaboration id="p_urlaub_collaboration">
+    <bpmn:participant id="p_urlaub_pool" name="Urlaubsantrag" processRef="p_urlaub" />
+  </bpmn:collaboration>
+  <bpmn:process id="p_urlaub" name="Urlaubsantrag" isExecutable="false">
+    <bpmn:laneSet id="p_urlaub_lanes">
+      <bpmn:lane id="l_ma" name="Mitarbeiterin">
+        <bpmn:flowNodeRef>start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>antrag</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="l_vg" name="Vorgesetzter">
+        <bpmn:flowNodeRef>pruefen</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>genehmigt</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ablehnung</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ende_abgelehnt</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="l_pa" name="Personalabteilung">
+        <bpmn:flowNodeRef>eintragen</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ende_eingetragen</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="start" name="Urlaub benötigt">
+      <bpmn:outgoing>f1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="antrag" name="Urlaubsantrag stellen">
+      <bpmn:incoming>f1</bpmn:incoming>
+      <bpmn:outgoing>f2</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="pruefen" name="Antrag prüfen">
+      <bpmn:incoming>f2</bpmn:incoming>
+      <bpmn:outgoing>f3</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="genehmigt" name="Genehmigt?">
+      <bpmn:incoming>f3</bpmn:incoming>
+      <bpmn:outgoing>f4</bpmn:outgoing>
+      <bpmn:outgoing>f5</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="ablehnung" name="Ablehnung mitteilen">
+      <bpmn:incoming>f4</bpmn:incoming>
+      <bpmn:outgoing>f6</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="ende_abgelehnt" name="Antrag abgelehnt">
+      <bpmn:incoming>f6</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:userTask id="eintragen" name="Urlaub eintragen">
+      <bpmn:incoming>f5</bpmn:incoming>
+      <bpmn:outgoing>f7</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="ende_eingetragen" name="Urlaub eingetragen">
+      <bpmn:incoming>f7</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="f1" sourceRef="start" targetRef="antrag" />
+    <bpmn:sequenceFlow id="f2" sourceRef="antrag" targetRef="pruefen" />
+    <bpmn:sequenceFlow id="f3" sourceRef="pruefen" targetRef="genehmigt" />
+    <bpmn:sequenceFlow id="f4" name="nein" sourceRef="genehmigt" targetRef="ablehnung" />
+    <bpmn:sequenceFlow id="f5" name="ja" sourceRef="genehmigt" targetRef="eintragen" />
+    <bpmn:sequenceFlow id="f6" sourceRef="ablehnung" targetRef="ende_abgelehnt" />
+    <bpmn:sequenceFlow id="f7" sourceRef="eintragen" targetRef="ende_eingetragen" />
+  </bpmn:process>
+</bpmn:definitions>

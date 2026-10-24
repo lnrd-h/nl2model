@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BPMN Viewer</title>
+  <link rel="stylesheet" href="https://unpkg.com/bpmn-js@17.11.1/dist/assets/bpmn-js.css">
+  <style>
+    html, body { margin: 0; height: 100%; font-family: system-ui, sans-serif; background: #fff; }
+    header { padding: 8px 12px; border-bottom: 1px solid #ddd; font-size: 14px; }
+    #canvas { position: absolute; top: 40px; bottom: 0; left: 0; right: 0; }
+    #error { color: #b00020; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <header><span id="name"></span> <span id="error"></span></header>
+  <div id="canvas"></div>
+  <script src="https://unpkg.com/bpmn-js@17.11.1/dist/bpmn-navigated-viewer.production.min.js"></script>
+  <script>
+    const file = new URLSearchParams(location.search).get('file');
+    document.getElementById('name').textContent = file || 'kein ?file= angegeben';
+    const viewer = new BpmnJS({ container: '#canvas' });
+    if (file) {
+      fetch(file).then(r => r.text()).then(async xml => {
+        const { warnings } = await viewer.importXML(xml);
+        viewer.get('canvas').zoom('fit-viewport');
+        if (warnings.length) document.getElementById('error').textContent = warnings.length + ' Warnungen: ' + warnings.map(w => w.message).join('; ');
+      }).catch(err => { document.getElementById('error').textContent = String(err); });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+"""Well-formedness check and layout step, both configured in tool.yaml."""
+
+from __future__ import annotations
+
+import subprocess
+import tempfile
+from functools import lru_cache
+from pathlib import Path
+
+import xmlschema
+
+from .package import LanguagePackage
+
+
+@lru_cache(maxsize=8)
+def _xsd(path: str) -> xmlschema.XMLSchema:
+    return xmlschema.XMLSchema(path)
+
+
+def check_wellformed(pkg: LanguagePackage, text: str) -> list[str]:
+    """Problems found by the package's checker; empty means well-formed."""
+    check = pkg.tool.get("check") or {"kind": "none"}
+    kind = check.get("kind")
+    if kind == "none":
+        return []
+    if kind == "xsd":
+        schema = _xsd(str(pkg.path(check["schema"])))
+        try:
+            errors = list(schema.iter_errors(text))
+        except Exception as exc:  # not even parseable XML
+            return [f"not well-formed XML: {exc}"]
+        return [f"{e.path or '/'}: {e.reason}" for e in errors]
+    if kind == "command":
+        proc, _ = _run_on_file(pkg, list(check["command"]), text)
+        return [] if proc.returncode == 0 else [line for line in (proc.stdout + proc.stderr).splitlines() if line.strip()]
+    raise ValueError(f"unknown check kind {kind!r}")
+
+
+def apply_layout(pkg: LanguagePackage, text: str) -> str:
+    layout = pkg.tool.get("layout") or {"kind": "none"}
+    if layout.get("kind", "command") == "none":
+        return text
+    proc, output = _run_on_file(pkg, list(layout["command"]), text)
+    if proc.returncode != 0 or output is None:
+        raise RuntimeError(f"layout failed: {(proc.stdout + proc.stderr).strip()}")
+    return output
+
+
+def _run_on_file(pkg: LanguagePackage, command: list[str], text: str):
+    with tempfile.TemporaryDirectory() as tmp:
+        src = Path(tmp) / f"in{pkg.file_extension}"
+        dst = Path(tmp) / f"out{pkg.file_extension}"
+        src.write_text(text, encoding="utf-8")
+        args = [a.format(input=src, output=dst) for a in command]
+        proc = subprocess.run(args, cwd=pkg.root, capture_output=True, text=True, encoding="utf-8")
+        return proc, dst.read_text(encoding="utf-8") if dst.exists() else None

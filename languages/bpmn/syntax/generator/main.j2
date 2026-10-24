@@ -1,0 +1,74 @@
+{% set element = {
+  "Task": "task", "UserTask": "userTask", "ServiceTask": "serviceTask", "ManualTask": "manualTask",
+  "StartEvent": "startEvent", "EndEvent": "endEvent",
+  "IntermediateCatchEvent": "intermediateCatchEvent", "IntermediateThrowEvent": "intermediateThrowEvent",
+  "ExclusiveGateway": "exclusiveGateway", "InclusiveGateway": "inclusiveGateway",
+  "ParallelGateway": "parallelGateway", "EventBasedGateway": "eventBasedGateway",
+} %}
+{% set definition = {"message": "messageEventDefinition", "timer": "timerEventDefinition"} %}
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+                  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+                  xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  id="definitions" targetNamespace="{{ tool.target_namespace }}">
+{% if not v.models_of("Collaboration") %}
+{# lanes are only shown inside a pool, so a process with lanes gets one #}
+{% for p in v.models_of("Process") if v.objects(p, "Lane") %}
+  <bpmn:collaboration id="{{ (p.id ~ '_collaboration') | ncname }}">
+    <bpmn:participant id="{{ (p.id ~ '_pool') | ncname }}" name="{{ p.name | e }}" processRef="{{ p.id | ncname }}" />
+  </bpmn:collaboration>
+{% endfor %}
+{% endif %}
+{% for c in v.models_of("Collaboration") %}
+  <bpmn:collaboration id="{{ c.id | ncname }}">
+{% for p in v.objects(c, "Participant") %}
+    <bpmn:participant id="{{ p.id | ncname }}" name="{{ p.attributes.name | e }}"{% if p.attributes.process %} processRef="{{ p.attributes.process | ncname }}"{% endif %} />
+{% endfor %}
+{% for f in v.relations(c, "MessageFlow") %}
+    <bpmn:messageFlow id="{{ f.id | ncname }}"{% if f.attributes.name %} name="{{ f.attributes.name | e }}"{% endif %} sourceRef="{{ f.from | ncname }}" targetRef="{{ f.to | ncname }}" />
+{% endfor %}
+  </bpmn:collaboration>
+{% endfor %}
+{% for p in v.models_of("Process") %}
+  <bpmn:process id="{{ p.id | ncname }}" name="{{ p.name | e }}" isExecutable="false">
+{% set lanes = v.objects(p, "Lane") %}
+{% if lanes %}
+    <bpmn:laneSet id="{{ (p.id ~ '_lanes') | ncname }}">
+{% for lane in lanes %}
+      <bpmn:lane id="{{ lane.id | ncname }}" name="{{ lane.attributes.name | e }}">
+{% for n in v.children(lane) %}
+        <bpmn:flowNodeRef>{{ n.id | ncname }}</bpmn:flowNodeRef>
+{% endfor %}
+      </bpmn:lane>
+{% endfor %}
+    </bpmn:laneSet>
+{% endif %}
+{% for n in v.objects(p, "FlowNode") %}
+{% set tag = element[n["class"]] %}
+{% set trigger = n.attributes.get("trigger", "none") %}
+    <bpmn:{{ tag }} id="{{ n.id | ncname }}"{% if n.attributes.name %} name="{{ n.attributes.name | e }}"{% endif %}>
+{% for f in v.incoming(n, "SequenceFlow") %}
+      <bpmn:incoming>{{ f.id | ncname }}</bpmn:incoming>
+{% endfor %}
+{% for f in v.outgoing(n, "SequenceFlow") %}
+      <bpmn:outgoing>{{ f.id | ncname }}</bpmn:outgoing>
+{% endfor %}
+{% if trigger in definition %}
+      <bpmn:{{ definition[trigger] }} id="{{ (n.id ~ '_def') | ncname }}" />
+{% endif %}
+    </bpmn:{{ tag }}>
+{% endfor %}
+{% for f in v.relations(p, "SequenceFlow") %}
+{% if f.attributes.condition %}
+    <bpmn:sequenceFlow id="{{ f.id | ncname }}"{% if f.attributes.name %} name="{{ f.attributes.name | e }}"{% endif %} sourceRef="{{ f.from | ncname }}" targetRef="{{ f.to | ncname }}">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">{{ f.attributes.condition | e }}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+{% else %}
+    <bpmn:sequenceFlow id="{{ f.id | ncname }}"{% if f.attributes.name %} name="{{ f.attributes.name | e }}"{% endif %} sourceRef="{{ f.from | ncname }}" targetRef="{{ f.to | ncname }}" />
+{% endif %}
+{% endfor %}
+  </bpmn:process>
+{% endfor %}
+</bpmn:definitions>

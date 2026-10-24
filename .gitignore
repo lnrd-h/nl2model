@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Node, per language package (bpmn-auto-layout and the like)
+node_modules/
+
+# Run output and credentials
+runs/
+.env
+.env.*
+!.env.example
+
+Thumbs.db
+desktop.ini
+.DS_Store

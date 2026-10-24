@@ -1,0 +1,31 @@
+{
+  "models": [
+    {
+      "id": "p_urlaub",
+      "type": "Process",
+      "name": "Urlaubsantrag",
+      "objects": [
+        {"id": "l_ma", "class": "Lane", "attributes": {"name": "Mitarbeiterin"}},
+        {"id": "l_vg", "class": "Lane", "attributes": {"name": "Vorgesetzter"}},
+        {"id": "l_pa", "class": "Lane", "attributes": {"name": "Personalabteilung"}},
+        {"id": "start", "class": "StartEvent", "in": "l_ma", "attributes": {"name": "Urlaub benötigt"}},
+        {"id": "antrag", "class": "UserTask", "in": "l_ma", "attributes": {"name": "Urlaubsantrag stellen"}},
+        {"id": "pruefen", "class": "UserTask", "in": "l_vg", "attributes": {"name": "Antrag prüfen"}},
+        {"id": "genehmigt", "class": "ExclusiveGateway", "in": "l_vg", "attributes": {"name": "Genehmigt?"}},
+        {"id": "ablehnung", "class": "Task", "in": "l_vg", "attributes": {"name": "Ablehnung mitteilen"}},
+        {"id": "ende_abgelehnt", "class": "EndEvent", "in": "l_vg", "attributes": {"name": "Antrag abgelehnt"}},
+        {"id": "eintragen", "class": "UserTask", "in": "l_pa", "attributes": {"name": "Urlaub eintragen"}},
+        {"id": "ende_eingetragen", "class": "EndEvent", "in": "l_pa", "attributes": {"name": "Urlaub eingetragen"}}
+      ],
+      "relations": [
+        {"id": "f1", "type": "SequenceFlow", "from": "start", "to": "antrag", "attributes": {}},
+        {"id": "f2", "type": "SequenceFlow", "from": "antrag", "to": "pruefen", "attributes": {}},
+        {"id": "f3", "type": "SequenceFlow", "from": "pruefen", "to": "genehmigt", "attributes": {}},
+        {"id": "f4", "type": "SequenceFlow", "from": "genehmigt", "to": "ablehnung", "attributes": {"name": "nein"}},
+        {"id": "f5", "type": "SequenceFlow", "from": "genehmigt", "to": "eintragen", "attributes": {"name": "ja"}},
+        {"id": "f6", "type": "SequenceFlow", "from": "ablehnung", "to": "ende_abgelehnt", "attributes": {}},
+        {"id": "f7", "type": "SequenceFlow", "from": "eintragen", "to": "ende_eingetragen", "attributes": {}}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+                  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+                  xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  id="definitions" targetNamespace="http://nl2model/bpmn">
+  <bpmn:collaboration id="c_bestellung">
+    <bpmn:participant id="pool_kunde" name="Kunde" processRef="p_kunde" />
+    <bpmn:participant id="pool_shop" name="Onlineshop" processRef="p_shop" />
+    <bpmn:messageFlow id="m_bestellung" name="Bestellung" sourceRef="k_bestellen" targetRef="s_start" />
+    <bpmn:messageFlow id="m_absage" name="Absage" sourceRef="s_absage" targetRef="k_warten" />
+    <bpmn:messageFlow id="m_lieferung" name="Lieferung" sourceRef="s_versenden" targetRef="k_warten" />
+  </bpmn:collaboration>
+  <bpmn:process id="p_kunde" name="Bestellen" isExecutable="false">
+    <bpmn:startEvent id="k_start" name="Bedarf">
+      <bpmn:outgoing>kf1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="k_bestellen" name="Ware bestellen">
+      <bpmn:incoming>kf1</bpmn:incoming>
+      <bpmn:outgoing>kf2</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:intermediateCatchEvent id="k_warten" name="Antwort erhalten">
+      <bpmn:incoming>kf2</bpmn:incoming>
+      <bpmn:outgoing>kf3</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="k_warten_def" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:endEvent id="k_ende" name="Bestellung abgeschlossen">
+      <bpmn:incoming>kf3</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="kf1" sourceRef="k_start" targetRef="k_bestellen" />
+    <bpmn:sequenceFlow id="kf2" sourceRef="k_bestellen" targetRef="k_warten" />
+    <bpmn:sequenceFlow id="kf3" sourceRef="k_warten" targetRef="k_ende" />
+  </bpmn:process>
+  <bpmn:process id="p_shop" name="Bestellung bearbeiten" isExecutable="false">
+    <bpmn:laneSet id="p_shop_lanes">
+      <bpmn:lane id="l_vertrieb" name="Vertrieb">
+        <bpmn:flowNodeRef>s_start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>s_pruefen</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>s_vorraetig</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>s_absage</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="l_lager" name="Lager">
+        <bpmn:flowNodeRef>s_verpacken</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>s_versenden</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>s_ende</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="s_start" name="Bestellung eingegangen">
+      <bpmn:outgoing>sf1</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="s_start_def" />
+    </bpmn:startEvent>
+    <bpmn:task id="s_pruefen" name="Vorrat prüfen">
+      <bpmn:incoming>sf1</bpmn:incoming>
+      <bpmn:outgoing>sf2</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="s_vorraetig" name="Vorrätig?">
+      <bpmn:incoming>sf2</bpmn:incoming>
+      <bpmn:outgoing>sf3</bpmn:outgoing>
+      <bpmn:outgoing>sf4</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="s_absage" name="Absage gesendet">
+      <bpmn:incoming>sf3</bpmn:incoming>
+      <bpmn:messageEventDefinition id="s_absage_def" />
+    </bpmn:endEvent>
+    <bpmn:manualTask id="s_verpacken" name="Ware verpacken">
+      <bpmn:incoming>sf4</bpmn:incoming>
+      <bpmn:outgoing>sf5</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:task id="s_versenden" name="Ware versenden">
+      <bpmn:incoming>sf5</bpmn:incoming>
+      <bpmn:outgoing>sf6</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="s_ende" name="Ware versandt">
+      <bpmn:incoming>sf6</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="sf1" sourceRef="s_start" targetRef="s_pruefen" />
+    <bpmn:sequenceFlow id="sf2" sourceRef="s_pruefen" targetRef="s_vorraetig" />
+    <bpmn:sequenceFlow id="sf3" name="nein" sourceRef="s_vorraetig" targetRef="s_absage" />
+    <bpmn:sequenceFlow id="sf4" name="ja" sourceRef="s_vorraetig" targetRef="s_verpacken" />
+    <bpmn:sequenceFlow id="sf5" sourceRef="s_verpacken" targetRef="s_versenden" />
+    <bpmn:sequenceFlow id="sf6" sourceRef="s_versenden" targetRef="s_ende" />
+  </bpmn:process>
+</bpmn:definitions>

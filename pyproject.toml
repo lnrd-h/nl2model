@@ -1,0 +1,23 @@
+[project]
+name = "nl2model"
+version = "0.1.0"
+description = "Language-independent LLM-based model generation from natural language (prototype)"
+authors = [
+    { name = "Lennard", email = "175160015+lennard-h@users.noreply.github.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "jinja2>=3.1.6",
+    "jsonschema>=4.26.0",
+    "pyyaml>=6.0.3",
+    "xmlschema>=4.3.2",
+]
+
+[build-system]
+requires = ["uv_build>=0.12.16,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+]

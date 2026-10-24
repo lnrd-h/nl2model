@@ -1,0 +1,12 @@
+check:
+  kind: xsd
+  schema: checks/xsd/BPMN20.xsd
+
+layout:
+  command: [node, layout/layout.mjs, "{input}", "{output}"]
+
+import_check:
+  - Camunda Modeler
+  - bpmn.io demo (demo.bpmn.io)
+
+target_namespace: http://nl2model/bpmn

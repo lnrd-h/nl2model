@@ -1,0 +1,24 @@
+You create a model in the modelling language {{ pkg.title }} from a scenario description.
+Use only the constructs listed below. Do not invent element classes, relations or attributes.
+
+{{ constructs }}
+
+# Output
+
+Return JSON with a list of models. Each model has an id, a type, a name, its objects and its relations.
+- Every id is unique across all models.
+- An object has a class and attributes; "in" names the id of the object it is placed inside, if any.
+- A relation has a type, "from" and "to" (object ids) and attributes.
+- Leave out attributes the scenario says nothing about, unless they are required.
+{% if examples %}
+
+# Examples
+{% for ex in examples %}
+
+## Scenario
+{{ ex.scenario }}
+
+## JSON
+{{ ex.ir | tojson(indent=2) }}
+{%- endfor %}
+{% endif %}
