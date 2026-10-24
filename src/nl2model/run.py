@@ -1,0 +1,143 @@
+"""One generation run: prompt, LLM, checks, repair loop, layout, protocol."""
+
+from __future__ import annotations
+
+import json
+import re
+import time
+from dataclasses import asdict, dataclass, field
+from datetime import datetime
+from pathlib import Path
+
+import jsonschema
+
+from .checks import apply_layout, check_wellformed
+from .generate import generate
+from .ir import validate_ir
+from .llm import Reply, complete
+from .package import LanguagePackage
+from .prompt import system_prompt
+from .schema import ir_schema
+
+MAX_REPAIRS = 5
+
+REPAIR = (
+    "The output has the following problems:\n{problems}\n\n"
+    "Return the complete corrected output. Keep everything else unchanged."
+)
+
+
+@dataclass
+class Round:
+    number: int
+    reply: str
+    usage: dict
+    seconds: float
+    stop_reason: str | None
+    problems: list[str] = field(default_factory=list)
+
+
+@dataclass
+class RunResult:
+    status: str  # ok, failed, aborted
+    reason: str = ""
+    rounds: list[Round] = field(default_factory=list)
+    output: str | None = None
+    seconds: float = 0.0
+
+
+def _strip_fences(text: str) -> str:
+    m = re.match(r"^\s*```[a-zA-Z]*\n(.*)\n```\s*$", text, re.S)
+    return m.group(1) if m else text.strip() + "\n"
+
+
+def _problems_b(pkg: LanguagePackage, schema: dict, reply: Reply) -> tuple[list[str], dict | None]:
+    try:
+        ir = reply.json()
+    except ValueError as exc:
+        return [f"not valid JSON: {exc}"], None
+    errors = [f"{'/'.join(map(str, e.path)) or '/'}: {e.message}" for e in jsonschema.Draft202012Validator(schema).iter_errors(ir)]
+    if errors:
+        return errors, ir
+    return [str(i) for i in validate_ir(ir, pkg.metamodel)], ir
+
+
+def run(pkg: LanguagePackage, model_name: str, model: dict, scenario: str, route: str,
+        max_repairs: int = MAX_REPAIRS) -> tuple[RunResult, str]:
+    system = system_prompt(pkg, route)
+    schema = ir_schema(pkg.metamodel) if route == "B" else None
+    messages = [{"role": "user", "content": scenario}]
+    result = RunResult(status="failed")
+    start = time.monotonic()
+
+    for number in range(max_repairs + 1):
+        reply = complete(model, system, messages, schema)
+        rnd = Round(number, reply.text, reply.usage, reply.seconds, reply.stop_reason)
+        result.rounds.append(rnd)
+
+        if route == "B":
+            rnd.problems, ir = _problems_b(pkg, schema, reply)
+            if not rnd.problems:
+                text = generate(pkg, ir)
+                bad = check_wellformed(pkg, text)
+                if bad:
+                    # deterministic step failed: a repair round would give the same result
+                    result.status, result.reason = "aborted", "generated file not well-formed: " + "; ".join(bad[:5])
+                    break
+        else:
+            text = _strip_fences(reply.text)
+            rnd.problems = check_wellformed(pkg, text)
+
+        if not rnd.problems:
+            try:
+                text = apply_layout(pkg, text)
+            except RuntimeError as exc:
+                result.status, result.reason = "aborted", str(exc)
+                break
+            bad = check_wellformed(pkg, text)
+            if bad:
+                result.status, result.reason = "aborted", "laid-out file not well-formed: " + "; ".join(bad[:5])
+                break
+            result.status, result.output = "ok", text
+            break
+
+        messages += [
+            {"role": "assistant", "content": reply.text},
+            {"role": "user", "content": REPAIR.format(problems="\n".join(f"- {p}" for p in rnd.problems[:30]))},
+        ]
+    else:
+        result.reason = f"still invalid after {max_repairs} repair rounds"
+
+    result.seconds = round(time.monotonic() - start, 2)
+    return result, system
+
+
+def write_protocol(base: Path, pkg: LanguagePackage, model_name: str, model: dict, route: str,
+                   scenario: str, system: str, result: RunResult) -> Path:
+    stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
+    folder = base / f"{stamp}_{pkg.name}_{route}_{model_name}"
+    folder.mkdir(parents=True, exist_ok=True)
+    totals = {}
+    for r in result.rounds:
+        for k, v in r.usage.items():
+            if isinstance(v, (int, float)):
+                totals[k] = round(totals.get(k, 0) + v, 6)
+    protocol = {
+        "package": {"name": pkg.name, "version": pkg.version},
+        "route": route,
+        "model": {"name": model_name, **model},
+        "max_repairs": MAX_REPAIRS,
+        "scenario": scenario,
+        "status": result.status,
+        "reason": result.reason,
+        "llm_calls": len(result.rounds),
+        "repair_rounds": max(len(result.rounds) - 1, 0),
+        "seconds": result.seconds,
+        "usage_total": totals,
+        "rounds": [asdict(r) for r in result.rounds],
+    }
+    (folder / "run.json").write_text(json.dumps(protocol, indent=2, ensure_ascii=False), encoding="utf-8")
+    (folder / "system_prompt.txt").write_text(system, encoding="utf-8")
+    if result.output:
+        (folder / f"model{pkg.file_extension}").write_text(result.output, encoding="utf-8")
+    return folder

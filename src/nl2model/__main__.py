@@ -35,8 +35,32 @@ def main(argv=None) -> int:
     p.add_argument("-o", "--output", type=Path)
     p.add_argument("--no-layout", action="store_true")
 
+    p = sub.add_parser("run", help="generate a model from a scenario with an LLM")
+    p.add_argument("package", type=Path)
+    p.add_argument("scenario", type=Path, help="text file with the scenario description")
+    p.add_argument("--route", choices=["A", "B"], default="B")
+    p.add_argument("--model", default="glm", help="entry in models.yaml")
+    p.add_argument("--models", type=Path, default=Path("models.yaml"))
+    p.add_argument("--env-file", type=Path, default=Path(".env"))
+    p.add_argument("--runs", type=Path, default=Path("runs"))
+
     args = parser.parse_args(argv)
     sys.stdout.reconfigure(encoding="utf-8")
+
+    if args.cmd == "run":
+        from .llm import load_env, load_models
+        from .run import run, write_protocol
+
+        load_env(args.env_file)
+        model = load_models(args.models)[args.model]
+        pkg = load_package(args.package)
+        scenario = args.scenario.read_text(encoding="utf-8").strip()
+        result, system = run(pkg, args.model, model, scenario, args.route)
+        folder = write_protocol(args.runs, pkg, args.model, model, args.route, scenario, system, result)
+        print(f"{result.status} after {len(result.rounds)} call(s), {result.seconds} s: {folder}")
+        if result.reason:
+            print(result.reason)
+        return 0 if result.status == "ok" else 1
 
     if args.cmd == "check":
         report = check_package(args.package)

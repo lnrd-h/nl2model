@@ -1,0 +1,14 @@
+# Model configurations, chosen 20.10.2026.
+glm:
+  provider: openrouter
+  model: z-ai/glm-5.3-flash
+  temperature: 0.2
+  reasoning_effort: medium
+  max_tokens: 32000
+  routing: {only: [near-ai], quantizations: [fp8], allow_fallbacks: false, require_parameters: true}
+
+sonnet:
+  provider: anthropic
+  model: claude-sonnet-5-5
+  effort: medium
+  max_tokens: 32000
