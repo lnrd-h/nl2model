@@ -1,0 +1,77 @@
+# Spellings of the 4EM Modelling Toolkit 2.6 library, taken from its export
+# (models.adl, Kolev et al. 2026 dataset). The TYPE line must match exactly.
+spellings:
+  GoalsModel: Goal Model
+  ConceptsModel: Concepts Model
+  BusinessProcessModel: Business Process Model
+  ActorsResourcesModel: Actors and Resources Model
+  TechnicalComponentsModel: Technical Components and Requirements Model
+  ProductServiceModel: Product-Service-Model
+
+  Goal: Goal
+  Problem: Problem
+  Cause: Cause
+  Constraint: Constraint
+  Opportunity: Opportunity
+  GoalAnd: AND
+  GoalOr: AND/OR
+  Concept: Concept
+  ConceptAttribute: Attribute
+  Process: Process
+  ExternalProcess: External Process
+  InformationSet: Information Set
+  AndSplit: Split (AND)
+  AndJoin: Join (AND)
+  OrSplit: Split (OR)
+  Individual: Individual
+  OrganizationalUnit: Organizational Unit
+  Role: Role
+  Resource: Resource
+  Requirement: IS Requirement
+  TechnicalComponent: IS Technical Component
+  TechAnd: AND
+  TechOr: OR
+  Product: Unspecific/Product/Service
+  ProductComponent: Component
+  Feature: Feature
+  ComposedOf: PartOF (AND)
+
+# value of the Type attribute of 4EM_Relation; empty where the export leaves it empty
+relation_labels:
+  Supports: Supports
+  Hinders: Hinders
+  Contradicts: Contradicts
+  Causes: Causes
+  Refines: ""
+  Requires: requires
+  HasFeature: ""
+  HasAttribute: ""
+  Flow: ""
+  Input: Input
+  Output: Output
+  Plays: plays
+  WorksIn: works in
+  BelongsTo: belongs to
+  PartOf: ""
+  ResponsibleFor: responsible for
+  RelatedTo: ""
+
+# the export is a Windows single-byte code page, not UTF-8 (0xF6 for "ö")
+encoding: cp1252
+
+model_version: 4EM current
+adl_version: "4.0"
+
+# no public schema for ADL, so the package brings its own checker and reader
+check:
+  kind: command
+  command: [python, checks/adl.py, check, "{input}"]
+
+reader:
+  command: [python, checks/adl.py, read, "{input}"]
+
+layout:
+  command: [python, checks/adl.py, layout, "{input}", "{output}"]
+
+import_check:
+  - 4EM Modelling Toolkit 2.6 (ADOxx), import by hand

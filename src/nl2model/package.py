@@ -40,6 +40,13 @@ class LanguagePackage:
     examples: list[Example] = field(default_factory=list)
 
     @property
+    def encoding(self) -> str:
+        return self.tool.get("encoding", "utf-8")
+
+    def write_target(self, path: Path, text: str) -> None:
+        Path(path).write_text(text, encoding=self.encoding, errors="replace")
+
+    @property
     def generator_dir(self) -> Path:
         return self.root / "syntax" / "generator"
 
@@ -47,7 +54,7 @@ class LanguagePackage:
         return self.root / relative
 
 
-def _load_examples(root: Path, ext: str) -> list[Example]:
+def _load_examples(root: Path, ext: str, encoding: str) -> list[Example]:
     examples = []
     base = root / "examples"
     if not base.is_dir():
@@ -61,7 +68,7 @@ def _load_examples(root: Path, ext: str) -> list[Example]:
                 name=case.name,
                 scenario=scenario.strip(),
                 ir=json.loads(ir_path.read_text(encoding="utf-8")) if ir_path.exists() else None,
-                target=target_path.read_text(encoding="utf-8") if target_path.exists() else None,
+                target=target_path.read_text(encoding=encoding) if target_path.exists() else None,
                 target_path=target_path if target_path.exists() else None,
             )
         )
@@ -103,5 +110,5 @@ def load_package(root: Path) -> LanguagePackage:
         metamodel=metamodel,
         tool=tool or {},
         description=description,
-        examples=_load_examples(root, ext),
+        examples=_load_examples(root, ext, (tool or {}).get("encoding", "utf-8")),
     )

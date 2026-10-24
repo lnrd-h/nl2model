@@ -6,7 +6,7 @@ from dataclasses import dataclass, field
 
 import jsonschema
 
-from .checks import apply_layout, check_wellformed
+from .checks import apply_layout, check_wellformed, read_back
 from .generate import generate
 from .ir import validate_ir
 from .package import LanguagePackage, load_package
@@ -68,6 +68,11 @@ def _check_example(pkg: LanguagePackage, ex, schema: dict, report: Report) -> No
     if ex.target is not None:
         problems = check_wellformed(pkg, ex.target)
         report.add(f"{name}: target file well-formed", not problems, "; ".join(problems[:3]))
+        if not problems and pkg.tool.get("reader"):
+            ir, problems = read_back(pkg, ex.target)
+            if ir is not None:
+                problems = [str(i) for i in validate_ir(ir, pkg.metamodel)]
+            report.add(f"{name}: target file read back, valid against metamodel", not problems, "; ".join(problems[:3]))
     if "B" not in pkg.routes:
         return
     if ex.ir is None:

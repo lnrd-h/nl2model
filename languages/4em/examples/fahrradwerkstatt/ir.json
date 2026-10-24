@@ -1,0 +1,64 @@
+{
+  "models": [
+    {
+      "id": "gm",
+      "type": "GoalsModel",
+      "name": "Ziele Fahrradwerkstatt",
+      "objects": [
+        {"id": "g_stamm", "class": "Goal", "attributes": {"name": "Mehr Stammkunden gewinnen", "priority": "High"}},
+        {"id": "g_schnell", "class": "Goal", "attributes": {"name": "Reparaturen schneller abschließen"}},
+        {"id": "g_zufrieden", "class": "Goal", "attributes": {"name": "Kundenzufriedenheit erhöhen"}},
+        {"id": "g_and", "class": "GoalAnd", "attributes": {}},
+        {"id": "p_liefer", "class": "Problem", "attributes": {"name": "Lange Lieferzeit für Ersatzteile"}},
+        {"id": "c_haendler", "class": "Cause", "attributes": {"name": "Bestellung bei nur einem Großhändler"}}
+      ],
+      "relations": [
+        {"id": "gr1", "type": "Refines", "from": "g_schnell", "to": "g_and", "attributes": {}},
+        {"id": "gr2", "type": "Refines", "from": "g_zufrieden", "to": "g_and", "attributes": {}},
+        {"id": "gr3", "type": "Refines", "from": "g_and", "to": "g_stamm", "attributes": {}},
+        {"id": "gr4", "type": "Hinders", "from": "p_liefer", "to": "g_schnell", "attributes": {}},
+        {"id": "gr5", "type": "Causes", "from": "c_haendler", "to": "p_liefer", "attributes": {}}
+      ]
+    },
+    {
+      "id": "arm",
+      "type": "ActorsResourcesModel",
+      "name": "Akteure Fahrradwerkstatt",
+      "objects": [
+        {"id": "ou_werkstatt", "class": "OrganizationalUnit", "attributes": {"name": "Werkstatt"}},
+        {"id": "r_leiter", "class": "Role", "attributes": {"name": "Werkstattleiter"}},
+        {"id": "r_mechaniker", "class": "Role", "attributes": {"name": "Mechaniker", "description": "zwei Personen"}},
+        {"id": "i_brandt", "class": "Individual", "attributes": {"name": "Herr Brandt"}},
+        {"id": "res_buehne", "class": "Resource", "attributes": {"name": "Hebebühne für E-Bikes"}}
+      ],
+      "relations": [
+        {"id": "ar1", "type": "WorksIn", "from": "r_leiter", "to": "ou_werkstatt", "attributes": {}},
+        {"id": "ar2", "type": "WorksIn", "from": "r_mechaniker", "to": "ou_werkstatt", "attributes": {}},
+        {"id": "ar3", "type": "Plays", "from": "i_brandt", "to": "r_leiter", "attributes": {}},
+        {"id": "ar4", "type": "BelongsTo", "from": "res_buehne", "to": "ou_werkstatt", "attributes": {}}
+      ]
+    },
+    {
+      "id": "bpm",
+      "type": "BusinessProcessModel",
+      "name": "Reparatur",
+      "objects": [
+        {"id": "ep_kunde", "class": "ExternalProcess", "attributes": {"name": "Rad abgeben"}},
+        {"id": "is_rad", "class": "InformationSet", "attributes": {"name": "Abgegebenes Rad"}},
+        {"id": "p_auftrag", "class": "Process", "attributes": {"name": "Reparaturauftrag erstellen"}},
+        {"id": "is_auftrag", "class": "InformationSet", "attributes": {"name": "Reparaturauftrag"}},
+        {"id": "p_reparieren", "class": "Process", "attributes": {"name": "Rad reparieren"}},
+        {"id": "is_bericht", "class": "InformationSet", "attributes": {"name": "Arbeitsbericht"}},
+        {"id": "p_rechnung", "class": "Process", "attributes": {"name": "Rechnung erstellen"}}
+      ],
+      "relations": [
+        {"id": "br1", "type": "Output", "from": "ep_kunde", "to": "is_rad", "attributes": {}},
+        {"id": "br2", "type": "Input", "from": "is_rad", "to": "p_auftrag", "attributes": {}},
+        {"id": "br3", "type": "Output", "from": "p_auftrag", "to": "is_auftrag", "attributes": {}},
+        {"id": "br4", "type": "Input", "from": "is_auftrag", "to": "p_reparieren", "attributes": {}},
+        {"id": "br5", "type": "Output", "from": "p_reparieren", "to": "is_bericht", "attributes": {}},
+        {"id": "br6", "type": "Input", "from": "is_bericht", "to": "p_rechnung", "attributes": {}}
+      ]
+    }
+  ]
+}

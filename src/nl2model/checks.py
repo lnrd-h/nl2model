@@ -1,8 +1,10 @@
-"""Well-formedness check and layout step, both configured in tool.yaml."""
+"""Well-formedness check, reader and layout step, all configured in tool.yaml."""
 
 from __future__ import annotations
 
+import json
 import subprocess
+import sys
 import tempfile
 from functools import lru_cache
 from pathlib import Path
@@ -36,6 +38,17 @@ def check_wellformed(pkg: LanguagePackage, text: str) -> list[str]:
     raise ValueError(f"unknown check kind {kind!r}")
 
 
+def read_back(pkg: LanguagePackage, text: str) -> tuple[dict | None, list[str]]:
+    """Target file back to the intermediate representation, via the package's reader."""
+    reader = pkg.tool.get("reader")
+    if not reader:
+        return None, []
+    proc, _ = _run_on_file(pkg, list(reader["command"]), text)
+    if proc.returncode != 0:
+        return None, [line for line in (proc.stdout + proc.stderr).splitlines() if line.strip()] or ["file could not be read"]
+    return json.loads(proc.stdout), []
+
+
 def apply_layout(pkg: LanguagePackage, text: str) -> str:
     layout = pkg.tool.get("layout") or {"kind": "none"}
     if layout.get("kind", "command") == "none":
@@ -52,5 +65,7 @@ def _run_on_file(pkg: LanguagePackage, command: list[str], text: str):
         dst = Path(tmp) / f"out{pkg.file_extension}"
         src.write_text(text, encoding="utf-8")
         args = [a.format(input=src, output=dst) for a in command]
+        if args[0] == "python":
+            args[0] = sys.executable
         proc = subprocess.run(args, cwd=pkg.root, capture_output=True, text=True, encoding="utf-8")
         return proc, dst.read_text(encoding="utf-8") if dst.exists() else None

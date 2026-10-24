@@ -1,0 +1,8 @@
+name: 4em
+title: 4EM (For Enterprise Modeling)
+version: 0.1.0
+file_extension: .adl
+routes: [A, B]
+sources:
+  - Sandkuhl, Stirna, Persson, Wißotzki 2014, Enterprise Modeling, Springer (4EM method)
+  - 4EM Modelling Toolkit 2.6 on ADOxx, export models.adl in the dataset of Kolev et al. 2026 (Zenodo 10.5281/zenodo.17195451, CC BY 4.0)

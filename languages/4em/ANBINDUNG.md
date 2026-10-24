@@ -1,0 +1,25 @@
+# Anbindung 4EM
+
+Protokoll nach dem Anbindungsverfahren (Schritte 1 bis 8). Eine Zeitangabe je Schritt fehlt, weil mehrere Schritte zusammen liefen; belastbar sind Zeilen,
+Abnahmedurchläufe und Änderungen an Kern und Format. Zeilen ohne Leer- und
+Kommentarzeilen, Stand nach dem Arbeitsgang.
+
+| Datum | Schritt | Zeilen je Bestandteil | Abnahme | Änderung am Kern | Änderung am Format | Bemerkung |
+|---|---|---|---|---|---|---|
+| 24.10.2026 | 1 Sichten | Manifest 8 | | | | Sandkuhl et al. 2014 (Teilmodelle, Komponententypen, S. 77 bis 145); Export `models.adl` aus dem Datensatz von Kolev et al. 2026 (606 Modelle, Klassen, Attribute und Beziehungslabels ausgezählt). Zusätzlich: Liste der zulässigen Beziehungen der 4EM-Bibliothek |
+| 24.10.2026 | 2 Abgrenzen | | | | | sechs Teilmodelle des Toolkits (Product-Service-Model statt Business Rule Model); zurückgestellt: ISA/PartOF-Knoten im Concepts Model, Hilfskomponenten, Capability Model, **Verweise zwischen Teilmodellen** (im Export nicht enthalten: `Intermodel-Relations` überall leer, `IR` in allen 6765 Beziehungen "False") |
+| 24.10.2026 | 3 Abstrakte Syntax | Metamodell 184 | | | | Klassen in Sprachbegriffen (Goal, Role, InformationSet), Toolkit-Schreibweisen in `tool.yaml`. Prozess zu Prozess bewusst nicht erlaubt (Datenfluss über Informationsmengen, Sandkuhl S. 77; in der Bibliothek nicht vorgesehen) |
+| 24.10.2026 | 4 Werkzeug | Werkzeug 64 | | Kern: Kodierung der Zieldatei aus dem Paket | F7 Kodierung als Werkzeugangabe | Export ist nicht UTF-8 (0xF6 für "ö"), deshalb cp1252. Alle Beziehungen sind `4EM_Relation`, die Art steht im Attribut `Type` |
+| 24.10.2026 | 5 Konkrete Syntax | Beschreibung 51, Vorlage 35, Vorlagen-Code 16, Prüfer/Leser/Layout-Code 179 | | Kern: Rückleser (Zieldatei nach Zwischenrepräsentation), Weg A damit gleich streng geprüft wie Weg B | F6 Rückleser als Paketbestandteil | Anlass: Weg A lief ohne Metamodellprüfung (bemerkt am 24.10.). Für ADL gibt es keine öffentliche Prüfinstanz; Prüfer, Leser und Rasterlayout in einem Skript |
+| 24.10.2026 | 6 Beispiele | Beispiele 72 (1 Fall) | | | | Fahrradwerkstatt: Ziel-, Akteurs- und Prozessmodell; bewusst nicht aus der Domäne der Kolev-Szenarien |
+| 24.10.2026 | 7 Abnahme | | im ersten Durchlauf bestanden | | | Import ins 4EM-Toolkit steht aus (von Hand) |
+
+Erste LLM-Läufe (Testszenario Bäckerei, nicht aus dem Korpus): GLM Weg B und
+Sonnet Weg A je im ersten Aufruf gültig. GLM ließ die Beziehung zwischen den
+beiden Zielen weg, Sonnet nicht.
+
+Offen: Import ins Toolkit (von Hand), Format der Verweise zwischen
+Teilmodellen (zwei Möglichkeiten: Attribut `Intermodel-Relations` mit
+`interref`, oder ein 4EM General Model, das alle Perspektiven in einem Modell
+vereint), ob der Import Beziehungspaare außerhalb der Bibliotheksliste annimmt
+(der Export enthält solche, etwa unbeschriftete Role zu Resource).

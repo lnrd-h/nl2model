@@ -2,6 +2,9 @@ check:
   kind: xsd
   schema: checks/xsd/BPMN20.xsd
 
+reader:
+  command: [python, checks/read.py, "{input}"]
+
 layout:
   command: [node, layout/layout.mjs, "{input}", "{output}"]
 

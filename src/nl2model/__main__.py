@@ -85,7 +85,7 @@ def main(argv=None) -> int:
         if problems:
             print("\n".join(problems), file=sys.stderr)
         if args.output:
-            args.output.write_text(text, encoding="utf-8")
+            pkg.write_target(args.output, text)
         else:
             print(text, end="")
         return 1 if problems else 0

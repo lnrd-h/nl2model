@@ -1,0 +1,203 @@
+# 4EM after Sandkuhl et al. 2014, Enterprise Modeling (book), restricted to what the
+# 4EM Modelling Toolkit 2.6 exports. "Export" = models.adl in the Kolev et al. 2026
+# dataset (Zenodo 10.5281/zenodo.17195451), counts from that file.
+# Not covered yet: Business Rule Model (not in the toolkit), ISA/PartOF nodes of the
+# Concepts Model, inter-model links (format not visible in the export).
+language: 4EM
+
+model_types:
+  - name: GoalsModel                   # S. 77, 88 f.
+    description: What the organisation wants to achieve or avoid, and why.
+    classes: [Goal, Problem, Cause, Constraint, Opportunity, GoalAnd, GoalOr]
+    relations: [Supports, Hinders, Contradicts, Causes, Refines]
+  - name: ConceptsModel                # S. 77, 112
+    description: The things and phenomena the other sub-models talk about, with their attributes.
+    classes: [Concept, ConceptAttribute]
+    relations: [Association, HasAttribute]
+  - name: BusinessProcessModel         # S. 77, 120
+    description: Processes, their order and the information they consume and produce, similar to a data-flow diagram.
+    classes: [Process, ExternalProcess, InformationSet, AndSplit, AndJoin, OrSplit]
+    relations: [Flow, Input, Output]
+# Process -> Process is left out on purpose: the BPM works like a data-flow diagram (S. 77)
+  - name: ActorsResourcesModel         # S. 78, 127
+    description: Individuals, organisational units, roles and non-human resources and how they relate.
+    classes: [Individual, OrganizationalUnit, Role, Resource]
+    relations: [Plays, WorksIn, BelongsTo, PartOf, ResponsibleFor, RelatedTo]
+  - name: TechnicalComponentsModel     # S. 78 f., 135
+    description: Requirements on an information system and the technical components that meet them.
+    classes: [Requirement, TechnicalComponent, TechAnd, TechOr]
+    relations: [Supports, Requires, Refines]
+  - name: ProductServiceModel          # toolkit only, not in the book
+    description: Products and services, their components and features.
+    classes: [Product, ProductComponent, Feature, ComposedOf]
+    relations: [Supports, Requires, Refines, HasFeature]
+
+classes:
+  - name: Element
+    abstract: true
+    attributes:
+      - {name: name, type: text, required: true}
+      - {name: description, type: text}
+
+  - name: Goal                         # S. 88 f.; priority and criticality S. 89
+    extends: Element
+    description: A desired state the organisation wants to reach.
+    attributes:
+      - {name: priority, type: enum, values: [Low, Medium, High]}
+      - {name: criticality, type: enum, values: [Low, Medium, High]}
+  - name: Problem                      # S. 88; sub-kinds weakness, threat
+    extends: Element
+    description: Something that prevents reaching a goal.
+    attributes:
+      - {name: kind, type: enum, values: [Problem, Weakness, Threat]}
+  - name: Cause                        # S. 88
+    extends: Element
+    description: The reason behind a problem.
+  - name: Constraint                   # S. 88
+    extends: Element
+    description: A restriction the organisation has to respect, e.g. a law or budget.
+  - name: Opportunity                  # S. 88
+    extends: Element
+    description: A chance that helps reach a goal.
+  - name: GoalAnd                      # export: AND (65)
+    description: AND node; all sub-goals together achieve the parent goal.
+  - name: GoalOr                       # export: OR (2), AND/OR (33)
+    description: OR node; any of the sub-goals achieves the parent goal.
+
+  - name: Concept                      # S. 112
+    extends: Element
+    description: A thing or phenomenon of the domain, e.g. customer or order.
+  - name: ConceptAttribute             # S. 112; export: Attribute (813)
+    extends: Element
+    description: A property of a concept.
+    attributes:
+      - {name: data_type, type: enum, values: [String, Integer, Float, Boolean]}
+
+  - name: Process                      # S. 120
+    extends: Element
+    description: An activity of the organisation that turns input information into output information.
+  - name: ExternalProcess              # S. 120
+    extends: Element
+    description: A process outside the organisation that delivers or receives information.
+  - name: InformationSet               # S. 120
+    extends: Element
+    description: Information or material that a process uses or produces.
+  - name: AndSplit                     # export: Split (AND) (60)
+    description: All following processes run in parallel.
+  - name: AndJoin                      # export: Join (AND) (65)
+    description: Waits for all preceding processes.
+  - name: OrSplit                      # export: Split (OR) (17)
+    description: One or more of the following processes run.
+
+  - name: Individual                   # S. 127
+    extends: Element
+    description: A specific person.
+  - name: OrganizationalUnit           # S. 127
+    extends: Element
+    description: A department, team or the organisation itself.
+  - name: Role                         # S. 127
+    extends: Element
+    description: A responsibility that individuals take on, e.g. product owner.
+  - name: Resource                     # S. 127, non-human resource
+    extends: Element
+    description: A non-human resource such as a machine, budget or building.
+
+  - name: Requirement                  # S. 135, IS requirement
+    extends: Element
+    description: A requirement on an information system.
+    attributes:
+      - {name: kind, type: enum, values: [Functional, Nonfunctional]}
+  - name: TechnicalComponent           # S. 135
+    extends: Element
+    description: A technical part of the information system, existing or planned.
+  - name: TechAnd                      # export: AND (154)
+    description: AND node between technical components.
+  - name: TechOr                       # export: OR (8)
+    description: OR node between technical components.
+
+  - name: Product                      # export: Unspecific/Product/Service (90)
+    extends: Element
+    description: A product or service the organisation offers.
+  - name: ProductComponent             # export: Component (376)
+    extends: Element
+    description: A part of a product.
+  - name: Feature                      # export: Feature (213)
+    extends: Element
+    description: A property or function of a product or component.
+  - name: ComposedOf                   # export: PartOF (AND) (175)
+    description: Node that composes a product or component from parts.
+
+relations:
+  - name: Supports                     # S. 88; export Supports (423)
+    from: [Goal, Opportunity, Cause, GoalAnd, GoalOr, TechnicalComponent, Requirement, ProductComponent, Feature]
+    to: [Goal, Problem, Opportunity, Requirement, TechnicalComponent, ProductComponent, Feature, Product]
+    description: The source helps to achieve the target.
+  - name: Hinders                      # S. 88; export Hinders (246)
+    from: [Problem, Constraint, Cause, Goal]
+    to: [Goal, Opportunity, Problem]
+    description: The source makes the target harder to achieve.
+  - name: Contradicts                  # S. 88 "conflicts"
+    from: [Goal]
+    to: [Goal]
+    description: Reaching one goal works against the other.
+  - name: Causes                       # export Causes (6)
+    from: [Cause]
+    to: [Problem]
+  - name: Refines                      # AND/OR decomposition, unlabelled in the export
+    from: [Goal, GoalAnd, GoalOr, TechnicalComponent, TechAnd, TechOr, Requirement, ProductComponent, ComposedOf, Product]
+    to: [Goal, GoalAnd, GoalOr, TechnicalComponent, TechAnd, TechOr, Requirement, ProductComponent, ComposedOf, Product]
+    description: Links a sub-element to an AND/OR node and the node to the parent element.
+  - name: Requires                     # export requires (20)
+    from: [Feature, ProductComponent, Product, TechnicalComponent]
+    to: [Product, ProductComponent, Feature, TechnicalComponent]
+  - name: HasFeature                   # export: unlabelled Product/Component -> Feature
+    from: [Product, ProductComponent]
+    to: [Feature]
+
+  - name: Association                  # S. 112; export 1:1, 1:n, n:m
+    from: [Concept]
+    to: [Concept]
+    attributes:
+      - {name: cardinality, type: enum, values: ["1:1", "1:n", "n:m"]}
+  - name: HasAttribute                 # export: Concept -> Attribute
+    from: [Concept]
+    to: [ConceptAttribute]
+
+  - name: Flow                         # to and from split/join nodes and between process and external process; unlabelled in the export
+    from: [Process, ExternalProcess, AndSplit, AndJoin, OrSplit, InformationSet]
+    to: [Process, ExternalProcess, AndSplit, AndJoin, OrSplit, InformationSet]
+    description: Connects processes with split and join nodes. Two processes are not connected directly but through the information set one produces and the other uses.
+  - name: Input                        # export Input (462)
+    from: [InformationSet]
+    to: [Process, ExternalProcess]
+    description: The process uses this information.
+  - name: Output                       # export Output (559)
+    from: [Process, ExternalProcess]
+    to: [InformationSet]
+    description: The process produces this information.
+
+  - name: Plays                        # export plays/play (31)
+    from: [Individual]
+    to: [Role]
+  - name: WorksIn                      # export works in; unlabelled Role -> OU (205)
+    from: [Role]
+    to: [OrganizationalUnit]
+  - name: BelongsTo                    # export belongs to
+    from: [Resource]
+    to: [OrganizationalUnit]
+  - name: PartOf                       # export: unlabelled OU -> OU (142)
+    from: [OrganizationalUnit]
+    to: [OrganizationalUnit]
+  - name: ResponsibleFor               # export responsible for, is responsible for
+    from: [Role, OrganizationalUnit]
+    to: [Resource]
+  - name: RelatedTo                    # export: unlabelled ARM links, e.g. Role -> Resource (133)
+    from: [Role, Individual, OrganizationalUnit, Resource]
+    to: [Role, Individual, OrganizationalUnit, Resource]
+    description: Any other link between actors and resources.
+
+rules:
+  - kind: text
+    text: Name every element as it is called in the description; use one model per sub-model the description talks about.
+  - kind: text
+    text: AND and OR nodes always have at least two sub-elements and one parent.
