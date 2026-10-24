@@ -117,12 +117,12 @@ rules:
     direction: out
     max: 0
     text: An end event has no outgoing sequence flow.
-  - kind: min_count                    # modelling guideline, not required by the specification
+  - kind: min_count                    # weakened from 7PMG G3 "one start and one end event" (Mendling et al. 2010, S. 130); not required by the specification
     class: StartEvent
     per: Process
     min: 1
     text: Every process has at least one start event.
-  - kind: min_count
+  - kind: min_count                    # as above, 7PMG G3
     class: EndEvent
     per: Process
     min: 1
