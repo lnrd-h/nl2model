@@ -41,3 +41,64 @@ uv run pytest
 
 `tools/viewer/index.html?file=<path>` renders a BPMN file with bpmn-js when the
 repository is served over HTTP.
+
+## Evaluation
+
+Scenarios live in `eval/scenarios/<language>/<id>/` with `scenario.md`, `facts.yaml` (facts,
+`weaknesses`, `not_in_text`) and `meta.yaml`. API keys come from `.env` in the working directory, or from `--env-file <path>`.
+
+**Ablation.** `run` and `prompt` take `--no-examples`, `--no-descriptions` (all `description`
+fields of `metamodel.yaml`: model types, classes, relations, attributes) and `--no-fidelity` (the
+sentence on modelling exactly what the description says, in `route_a.j2` and `route_b.j2`). The
+parts a run used are recorded in `run.json` under `prompt_parts`.
+
+**Batch.** A spec lists cells; `language`, `route` and `model` may be lists and expand to their
+product. Paths are relative to the working directory.
+
+```yaml
+runs: runs/eval              # default
+scenarios: eval/scenarios    # default
+repetitions: 3               # default
+cells:
+  - {language: [bpmn, 4em], route: [A, B], model: [glm, sonnet]}
+  - {language: bpmn, route: [A, B], model: glm, scenarios: [k01, k02, k03, k04], leave_out: [examples]}
+  - {language: 4em, route: [A, B], model: glm, scenarios: [k-c1, k-c2, k-o1, own01], leave_out: [fidelity]}
+```
+
+```
+uv run python -m nl2model batch eval.yaml --dry-run          # list planned runs, done or todo
+uv run python -m nl2model batch eval.yaml [--judge]
+uv run python -m nl2model batch eval.yaml --summary-only     # rewrite the CSV only
+```
+
+Runs go to `runs/eval/<cell>/<scenario>/<rep>/`; the cell name is `<language>_<route>_<model>`
+plus `_noex`, `_nodesc`, `_nofid`. A run counts as done once its `run.json` exists, so an
+interrupted batch resumes where it stopped; runs that raised (network, provider) leave no
+`run.json` and are retried. `runs/eval/summary.csv` has one row per planned run: status, calls,
+repair rounds, tokens, cost, seconds, `wellformed_round0` (first answer passed every check and the
+run ended ok), `wellformed_final`, difficulty from `meta.yaml`, and the judge scores if present.
+
+**Judge.** The judge (`judge` in `models.yaml`, DeepSeek, thinking left at the provider default,
+which is on) sees the fact list and a neutral statement list of the model, never the route, the
+generating model or the file. The statement list comes from the target file read back by the
+package reader, for both routes, so both pass the same channel; sorted, without ids.
+
+```
+uv run python -m nl2model render runs/eval/4em_A_glm/k-c1/1               # what the judge sees
+uv run python -m nl2model judge runs/eval/4em_A_glm/k-c1/1 eval/scenarios/4em/k-c1/facts.yaml
+```
+
+`judge.json` next to `run.json` holds the statements, the verdict, the reasoning and the scores:
+recall (fact present yes 1, partial 0.5, no 0, over all facts), precision (statements covered by a
+fact or weakness over all statements), `precision_judged` (covered over covered plus invented,
+leaving out statements the judge marks as neither), invented statements and the share of kept
+weaknesses. DeepSeek offers JSON mode but no JSON schema, so the answer is validated against the
+schema and asked again once if it does not match.
+
+**4EM collection import.** One ADL file per cell for a single import into the 4EM toolkit; model
+names get the run id appended (`<name> (<scenario>-<rep>)`), the header is written once, the
+encoding stays cp1252, and the result is checked with the package checker:
+
+```
+uv run python languages/4em/collect.py runs/eval/4em_A_glm -o runs/eval/4em_A_glm.adl
+```

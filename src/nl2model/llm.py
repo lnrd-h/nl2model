@@ -1,4 +1,4 @@
-"""Calls to the two providers, with optional JSON-schema output."""
+"""Calls to the LLM providers, with optional JSON-schema output."""
 
 from __future__ import annotations
 
@@ -122,7 +122,40 @@ def _anthropic(cfg: dict, system: str, messages: list[dict], schema: dict | None
     return {"text": text, "stop": data.get("stop_reason"), "usage": usage}, data
 
 
-PROVIDERS = {"openrouter": _openrouter, "anthropic": _anthropic}
+def _deepseek(cfg: dict, system: str, messages: list[dict], schema: dict | None) -> tuple[dict, dict]:
+    # OpenAI-compatible; JSON mode only, the caller validates against the schema
+    body = {
+        "model": cfg["model"],
+        "messages": ([{"role": "system", "content": system}] if system else []) + messages,
+        "max_tokens": cfg.get("max_tokens", 16000),
+    }
+    if "temperature" in cfg:
+        body["temperature"] = cfg["temperature"]
+    if "thinking" in cfg:
+        body["thinking"] = {"type": cfg["thinking"]}
+    if schema:
+        body["response_format"] = {"type": "json_object"}
+    r = httpx.post(
+        cfg.get("base_url", "https://api.deepseek.com/chat/completions"),
+        headers={"Authorization": f"Bearer {os.environ[cfg.get('key_env', 'DEEPSEEK_API_KEY')]}"},
+        json=body,
+        timeout=TIMEOUT,
+    )
+    if r.status_code >= 400:
+        raise RuntimeError(f"DeepSeek {r.status_code}: {r.text[:500]}")
+    data = r.json()
+    choice = data["choices"][0]
+    u = data.get("usage", {})
+    usage = {
+        "input": u.get("prompt_tokens"),
+        "output": u.get("completion_tokens"),
+        "reasoning": (u.get("completion_tokens_details") or {}).get("reasoning_tokens"),
+        "cache_read": u.get("prompt_cache_hit_tokens"),
+    }
+    return {"text": choice["message"].get("content") or "", "stop": choice.get("finish_reason"), "usage": usage}, data
+
+
+PROVIDERS = {"openrouter": _openrouter, "anthropic": _anthropic, "deepseek": _deepseek}
 
 
 def complete(cfg: dict, system: str, messages: list[dict], schema: dict | None = None) -> Reply:

@@ -18,7 +18,7 @@ from .generate import generate
 from .ir import validate_ir
 from .llm import Reply, complete
 from .package import LanguagePackage
-from .prompt import system_prompt
+from .prompt import PROMPT_PARTS, system_prompt
 from .schema import ir_schema
 
 MAX_REPAIRS = 5
@@ -65,9 +65,15 @@ def _problems_b(pkg: LanguagePackage, schema: dict, reply: Reply) -> tuple[list[
     return [str(i) for i in validate_ir(ir, pkg.metamodel)], ir
 
 
+def prompt_parts(**leave_out: bool) -> dict[str, bool]:
+    """Which prompt parts a run uses; all by default."""
+    return {part: not leave_out.get(part, False) for part in PROMPT_PARTS}
+
+
 def run(pkg: LanguagePackage, model_name: str, model: dict, scenario: str, route: str,
-        max_repairs: int = MAX_REPAIRS) -> tuple[RunResult, str]:
-    system = system_prompt(pkg, route)
+        max_repairs: int = MAX_REPAIRS, parts: dict[str, bool] | None = None) -> tuple[RunResult, str]:
+    parts = parts or prompt_parts()
+    system = system_prompt(pkg, route, **{f"with_{k}": v for k, v in parts.items()})
     schema = ir_schema(pkg.metamodel) if route == "B" else None
     messages = [{"role": "user", "content": scenario}]
     result = RunResult(status="failed", max_repairs=max_repairs)
@@ -138,9 +144,11 @@ def _git_commit() -> str | None:
 
 
 def write_protocol(base: Path, pkg: LanguagePackage, model_name: str, model: dict, route: str,
-                   scenario: str, system: str, result: RunResult) -> Path:
-    stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
-    folder = base / f"{stamp}_{pkg.name}_{route}_{model_name}"
+                   scenario: str, system: str, result: RunResult, parts: dict[str, bool] | None = None,
+                   folder: Path | None = None, extra: dict | None = None) -> Path:
+    if folder is None:
+        stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
+        folder = base / f"{stamp}_{pkg.name}_{route}_{model_name}"
     folder.mkdir(parents=True, exist_ok=True)
     totals = {}
     for r in result.rounds:
@@ -152,9 +160,10 @@ def write_protocol(base: Path, pkg: LanguagePackage, model_name: str, model: dic
         totals.get("cache_read", 0) if model.get("provider") == "anthropic" else 0
     )
     protocol = {
-        "package": {"name": pkg.name, "version": pkg.version, "sha256": package_hash(pkg)},
+        "package": {"name": pkg.name, "version": pkg.version, "sha256": package_hash(pkg), "path": pkg.root.as_posix()},
         "core_commit": _git_commit(),
         "route": route,
+        "prompt_parts": parts or prompt_parts(),
         "model": {"name": model_name, **model},
         "max_repairs": result.max_repairs,
         "scenario": scenario,
@@ -165,9 +174,11 @@ def write_protocol(base: Path, pkg: LanguagePackage, model_name: str, model: dic
         "seconds": result.seconds,
         "usage_total": totals,
         "rounds": [asdict(r) for r in result.rounds],
+        **(extra or {}),
     }
-    (folder / "run.json").write_text(json.dumps(protocol, indent=2, ensure_ascii=False), encoding="utf-8")
     (folder / "system_prompt.txt").write_text(system, encoding="utf-8")
     if result.output:
         pkg.write_target(folder / f"model{pkg.file_extension}", result.output)
+    # written last: its presence marks a finished run
+    (folder / "run.json").write_text(json.dumps(protocol, indent=2, ensure_ascii=False), encoding="utf-8")
     return folder

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -67,5 +68,7 @@ def _run_on_file(pkg: LanguagePackage, command: list[str], text: str):
         args = [a.format(input=src, output=dst) for a in command]
         if args[0] == "python":
             args[0] = sys.executable
-        proc = subprocess.run(args, cwd=pkg.root, capture_output=True, text=True, encoding="utf-8")
+        # package scripts print UTF-8 whatever the console code page is
+        env = {**os.environ, "PYTHONIOENCODING": "utf-8"}
+        proc = subprocess.run(args, cwd=pkg.root, capture_output=True, text=True, encoding="utf-8", env=env)
         return proc, dst.read_text(encoding="utf-8") if dst.exists() else None

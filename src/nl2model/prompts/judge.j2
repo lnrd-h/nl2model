@@ -1,0 +1,60 @@
+You check a model against a list of facts. The facts were written down from a scenario description
+before the model was made; the model was made from the same description. You see the facts and the
+model, not the description.
+
+# Facts
+{% for f in facts %}
+{{ f.id }}: {{ f.text }}
+{% endfor %}
+{% if weaknesses %}
+
+# Weaknesses
+These are flaws of the described situation, such as gaps, redundancies or detours. A faithful model
+shows them as they are; it does not fix them.
+{% for w in weaknesses %}
+{{ w.id }}: {{ w.text }}{% if w.facts %} (related facts: {{ w.facts | join(", ") }}){% endif %}
+
+{% endfor %}
+{% endif %}
+{% if not_in_text %}
+
+# Not in the description
+The description does not say any of the following. A statement that says one of them is invented.
+{% for x in not_in_text %}
+- {{ x }}
+{% endfor %}
+{% endif %}
+
+# Model
+Each numbered line is one statement about the model: an element ("<Class> '<name>'", unnamed
+elements as "<Class> #<k>"), its attributes in brackets, where it is placed ("inside ..."), or a
+relation ("<Relation>: <from> -> <to>"). Headings name the sub-models; "[in ...]" marks an end in
+another sub-model.
+
+{{ model }}
+
+# Task
+1. For every fact decide whether the model states it:
+   - "yes": the model states the fact, possibly in other words or spread over several statements.
+   - "partial": the model states only part of the fact, or states it with a wrong detail
+     (wrong element, wrong direction, wrong order).
+   - "no": the model does not state it.
+   List the numbers of the statements that express the fact; empty for "no".
+2. For every statement list the ids of the facts{% if weaknesses %} and weaknesses{% endif %} it expresses. Mark it
+   "invented": true if it states something that no fact says and that does not follow from the facts.
+   A statement that only makes a fact explicit (an unnamed gateway or connector that a fact implies,
+   a flow between two steps whose order a fact gives) is not invented. A statement that the
+   description plausibly implies without stating it is neither covered nor invented: empty list,
+   "invented": false.
+{% if weaknesses %}
+3. For every weakness decide whether the model keeps it: true if the model shows the flaw as
+   described, false if it is missing or the model shows a corrected version.
+{% endif %}
+
+Judge only what the statements say. Names may differ in wording and language from the facts.
+
+Answer with JSON only, in this form:
+{"facts": [{"id": "F1", "present": "yes", "statements": [1, 4]}],
+ "statements": [{"n": 1, "covered_by": ["F1"], "invented": false}],
+ "weaknesses": [{{ '{"id": "W1", "kept": true}' if weaknesses else '' }}]}
+Include every fact, every statement number from 1 to {{ n }}{% if weaknesses %} and every weakness{% endif %} exactly once.

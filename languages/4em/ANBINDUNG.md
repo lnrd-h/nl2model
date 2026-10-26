@@ -13,6 +13,7 @@ Kommentarzeilen, Stand nach dem Arbeitsgang.
 | 24.10.2026 | 5 Konkrete Syntax | Beschreibung 51, Vorlage 35, Vorlagen-Code 16, Prüfer/Leser/Layout-Code 179 | | Kern: Rückleser (Zieldatei nach Zwischenrepräsentation), Weg A damit gleich streng geprüft wie Weg B | F6 Rückleser als Paketbestandteil | Anlass: Weg A lief ohne Metamodellprüfung (bemerkt am 24.10.). Für ADL gibt es keine öffentliche Prüfinstanz; Prüfer, Leser und Rasterlayout in einem Skript |
 | 24.10.2026 | 6 Beispiele | Beispiele 72 (1 Fall) | | | | Fahrradwerkstatt: Ziel-, Akteurs- und Prozessmodell; bewusst nicht aus der Domäne der Kolev-Szenarien |
 | 24.10.2026 | 7 Abnahme | | im ersten Durchlauf bestanden | | | Import ins 4EM-Toolkit steht aus (von Hand) |
+| 26.10.2026 | - (Auswertungswerkzeug, nicht Teil der Anbindung) | Sammelskript 66 | bestanden | Kern: Unterprozesse der Pakete geben UTF-8 aus, unabhängig von der Konsolen-Codepage | | `collect.py` fasst die ADL-Dateien einer Zelle zu einer Datei für einen Import zusammen: Kopf einmal, Modellnamen mit Lauf-ID, cp1252, Ergebnis mit `checks/adl.py` geprüft. Import der Sammeldatei ins Toolkit noch nicht erprobt |
 
 Erste LLM-Läufe (Testszenario Bäckerei, nicht aus dem Korpus): GLM Weg B und
 Sonnet Weg A je im ersten Aufruf gültig. GLM ließ die Beziehung zwischen den

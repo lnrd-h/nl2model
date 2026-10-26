@@ -12,3 +12,13 @@ sonnet:
   model: claude-sonnet-5-5
   effort: medium
   max_tokens: 32000
+
+# Judge for the evaluation: a third model family.
+# No thinking parameter is sent, so DeepSeek's default applies (thinking on);
+# the API offers JSON mode only, the judge validates against its schema.
+judge:
+  provider: deepseek
+  model: deepseek-v4-pro
+  base_url: https://api.deepseek.com/chat/completions
+  key_env: DEEPSEEK_API_KEY
+  max_tokens: 32000

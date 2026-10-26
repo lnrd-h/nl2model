@@ -10,8 +10,17 @@ from .checks import apply_layout, check_wellformed
 from .generate import generate
 from .ir import validate_ir
 from .package import load_package
-from .prompt import system_prompt
+from .prompt import PROMPT_PARTS, system_prompt
 from .schema import ir_schema
+
+
+def _leave_out_flags(p: argparse.ArgumentParser) -> None:
+    for part in PROMPT_PARTS:
+        p.add_argument(f"--no-{part}", action="store_true", help=f"leave the {part} out of the prompt (ablation)")
+
+
+def _parts(args) -> dict[str, bool]:
+    return {part: not getattr(args, f"no_{part}") for part in PROMPT_PARTS}
 
 
 def main(argv=None) -> int:
@@ -24,7 +33,7 @@ def main(argv=None) -> int:
     p = sub.add_parser("prompt", help="print the system prompt of a route")
     p.add_argument("package", type=Path)
     p.add_argument("--route", choices=["A", "B"], default="B")
-    p.add_argument("--no-examples", action="store_true")
+    _leave_out_flags(p)
 
     p = sub.add_parser("schema", help="print the IR schema")
     p.add_argument("package", type=Path)
@@ -43,6 +52,26 @@ def main(argv=None) -> int:
     p.add_argument("--models", type=Path, default=Path("models.yaml"))
     p.add_argument("--env-file", type=Path, default=Path(".env"))
     p.add_argument("--runs", type=Path, default=Path("runs"))
+    _leave_out_flags(p)
+
+    p = sub.add_parser("batch", help="run the cells of an evaluation spec, skipping finished runs")
+    p.add_argument("spec", type=Path)
+    p.add_argument("--models", type=Path, default=Path("models.yaml"))
+    p.add_argument("--env-file", type=Path, default=Path(".env"))
+    p.add_argument("--dry-run", action="store_true", help="only list the planned runs")
+    p.add_argument("--judge", action="store_true", help="also judge finished runs that have a facts.yaml")
+    p.add_argument("--summary-only", action="store_true", help="only rewrite the CSV summary")
+
+    p = sub.add_parser("judge", help="judge one run against a fact list")
+    p.add_argument("run_dir", type=Path)
+    p.add_argument("facts", type=Path)
+    p.add_argument("--judge-model", default="judge", help="entry in models.yaml")
+    p.add_argument("--retries", type=int, default=1, help="new attempts after an invalid answer")
+    p.add_argument("--models", type=Path, default=Path("models.yaml"))
+    p.add_argument("--env-file", type=Path, default=Path(".env"))
+
+    p = sub.add_parser("render", help="print the neutral statement list the judge sees")
+    p.add_argument("run_dir", type=Path)
 
     args = parser.parse_args(argv)
     sys.stdout.reconfigure(encoding="utf-8")
@@ -55,12 +84,65 @@ def main(argv=None) -> int:
         model = load_models(args.models)[args.model]
         pkg = load_package(args.package)
         scenario = args.scenario.read_text(encoding="utf-8").strip()
-        result, system = run(pkg, args.model, model, scenario, args.route)
-        folder = write_protocol(args.runs, pkg, args.model, model, args.route, scenario, system, result)
+        parts = _parts(args)
+        result, system = run(pkg, args.model, model, scenario, args.route, parts=parts)
+        folder = write_protocol(args.runs, pkg, args.model, model, args.route, scenario, system, result, parts=parts)
         print(f"{result.status} after {len(result.rounds)} call(s), {result.seconds} s: {folder}")
         if result.reason:
             print(result.reason)
         return 0 if result.status == "ok" else 1
+
+    if args.cmd == "batch":
+        from .batch import execute, judge_all, load_spec, plan, write_summary
+        from .llm import load_env
+
+        spec = load_spec(args.spec)
+        planned = plan(spec)
+        summary = Path(spec.get("summary") or Path(spec.get("runs", "runs/eval")) / "summary.csv")
+        if args.dry_run:
+            for p in planned:
+                flags = " ".join(f"--no-{k}" for k, v in p.parts if not v)
+                print(f"{'done' if p.done else 'todo'}  {p.folder.as_posix()}  {p.language} {p.route} {p.model} {flags}".rstrip())
+            todo = sum(1 for p in planned if not p.done)
+            print(f"{len(planned)} runs planned, {todo} to do; missing scenarios: "
+                  f"{len({p.scenario_file for p in planned if not p.scenario_file.exists()})}")
+            return 0
+        errors = 0
+        if not args.summary_only:
+            missing = sorted({p.scenario_file.as_posix() for p in planned if not p.scenario_file.exists()})
+            if missing:
+                print("missing scenario files:\n" + "\n".join(missing), file=sys.stderr)
+                return 1
+            load_env(args.env_file)
+            errors = execute(planned, args.models)
+            if args.judge:
+                errors += judge_all(planned, args.models)
+        print(f"summary: {write_summary(planned, summary)}")
+        return 1 if errors else 0
+
+    if args.cmd == "judge":
+        from .judge import judge_run
+        from .llm import load_env, load_models
+
+        load_env(args.env_file)
+        result = judge_run(args.run_dir, args.facts, args.judge_model, load_models(args.models)[args.judge_model],
+                           retries=args.retries)
+        print(json.dumps({k: result.get(k) for k in ("status", "scores", "usage_total", "seconds", "problems")}, indent=2))
+        return 0 if result["status"] == "ok" else 1
+
+    if args.cmd == "render":
+        from .judge import model_ir, run_package
+
+        protocol = json.loads((args.run_dir / "run.json").read_text(encoding="utf-8"))
+        pkg = run_package(protocol)
+        ir = model_ir(args.run_dir, protocol, pkg)
+        if ir is None:
+            print(f"run status {protocol.get('status')!r}, no model", file=sys.stderr)
+            return 1
+        from .render import render
+
+        print(render(ir, pkg.metamodel)[1], end="")
+        return 0
 
     if args.cmd == "check":
         report = check_package(args.package)
@@ -69,7 +151,7 @@ def main(argv=None) -> int:
 
     pkg = load_package(args.package)
     if args.cmd == "prompt":
-        print(system_prompt(pkg, args.route, with_examples=not args.no_examples), end="")
+        print(system_prompt(pkg, args.route, **{f"with_{k}": v for k, v in _parts(args).items()}), end="")
     elif args.cmd == "schema":
         print(json.dumps(ir_schema(pkg.metamodel), indent=2))
     elif args.cmd == "generate":
