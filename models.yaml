@@ -22,3 +22,24 @@ judge:
   base_url: https://api.deepseek.com/chat/completions
   key_env: DEEPSEEK_API_KEY
   max_tokens: 32000
+
+# Candidates compared in the pilot (26.10.2026), same family as judge.
+judge_flash:
+  provider: deepseek
+  model: deepseek-flash
+  key_env: DEEPSEEK_API_KEY
+  max_tokens: 32000
+
+judge_flash_nothink:
+  provider: deepseek
+  model: deepseek-flash
+  thinking: disabled
+  key_env: DEEPSEEK_API_KEY
+  max_tokens: 32000
+
+judge_nothink:
+  provider: deepseek
+  model: deepseek-v4-pro
+  thinking: disabled
+  key_env: DEEPSEEK_API_KEY
+  max_tokens: 32000
