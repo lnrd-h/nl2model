@@ -1,0 +1,21 @@
+id: k08
+kind: benchmark
+origin: Kourani et al. 2025, process modeling benchmark
+topic: hotel room service
+source:
+  repository: https://github.com/humam-kourani/EvaluatingLLMsProcessModeling
+  file: ground_truth/ground_truth_process_descriptions/long/20.txt
+  url: https://github.com/humam-kourani/EvaluatingLLMsProcessModeling/blob/0a0f8cbee9defa46163719f8a19abc520f39022a/ground_truth/ground_truth_process_descriptions/long/20.txt
+  original_number: 20
+  variant: long   # the repository holds short, med and long versions; long is the 79 to 230 word set
+  commit: 0a0f8cbee9defa46163719f8a19abc520f39022a
+  commit_date: 2024-11-13
+  blob_sha: 0f5ccc8a2813042d52748f6ab20db0814a91559c
+  fetched: 2026-10-26
+license: none stated
+usage: test input only, text unchanged; cite, do not reprint
+words: 162
+facts: 37
+difficulty: hard
+constructs: [parallelism with synchronisation, optional branch, four roles]
+difficulty_basis: "fact count: easy up to 25, medium 26 to 35, hard above 35 (recalibrated 26.10.2026, atomic facts)"

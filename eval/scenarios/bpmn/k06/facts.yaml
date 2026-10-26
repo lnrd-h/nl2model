@@ -1,0 +1,78 @@
+scenario: k06
+facts:
+  - id: F1
+    kind: element
+    text: "Role: the user, who performs every step except the delivery (the performer of the delivery is not named)"
+  - id: F2
+    kind: element
+    text: "Task: log in to the account"
+  - id: F3
+    kind: relation
+    text: "Log in to the account is the first step of the process"
+  - id: F4
+    kind: element
+    text: "Task: select the items to purchase"
+  - id: F5
+    kind: element
+    text: "Task: set a payment method"
+  - id: F6
+    kind: relation
+    text: "Log in happens before Select the items"
+  - id: F7
+    kind: relation
+    text: "Log in happens before Set a payment method"
+  - id: F8
+    kind: relation
+    text: "Select the items and Set a payment method happen in parallel"
+  - id: F9
+    kind: element
+    text: "Task: pay"
+  - id: F10
+    kind: element
+    text: "Task: complete an installment agreement"
+  - id: F11
+    kind: relation
+    text: "Pay and Complete an installment agreement are alternatives; exactly one is done"
+  - id: F12
+    kind: relation
+    text: "Set a payment method happens before the choice between Pay and Complete an installment agreement"
+  - id: F13
+    kind: relation
+    text: "Select the items happens before the choice between Pay and Complete an installment agreement"
+  - id: F14
+    kind: element
+    text: "Task: choose a free reward from multiple options"
+  - id: F15
+    kind: relation
+    text: "Select the items happens before Choose a free reward"
+  - id: F16
+    kind: relation
+    text: "Choose a free reward is independent of (not ordered against) Set a payment method, Pay and Complete an installment agreement"
+  - id: F17
+    kind: element
+    text: "Task: deliver the items"
+  - id: F18
+    kind: relation
+    text: "Pay or Complete an installment agreement happens before Deliver the items"
+  - id: F19
+    kind: relation
+    text: "Choose a free reward happens before Deliver the items"
+  - id: F20
+    kind: element
+    text: "Task: return items for exchange"
+  - id: F21
+    kind: attribute
+    text: "Returning items is optional"
+  - id: F22
+    kind: relation
+    text: "Deliver the items happens before Return items for exchange"
+  - id: F23
+    kind: relation
+    text: "After each return, a new delivery is made (loop back to Deliver the items)"
+not_in_text:
+  - "A stock or availability check by the shop"
+  - "Order processing, picking or packing by the shop"
+  - "A path for a failed payment"
+  - "A refund instead of an exchange"
+  - "A named carrier or shipping provider"
+  - "A limit on the number of returns"

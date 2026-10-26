@@ -1,0 +1,263 @@
+scenario: k-c1
+facts:
+  - id: F1
+    kind: element
+    perspective: goals
+    text: "Goal: provide the most energy-efficient heating solution on the market"
+    evidence: "The goal of the company is to provide the most energy-efficient heating solution on the market"
+  - id: F2
+    kind: element
+    perspective: goals
+    text: "Problem: the energy consumption of the current product version is too high"
+    evidence: "the energy consumption of the current product version is too high"
+  - id: F3
+    kind: relation
+    perspective: goals
+    text: "Problem 'energy consumption of the current product version is too high' hinders goal 'most energy-efficient heating solution'"
+    evidence: "The problem that hinders reaching this goal"
+  - id: F4
+    kind: element
+    perspective: actors
+    text: "Organisational unit: the company"
+    evidence: "an organisational unit of the company"
+  - id: F5
+    kind: element
+    perspective: actors
+    text: "Role: product owner (for the heat pump Smart-Heat)"
+    evidence: "the role of the product owner for the heat pump “Smart-Heat”"
+  - id: F6
+    kind: element
+    perspective: actors
+    text: "Organisational unit: product development department"
+    evidence: "the product development department, an organisational unit of"
+  - id: F7
+    kind: relation
+    perspective: actors
+    text: "Product owner works in the product development department"
+    evidence: "The product owner works in the product development department"
+  - id: F8
+    kind: relation
+    perspective: actors
+    text: "Product development department is an organisational unit of the company"
+    evidence: "the product development department, an organisational unit of the company"
+  - id: F9
+    kind: relation
+    perspective: cross
+    text: "Product owner is responsible for the product innovation process"
+    evidence: "is responsible for the product innovation process"
+  - id: F10
+    kind: relation
+    perspective: cross
+    text: "Product owner is responsible for goal 'most energy-efficient heating solution'"
+    evidence: "has the responsibility for reaching the goal of the most energy-efficient heating solution"
+  - id: F11
+    kind: relation
+    perspective: cross
+    text: "Product owner role is for the product Smart-Heat"
+    evidence: "the role of the product owner for the heat pump “Smart-Heat”"
+  - id: F12
+    kind: element
+    perspective: process
+    text: "Process: product innovation process"
+    evidence: "The product innovation process starts with the sub-process of target setting"
+  - id: F13
+    kind: element
+    perspective: process
+    text: "Process: target setting"
+    evidence: "the sub-process of target setting"
+  - id: F14
+    kind: relation
+    perspective: process
+    text: "Target setting is the first sub-process of the product innovation process"
+    evidence: "The product innovation process starts with the sub-process of target setting"
+  - id: F15
+    kind: element
+    perspective: process
+    text: "Information set: customer survey"
+    evidence: "receives the customer survey as input information"
+  - id: F16
+    kind: relation
+    perspective: process
+    text: "Customer survey is input to target setting"
+    evidence: "receives the customer survey as input information"
+  - id: F17
+    kind: element
+    perspective: process
+    text: "Information set: list of target features (target feature list)"
+    evidence: "produces the list of target features as output information"
+  - id: F18
+    kind: relation
+    perspective: process
+    text: "Target setting produces the list of target features"
+    evidence: "produces the list of target features as output information"
+  - id: F19
+    kind: element
+    perspective: process
+    text: "Process: define the product specification (product specification sub-process)"
+    evidence: "the next sub-process, which is to define the product specification"
+  - id: F20
+    kind: relation
+    perspective: process
+    text: "Define the product specification is the next sub-process of the product innovation process, after target setting"
+    evidence: "The target feature list is the input for the next sub-process, which is to define the product specification"
+  - id: F21
+    kind: relation
+    perspective: process
+    text: "Target feature list is input to define the product specification"
+    evidence: "The target feature list is the input for the next sub-process"
+  - id: F22
+    kind: element
+    perspective: process
+    text: "Information set: specification document"
+    evidence: "This sub-process has the specification document as output"
+  - id: F23
+    kind: relation
+    perspective: process
+    text: "Define the product specification produces the specification document"
+    evidence: "This sub-process has the specification document as output"
+  - id: F24
+    kind: attribute
+    perspective: process
+    text: "Define the product specification is the last step of the innovation process"
+    evidence: "This sub-process has the specification document as output and is the last step in the innovation process"
+  - id: F25
+    kind: relation
+    perspective: cross
+    text: "Product owner performs target setting"
+    evidence: "The product owner performs the target setting and the product specification sub-process"
+  - id: F26
+    kind: relation
+    perspective: cross
+    text: "Product owner performs the product specification sub-process"
+    evidence: "The product owner performs the target setting and the product specification sub-process"
+  - id: F27
+    kind: element
+    perspective: technical
+    text: "Technical component: production system"
+    evidence: "the production system and the version management system"
+  - id: F28
+    kind: element
+    perspective: technical
+    text: "Technical component: version management system"
+    evidence: "the production system and the version management system"
+  - id: F29
+    kind: relation
+    perspective: cross
+    text: "Production system supports the product innovation process"
+    evidence: "The technical components supporting the product innovation process are the production system"
+  - id: F30
+    kind: relation
+    perspective: cross
+    text: "Version management system supports the product innovation process"
+    evidence: "The technical components supporting the product innovation process are the production system and the version management system"
+  - id: F31
+    kind: relation
+    perspective: technical
+    text: "Version management system supports the production system"
+    evidence: "The version management system supports the production system"
+  - id: F32
+    kind: element
+    perspective: product
+    text: "Product: Smart-Heat"
+    evidence: "The “Smart-Heat” product"
+  - id: F33
+    kind: attribute
+    perspective: product
+    text: "Smart-Heat is a heat pump"
+    evidence: "the heat pump “Smart-Heat”"
+  - id: F34
+    kind: element
+    perspective: product
+    text: "Component: indoor module"
+    evidence: "the indoor module and the outdoor module"
+  - id: F35
+    kind: element
+    perspective: product
+    text: "Component: outdoor module"
+    evidence: "the indoor module and the outdoor module"
+  - id: F36
+    kind: relation
+    perspective: product
+    text: "Smart-Heat consists of the indoor module"
+    evidence: "consists of two components: the indoor module"
+  - id: F37
+    kind: relation
+    perspective: product
+    text: "Smart-Heat consists of the outdoor module"
+    evidence: "consists of two components: the indoor module and the outdoor module"
+  - id: F38
+    kind: element
+    perspective: product
+    text: "Feature: energy-efficient"
+    evidence: "Smart-Heat has the feature of being energy-efficient"
+  - id: F39
+    kind: relation
+    perspective: product
+    text: "Smart-Heat has the feature energy-efficient"
+    evidence: "Smart-Heat has the feature of being energy-efficient"
+  - id: F40
+    kind: element
+    perspective: concepts
+    text: "Concept: energy-efficiency"
+    evidence: "Energy-efficiency: is calculated as the energy output for heating divided by the energy consumption"
+  - id: F41
+    kind: attribute
+    perspective: concepts
+    text: "Energy-efficiency is calculated as the energy output for heating divided by the energy consumption"
+    evidence: "is calculated as the energy output for heating divided by the energy consumption"
+  - id: F42
+    kind: element
+    perspective: concepts
+    text: "Concept: energy consumption"
+    evidence: "Energy consumption: is measured in kilowatt-hours (kWh) per year"
+  - id: F43
+    kind: attribute
+    perspective: concepts
+    text: "Energy consumption is measured in kWh per year"
+    evidence: "is measured in kilowatt-hours (kWh) per year"
+  - id: F44
+    kind: element
+    perspective: concepts
+    text: "Concept: customer survey"
+    evidence: "Customer survey: summarizes what expectations the customers have"
+  - id: F45
+    kind: attribute
+    perspective: concepts
+    text: "Customer survey summarizes what the customers expect of the next version of the company products"
+    evidence: "summarizes what expectations the customers have regarding the next version of the company products"
+  - id: F46
+    kind: element
+    perspective: concepts
+    text: "Concept: feature"
+    evidence: "Feature: is a characteristic of the product visible for the customer"
+  - id: F47
+    kind: attribute
+    perspective: concepts
+    text: "Feature is a characteristic of the product visible for the customer"
+    evidence: "is a characteristic of the product visible for the customer"
+  - id: F48
+    kind: element
+    perspective: concepts
+    text: "Concept: target feature"
+    evidence: "Target feature: is a feature to be implemented in the next version of the product"
+  - id: F49
+    kind: attribute
+    perspective: concepts
+    text: "Target feature is a feature to be implemented in the next version of the product"
+    evidence: "is a feature to be implemented in the next version of the product"
+  - id: F50
+    kind: element
+    perspective: concepts
+    text: "Concept: specification document"
+    evidence: "Specification document: defines the functional and non-functional characteristics"
+  - id: F51
+    kind: attribute
+    perspective: concepts
+    text: "Specification document defines the functional and non-functional characteristics to be achieved by a product"
+    evidence: "defines the functional and non-functional characteristics to be achieved by a product"
+not_in_text:
+  - "Individual persons or names for the roles"
+  - "Whether the product development department is responsible for the product innovation process (only the product owner role is)"
+  - "A link from the problem 'energy consumption too high' to a cause"
+  - "Process flow from define the product specification into production or manufacturing"
+  - "Attributes such as priority or criticality of goals"

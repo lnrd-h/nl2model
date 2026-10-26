@@ -1,0 +1,28 @@
+id: "own02"
+kind: "stress"
+scenario_title: "Brightline Dental Lab (crowns and bridges)"
+source: "own"
+language: "en"
+origin: "llm-generated (Claude Opus 5.5)"
+reviewed: false
+words: 294
+facts: 71
+facts_by_kind:
+  element: 27
+  relation: 36
+  attribute: 8
+cross_facts: 12
+difficulty: easy
+difficulty_basis: "length comparable to Kolev #1 (about 300 words), so easy on the Kolev scale; recalibrated 26.10.2026"
+stress_points:
+  - "goal realised by a process (five-day goal, crown production process)"
+  - "goal supported by a process step (remake goal, quality check)"
+  - "problem about a resource hinders a goal (milling machine fully booked)"
+  - "process steps use resources (CAD workstation, milling machine)"
+  - "technical component supports a process and stores a concept (lab management system, work order)"
+  - "concept is the information set of two processes (work order)"
+  - "role responsible for a process and a goal (lab manager)"
+  - "product produced by a process (zirconia crown)"
+notes:
+  - "Free-form prose without sub-model headings, like the Kolev tangled style."
+  - "Built for the expressive limit 'links between sub-models': the 4EM package does not export inter-model links yet, so facts with perspective 'cross' are expected to be lost on path B. Evaluated qualitatively, not as a rate."

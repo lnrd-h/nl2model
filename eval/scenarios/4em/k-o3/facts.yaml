@@ -1,0 +1,798 @@
+scenario: k-o3
+facts:
+  - id: F1
+    kind: element
+    perspective: goals
+    text: "Goal: provide the most energy-efficient heating solution on the market"
+    evidence: "The company has the goal to provide the most energy-efficient heating solution on the market"
+  - id: F2
+    kind: element
+    perspective: goals
+    text: "Problem: the energy consumption of the current product version is too high"
+    evidence: "But the energy consumption of the current product version is too high"
+  - id: F3
+    kind: relation
+    perspective: goals
+    text: "Problem 'energy consumption of the current product version is too high' stands against (hinders) goal 'most energy-efficient heating solution'"
+    evidence: "But the energy consumption of the current product version is too high. We have to solve this problem."
+  - id: F4
+    kind: element
+    perspective: goals
+    text: "Goal: minimize the energy consumption of the heat pump"
+    evidence: "we aim to minimize the energy consumption of the heat pump"
+  - id: F5
+    kind: element
+    perspective: goals
+    text: "Goal: produce the remaining energy required by the heat pump with the integrated photovoltaic module"
+    evidence: "to produce the remaining energy required by the heat pump with the integrated photovoltaic module"
+  - id: F6
+    kind: relation
+    perspective: goals
+    text: "Goal 'minimize the energy consumption' refines goal 'most energy-efficient heating solution'"
+    evidence: "To achieve this, we aim to minimize the energy consumption of the heat pump"
+  - id: F7
+    kind: relation
+    perspective: goals
+    text: "Goal 'produce the remaining energy with the photovoltaic module' refines goal 'most energy-efficient heating solution'"
+    evidence: "To achieve this, we aim to minimize the energy consumption of the heat pump and to produce the remaining energy"
+  - id: F8
+    kind: element
+    perspective: goals
+    text: "Goal: develop a new heat extractor with very low energy consumption"
+    evidence: "develop a new heat extractor with very low energy consumption"
+  - id: F9
+    kind: element
+    perspective: goals
+    text: "Goal: re-design the existing heat extractor by adapting it for a new refrigerant"
+    evidence: "to re-design the existing heat extractor by adapting it for a new refrigerant"
+  - id: F10
+    kind: relation
+    perspective: goals
+    text: "Goal 'develop a new heat extractor' refines goal 'minimize the energy consumption of the heat pump'"
+    evidence: "To minimize the energy consumption, we aim to either develop a new heat extractor"
+  - id: F11
+    kind: relation
+    perspective: goals
+    text: "Goal 're-design the existing heat extractor' refines goal 'minimize the energy consumption of the heat pump'"
+    evidence: "To minimize the energy consumption, we aim to either develop a new heat extractor with very low energy consumption, or to re-design the existing heat extractor"
+  - id: F12
+    kind: attribute
+    perspective: goals
+    text: "The two heat-extractor goals are alternatives (either ... or)"
+    evidence: "we aim to either develop a new heat extractor with very low energy consumption, or to re-design"
+  - id: F13
+    kind: element
+    perspective: goals
+    text: "Problem: the period available for the development is very short"
+    evidence: "the period available for the development is very short"
+  - id: F14
+    kind: element
+    perspective: goals
+    text: "Problem: new refrigerants are very expensive"
+    evidence: "new refrigerants are very expensive"
+  - id: F15
+    kind: element
+    perspective: goals
+    text: "Constraint: the maximum energy production of the photovoltaic module is 50 kWh"
+    evidence: "the maximum energy production of the photovoltaic module is 50 kWh"
+  - id: F16
+    kind: relation
+    perspective: goals
+    text: "Constraint 'maximum energy production 50 kWh' relates to goal 'produce the remaining energy with the integrated photovoltaic module'"
+    evidence: "There is also a constraint related to producing the remaining energy for the heat pump with photovoltaic"
+  - id: F17
+    kind: element
+    perspective: actors
+    text: "Organisational unit: MultiHeat"
+    evidence: "Our company MultiHeat"
+  - id: F18
+    kind: element
+    perspective: actors
+    text: "Role: product owner"
+    evidence: "I work in the product development department as product owner"
+  - id: F19
+    kind: element
+    perspective: actors
+    text: "Organisational unit: product development department"
+    evidence: "I work in the product development department"
+  - id: F20
+    kind: relation
+    perspective: actors
+    text: "Product owner works in the product development department"
+    evidence: "I work in the product development department as product owner"
+  - id: F21
+    kind: relation
+    perspective: cross
+    text: "Product owner is responsible for the product Smart-Heat"
+    evidence: "In this role, I am responsible for our “Smart-Heat” product"
+  - id: F22
+    kind: attribute
+    perspective: product
+    text: "Smart-Heat is the next version the company will offer on the market"
+    evidence: "which is the next version we will offer on the market"
+  - id: F23
+    kind: relation
+    perspective: cross
+    text: "Product owner is in charge of the product innovation process"
+    evidence: "I am also in charge of the product innovation process"
+  - id: F24
+    kind: relation
+    perspective: cross
+    text: "The product innovation process is for the product Smart-Heat"
+    evidence: "the product innovation process for “Smart-Heat”"
+  - id: F25
+    kind: relation
+    perspective: cross
+    text: "Product owner is responsible for reaching goal 'most energy-efficient heating solution'"
+    evidence: "have to make sure that we reach our goal of the market’s most energy-efficient heating solution"
+  - id: F26
+    kind: element
+    perspective: actors
+    text: "Role: product designer"
+    evidence: "My colleague in the department is the product designer"
+  - id: F27
+    kind: relation
+    perspective: actors
+    text: "Product designer works in the product development department"
+    evidence: "My colleague in the department is the product designer"
+  - id: F28
+    kind: relation
+    perspective: cross
+    text: "Product designer is responsible for goal 'minimize the energy consumption of the heat pump'"
+    evidence: "he is responsible for minimizing the energy consumption of the heat pump"
+  - id: F29
+    kind: element
+    perspective: actors
+    text: "Organisational unit: marketing department"
+    evidence: "MultiHeat also has a marketing department"
+  - id: F30
+    kind: relation
+    perspective: actors
+    text: "Marketing department belongs to MultiHeat"
+    evidence: "MultiHeat also has a marketing department"
+  - id: F31
+    kind: element
+    perspective: actors
+    text: "Organisational unit: social media group"
+    evidence: "MultiHeat also has a marketing department, which consists of the social media group, and the print media group"
+  - id: F32
+    kind: element
+    perspective: actors
+    text: "Organisational unit: print media group"
+    evidence: "MultiHeat also has a marketing department, which consists of the social media group, and the print media group"
+  - id: F33
+    kind: relation
+    perspective: actors
+    text: "Social media group is part of the marketing department"
+    evidence: "MultiHeat also has a marketing department, which consists of the social media group, and the print media group"
+  - id: F34
+    kind: relation
+    perspective: actors
+    text: "Print media group is part of the marketing department"
+    evidence: "MultiHeat also has a marketing department, which consists of the social media group, and the print media group"
+  - id: F35
+    kind: element
+    perspective: actors
+    text: "Resource: printing press"
+    evidence: "MulitHeat’s printing press is belongs to the print media group"
+  - id: F36
+    kind: relation
+    perspective: actors
+    text: "Printing press belongs to the print media group"
+    evidence: "MulitHeat’s printing press is belongs to the print media group"
+  - id: F37
+    kind: element
+    perspective: process
+    text: "Process: product innovation process"
+    evidence: "The first step in the product innovation process is target setting"
+  - id: F38
+    kind: element
+    perspective: process
+    text: "Process: target setting"
+    evidence: "The first step in the product innovation process is target setting"
+  - id: F39
+    kind: relation
+    perspective: process
+    text: "Target setting is the first step of the product innovation process"
+    evidence: "The first step in the product innovation process is target setting"
+  - id: F40
+    kind: element
+    perspective: process
+    text: "Information set: customer survey"
+    evidence: "we need the customer survey as input"
+  - id: F41
+    kind: relation
+    perspective: process
+    text: "Customer survey is input to target setting"
+    evidence: "In target setting, we need the customer survey as input"
+  - id: F42
+    kind: element
+    perspective: process
+    text: "Information set: list of target features (target feature list)"
+    evidence: "use it to develop the list of target features"
+  - id: F43
+    kind: relation
+    perspective: process
+    text: "Target setting produces the list of target features"
+    evidence: "we need the customer survey as input and use it to develop the list of target features"
+  - id: F44
+    kind: element
+    perspective: process
+    text: "Process: define the product specification"
+    evidence: "The next step is to define the product specification"
+  - id: F45
+    kind: relation
+    perspective: process
+    text: "Define the product specification is the next step of the product innovation process, after target setting"
+    evidence: "The next step is to define the product specification"
+  - id: F46
+    kind: relation
+    perspective: process
+    text: "Target feature list is input to define the product specification"
+    evidence: "define the product specification based on the target feature list"
+  - id: F47
+    kind: element
+    perspective: process
+    text: "Information set: specification document"
+    evidence: "The result is the specification document"
+  - id: F48
+    kind: relation
+    perspective: process
+    text: "Define the product specification produces the specification document"
+    evidence: "The result is the specification document"
+  - id: F49
+    kind: element
+    perspective: process
+    text: "Process: product design"
+    evidence: "the step, the product design"
+  - id: F50
+    kind: relation
+    perspective: process
+    text: "Product design is the next step of the product innovation process, after the product specification"
+    evidence: "which is the input for the step, the product design"
+  - id: F51
+    kind: relation
+    perspective: process
+    text: "Specification document is input to product design"
+    evidence: "The result is the specification document, which is the input for the step, the product design"
+  - id: F52
+    kind: element
+    perspective: process
+    text: "Information set: design description"
+    evidence: "This process produces the design description"
+  - id: F53
+    kind: relation
+    perspective: process
+    text: "Product design produces the design description"
+    evidence: "This process produces the design description"
+  - id: F54
+    kind: attribute
+    perspective: process
+    text: "Product design concludes the innovation process"
+    evidence: "This process produces the design description and concludes the innovation process"
+  - id: F55
+    kind: relation
+    perspective: cross
+    text: "Product owner is responsible for target setting"
+    evidence: "As the product owner, I am responsible for both steps, target setting and product specification"
+  - id: F56
+    kind: relation
+    perspective: cross
+    text: "Product owner is responsible for the product specification"
+    evidence: "As the product owner, I am responsible for both steps, target setting and product specification"
+  - id: F57
+    kind: relation
+    perspective: cross
+    text: "Product designer is in charge of product design"
+    evidence: "the product designer is in charge of product design process"
+  - id: F58
+    kind: element
+    perspective: process
+    text: "Process: marketing campaign process"
+    evidence: "The process of a marketing campaign consists of four steps"
+  - id: F59
+    kind: element
+    perspective: process
+    text: "Process: plan the marketing campaign"
+    evidence: "it starts with planning the marketing campaign"
+  - id: F60
+    kind: relation
+    perspective: process
+    text: "Planning the marketing campaign is the first step of the marketing campaign process"
+    evidence: "The process of a marketing campaign consists of four steps: it starts with planning the marketing campaign"
+  - id: F61
+    kind: element
+    perspective: process
+    text: "Information set: campaign target document (document describing the campaign target)"
+    evidence: "a document describing the campaign target"
+  - id: F62
+    kind: relation
+    perspective: process
+    text: "Campaign target document is input to planning the marketing campaign"
+    evidence: "This step takes a document describing the campaign target as input"
+  - id: F63
+    kind: element
+    perspective: process
+    text: "Information set: campaign plan"
+    evidence: "develops the campaign plan"
+  - id: F64
+    kind: relation
+    perspective: process
+    text: "Planning the marketing campaign produces the campaign plan"
+    evidence: "This step takes a document describing the campaign target as input and develops the campaign plan"
+  - id: F65
+    kind: element
+    perspective: process
+    text: "Process: social media campaign"
+    evidence: "the social media campaign and the print media campaign"
+  - id: F66
+    kind: element
+    perspective: process
+    text: "Process: print media campaign"
+    evidence: "the social media campaign and the print media campaign"
+  - id: F67
+    kind: relation
+    perspective: process
+    text: "Social media campaign is a step of the marketing campaign process"
+    evidence: "Afterwards, two steps happen in parallel: the social media campaign"
+  - id: F68
+    kind: relation
+    perspective: process
+    text: "Print media campaign is a step of the marketing campaign process"
+    evidence: "Afterwards, two steps happen in parallel: the social media campaign and the print media campaign"
+  - id: F69
+    kind: relation
+    perspective: process
+    text: "After planning, social media campaign and print media campaign run in parallel"
+    evidence: "Afterwards, two steps happen in parallel"
+  - id: F70
+    kind: relation
+    perspective: process
+    text: "Campaign plan is input to the social media campaign"
+    evidence: "Both are based on the campaign plan"
+  - id: F71
+    kind: relation
+    perspective: process
+    text: "Campaign plan is input to the print media campaign"
+    evidence: "Both are based on the campaign plan"
+  - id: F72
+    kind: element
+    perspective: process
+    text: "Information set: campaign statistics"
+    evidence: "both deliver some statistics about the campaign"
+  - id: F73
+    kind: relation
+    perspective: process
+    text: "Social media campaign delivers campaign statistics"
+    evidence: "both deliver some statistics about the campaign"
+  - id: F74
+    kind: relation
+    perspective: process
+    text: "Print media campaign delivers campaign statistics"
+    evidence: "both deliver some statistics about the campaign"
+  - id: F75
+    kind: element
+    perspective: process
+    text: "Process: supervise the campaign results"
+    evidence: "the supervision of the campaign results"
+  - id: F76
+    kind: relation
+    perspective: process
+    text: "Supervising the campaign results is the last step of the marketing campaign process"
+    evidence: "The last step is the supervision of the campaign results"
+  - id: F77
+    kind: element
+    perspective: process
+    text: "Information set: (campaign) result document"
+    evidence: "produces a result document"
+  - id: F78
+    kind: relation
+    perspective: process
+    text: "Supervising the campaign results produces the result document"
+    evidence: "the supervision of the campaign results that produces a result document"
+  - id: F79
+    kind: relation
+    perspective: cross
+    text: "Marketing department is responsible for planning the marketing campaign"
+    evidence: "The marketing department is responsible for steps of this process"
+  - id: F80
+    kind: relation
+    perspective: cross
+    text: "Marketing department is responsible for the social media campaign"
+    evidence: "The marketing department is responsible for steps of this process"
+  - id: F81
+    kind: relation
+    perspective: cross
+    text: "Marketing department is responsible for the print media campaign"
+    evidence: "The marketing department is responsible for steps of this process"
+  - id: F82
+    kind: relation
+    perspective: cross
+    text: "Marketing department is responsible for supervising the campaign results"
+    evidence: "The marketing department is responsible for steps of this process"
+  - id: F83
+    kind: element
+    perspective: technical
+    text: "IT system: production system"
+    evidence: "the production system and the version management system"
+  - id: F84
+    kind: element
+    perspective: technical
+    text: "IT system: version management system"
+    evidence: "the production system and the version management system"
+  - id: F85
+    kind: relation
+    perspective: cross
+    text: "Product innovation process uses the production system"
+    evidence: "The product innovation process uses two IT-systems: the production system"
+  - id: F86
+    kind: relation
+    perspective: cross
+    text: "Product innovation process uses the version management system"
+    evidence: "The product innovation process uses two IT-systems: the production system and the version management system"
+  - id: F87
+    kind: attribute
+    perspective: technical
+    text: "The production system is the most important IT system"
+    evidence: "The production system is the most important one"
+  - id: F88
+    kind: relation
+    perspective: technical
+    text: "Version management system supports the production system"
+    evidence: "The version management system supports the production system"
+  - id: F89
+    kind: element
+    perspective: technical
+    text: "IT component: database system"
+    evidence: "the database system, the transaction middleware and the user interface"
+  - id: F90
+    kind: element
+    perspective: technical
+    text: "IT component: transaction middleware"
+    evidence: "the database system, the transaction middleware and the user interface"
+  - id: F91
+    kind: element
+    perspective: technical
+    text: "IT component: user interface"
+    evidence: "the database system, the transaction middleware and the user interface"
+  - id: F92
+    kind: relation
+    perspective: technical
+    text: "Database system is a component of the production system"
+    evidence: "The production system consists of three components: the database system"
+  - id: F93
+    kind: relation
+    perspective: technical
+    text: "Transaction middleware is a component of the production system"
+    evidence: "The production system consists of three components: the database system, the transaction middleware"
+  - id: F94
+    kind: relation
+    perspective: technical
+    text: "User interface is a component of the production system"
+    evidence: "The production system consists of three components: the database system, the transaction middleware and the user interface"
+  - id: F95
+    kind: element
+    perspective: technical
+    text: "IT system: social media studio"
+    evidence: "the social media studio"
+  - id: F96
+    kind: relation
+    perspective: cross
+    text: "Social media studio is used in the marketing campaign"
+    evidence: "The IT system used in the marketing campaign is the social media studio"
+  - id: F97
+    kind: element
+    perspective: technical
+    text: "IT component: SM authoring system"
+    evidence: "the SM authoring system"
+  - id: F98
+    kind: element
+    perspective: technical
+    text: "IT component: SM life system"
+    evidence: "the SM life system"
+  - id: F99
+    kind: relation
+    perspective: technical
+    text: "SM authoring system is part of the social media studio"
+    evidence: "the social media studio, which consists of the SM authoring system"
+  - id: F100
+    kind: relation
+    perspective: technical
+    text: "SM life system is part of the social media studio"
+    evidence: "the social media studio, which consists of the SM authoring system and the SM life system"
+  - id: F101
+    kind: element
+    perspective: technical
+    text: "IT component: SM repository"
+    evidence: "Both share the SM repository"
+  - id: F102
+    kind: relation
+    perspective: technical
+    text: "SM repository is a component of the SM authoring system"
+    evidence: "Both share the SM repository"
+  - id: F103
+    kind: relation
+    perspective: technical
+    text: "SM repository is a component of the SM life system"
+    evidence: "Both share the SM repository"
+  - id: F104
+    kind: element
+    perspective: product
+    text: "Product: Smart-Heat"
+    evidence: "Our product “Smart-Heat”"
+  - id: F105
+    kind: element
+    perspective: product
+    text: "Component: indoor module"
+    evidence: "the indoor module and the outdoor module"
+  - id: F106
+    kind: element
+    perspective: product
+    text: "Component: outdoor module"
+    evidence: "the indoor module and the outdoor module"
+  - id: F107
+    kind: relation
+    perspective: product
+    text: "Smart-Heat consists of the indoor module"
+    evidence: "Our product “Smart-Heat” consists of the indoor module"
+  - id: F108
+    kind: relation
+    perspective: product
+    text: "Smart-Heat consists of the outdoor module"
+    evidence: "Our product “Smart-Heat” consists of the indoor module and the outdoor module"
+  - id: F109
+    kind: element
+    perspective: product
+    text: "Feature: energy-efficient"
+    evidence: "SmartHeat is energy-efficient"
+  - id: F110
+    kind: relation
+    perspective: product
+    text: "Smart-Heat has the feature energy-efficient"
+    evidence: "The most important feature for our clients is that SmartHeat is energy-efficient"
+  - id: F111
+    kind: attribute
+    perspective: product
+    text: "Energy-efficiency is the most important feature for the clients"
+    evidence: "The most important feature for our clients is that SmartHeat is energy-efficient"
+  - id: F112
+    kind: element
+    perspective: product
+    text: "Component: photovoltaic module"
+    evidence: "the photovoltaic module and the outdoor air exchange unit"
+  - id: F113
+    kind: element
+    perspective: product
+    text: "Component: outdoor air exchange unit"
+    evidence: "the photovoltaic module and the outdoor air exchange unit"
+  - id: F114
+    kind: relation
+    perspective: product
+    text: "Outdoor module consists of the photovoltaic module"
+    evidence: "The outdoor module also consists of two modules: the photovoltaic module"
+  - id: F115
+    kind: relation
+    perspective: product
+    text: "Outdoor module consists of the outdoor air exchange unit"
+    evidence: "The outdoor module also consists of two modules: the photovoltaic module and the outdoor air exchange unit"
+  - id: F116
+    kind: element
+    perspective: product
+    text: "Feature: zero-emission energy production"
+    evidence: "The photovoltaic module has the feature of zero-emission energy production"
+  - id: F117
+    kind: relation
+    perspective: product
+    text: "Photovoltaic module has the feature zero-emission energy production"
+    evidence: "The photovoltaic module has the feature of zero-emission energy production"
+  - id: F118
+    kind: element
+    perspective: product
+    text: "Service: maintenance and trouble-shooting"
+    evidence: "the company also offers the “maintenance and trouble-shooting” service"
+  - id: F119
+    kind: element
+    perspective: product
+    text: "Service component: annual service"
+    evidence: "includes the annual service"
+  - id: F120
+    kind: element
+    perspective: product
+    text: "Service component: repair"
+    evidence: "repair (if required)"
+  - id: F121
+    kind: element
+    perspective: product
+    text: "Service component: service kit"
+    evidence: "and a service kit"
+  - id: F122
+    kind: relation
+    perspective: product
+    text: "Maintenance and trouble-shooting includes the annual service"
+    evidence: "that includes the annual service"
+  - id: F123
+    kind: relation
+    perspective: product
+    text: "Maintenance and trouble-shooting includes repair"
+    evidence: "that includes the annual service, repair (if required)"
+  - id: F124
+    kind: relation
+    perspective: product
+    text: "Maintenance and trouble-shooting includes a service kit"
+    evidence: "that includes the annual service, repair (if required), and a service kit"
+  - id: F125
+    kind: attribute
+    perspective: product
+    text: "Repair is included only if required"
+    evidence: "repair (if required)"
+  - id: F126
+    kind: element
+    perspective: concepts
+    text: "Concept: energy-efficiency"
+    evidence: "Energy-efficiency can be calculated"
+  - id: F127
+    kind: attribute
+    perspective: concepts
+    text: "Energy-efficiency is calculated as the energy output for heating divided by the energy consumption"
+    evidence: "Energy-efficiency can be calculated as the energy output for heating divided by the energy consumption"
+  - id: F128
+    kind: element
+    perspective: concepts
+    text: "Concept: energy consumption"
+    evidence: "Energy consumption is measured in kilowatt-hours (kWh)"
+  - id: F129
+    kind: attribute
+    perspective: concepts
+    text: "Energy consumption is measured in kWh"
+    evidence: "Energy consumption is measured in kilowatt-hours (kWh)"
+  - id: F130
+    kind: element
+    perspective: concepts
+    text: "Concept: customer survey"
+    evidence: "The customer survey provides an overview"
+  - id: F131
+    kind: attribute
+    perspective: concepts
+    text: "Customer survey gives an overview of what customers expect for the next version of the products"
+    evidence: "The customer survey provides an overview what our customers expect for the next version of our products"
+  - id: F132
+    kind: element
+    perspective: concepts
+    text: "Concept: feature"
+    evidence: "Feature is something the customer wants the product to have"
+  - id: F133
+    kind: attribute
+    perspective: concepts
+    text: "Feature is something the customer wants the product to have"
+    evidence: "Feature is something the customer wants the product to have"
+  - id: F134
+    kind: element
+    perspective: concepts
+    text: "Concept: target feature"
+    evidence: "Target feature is a feature we will implement"
+  - id: F135
+    kind: attribute
+    perspective: concepts
+    text: "Target feature is a feature to be implemented in the next version of the product"
+    evidence: "Target feature is a feature we will implement in the next version of the product"
+  - id: F136
+    kind: element
+    perspective: concepts
+    text: "Concept: specification document"
+    evidence: "Specification document defines"
+  - id: F137
+    kind: attribute
+    perspective: concepts
+    text: "Specification document defines the functional and non-functional characteristics to be offered by the product"
+    evidence: "Specification document defines the functional and non-functional characteristics to be offered by the product"
+  - id: F138
+    kind: element
+    perspective: concepts
+    text: "Concept: design description"
+    evidence: "Design description defines"
+  - id: F139
+    kind: attribute
+    perspective: concepts
+    text: "Design description defines the main building blocks of a product with their interfaces"
+    evidence: "Design description defines the main building blocks of a product with their interfaces"
+  - id: F140
+    kind: element
+    perspective: concepts
+    text: "Concept: zero-emission energy production"
+    evidence: "Zero-emission energy production means"
+  - id: F141
+    kind: attribute
+    perspective: concepts
+    text: "Zero-emission energy production means energy is produced without CO2 emissions"
+    evidence: "Zero-emission energy production means that energy is produced without CO2 emissions"
+  - id: F142
+    kind: element
+    perspective: concepts
+    text: "Concept: heat pump"
+    evidence: "Heat pump extracts heat"
+  - id: F143
+    kind: attribute
+    perspective: concepts
+    text: "Heat pump extracts heat from the environment to be used to heat buildings"
+    evidence: "Heat pump extracts heat from the environment to be used to heat buildings"
+  - id: F144
+    kind: attribute
+    perspective: concepts
+    text: "Heat pump is characterized by energy-efficiency"
+    evidence: "Heat pumps are characterized by their energy-efficiency"
+  - id: F145
+    kind: attribute
+    perspective: concepts
+    text: "Heat pump is characterized by energy consumption"
+    evidence: "Heat pumps are characterized by their energy-efficiency, energy consumption"
+  - id: F146
+    kind: attribute
+    perspective: concepts
+    text: "Heat pump is characterized by features"
+    evidence: "Heat pumps are characterized by their energy-efficiency, energy consumption and features"
+  - id: F147
+    kind: element
+    perspective: concepts
+    text: "Concept: campaign target document"
+    evidence: "Campaign target document defines"
+  - id: F148
+    kind: attribute
+    perspective: concepts
+    text: "Campaign target document defines the target group"
+    evidence: "Campaign target document defines the target group"
+  - id: F149
+    kind: attribute
+    perspective: concepts
+    text: "Campaign target document defines the campaign start date"
+    evidence: "campaign start and end date"
+  - id: F150
+    kind: attribute
+    perspective: concepts
+    text: "Campaign target document defines the campaign end date"
+    evidence: "campaign start and end date"
+  - id: F151
+    kind: attribute
+    perspective: concepts
+    text: "Campaign target document defines the campaign budget"
+    evidence: "the campaign budget"
+  - id: F152
+    kind: element
+    perspective: concepts
+    text: "Concept: campaign plan"
+    evidence: "Campaign plan describes"
+  - id: F153
+    kind: attribute
+    perspective: concepts
+    text: "Campaign plan describes what social media activities and print media products are part of the campaign"
+    evidence: "Campaign plan describes what social media activities and print media products are part of the campaign"
+  - id: F154
+    kind: element
+    perspective: concepts
+    text: "Concept: campaign statistics"
+    evidence: "Campaign statistics summarizes"
+  - id: F155
+    kind: attribute
+    perspective: concepts
+    text: "Campaign statistics summarizes the response rates for the social media and print media activities"
+    evidence: "Campaign statistics summarizes the response rates for the social media and print media activities"
+  - id: F156
+    kind: element
+    perspective: concepts
+    text: "Concept: campaign result document"
+    evidence: "Campaign result document summarizes"
+  - id: F157
+    kind: attribute
+    perspective: concepts
+    text: "Campaign result document summarizes the statistics and compares them with the campaign target"
+    evidence: "Campaign result document summarizes the statistics and compares them with the campaign target"
+not_in_text:
+  - "Individual persons or names for the roles"
+  - "A cause for the problem 'energy consumption too high'"
+  - "Any process after the innovation process, such as production"
+  - "Attributes such as priority or criticality of goals"
+  - "That the product development department is part of the company (stated only in #4)"
+  - "Whether the sub-goals of the main goal are AND or OR (the text says 'To achieve this, we aim to ...')"
+  - "Which goal each heat-extractor problem hinders: the text names both problems right after the alternatives but does not link them"
+  - "An input of the campaign statistics to the supervision step (the text only says it is the last step)"
+  - "A process that uses the printing press"
+  - "Roles inside the marketing department and its groups"

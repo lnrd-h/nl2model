@@ -1,0 +1,14 @@
+id: own02
+kind: weakness
+origin: llm-generated
+generated_by: Claude Opus 5.5
+generated: 2026-10-26
+reviewed: false
+topic: damage reports at a property management company (as-is)
+license: CC BY 4.0
+words: 160
+facts: 29
+difficulty: medium
+constructs: [sequence, decision with two outcomes, recurring collection, roles]
+weaknesses: "duplicate inspection, media break, tenant never informed (W1 to W3 in facts.yaml)"
+difficulty_basis: "fact count: easy up to 25, medium 26 to 35, hard above 35 (recalibrated 26.10.2026, atomic facts)"

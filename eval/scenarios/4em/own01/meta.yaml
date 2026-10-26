@@ -1,0 +1,20 @@
+id: "own01"
+kind: "weakness"
+scenario_title: "Holmberg Kitchens (made-to-measure kitchens), as-is situation"
+source: "own"
+language: "en"
+origin: "llm-generated (Claude Opus 5.5)"
+reviewed: false
+words: 295
+facts: 61
+facts_by_kind:
+  element: 28
+  relation: 27
+  attribute: 6
+cross_facts: 11
+difficulty: easy
+difficulty_basis: "length comparable to Kolev #1 (about 300 words), so easy on the Kolev scale; recalibrated 26.10.2026"
+weaknesses: 6
+notes:
+  - "Free-form prose without sub-model headings, like the Kolev tangled style."
+  - "Weaknesses are stated in the text; measured is whether they stay in the model (fidelity, C12)."

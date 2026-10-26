@@ -1,0 +1,141 @@
+scenario: own04
+facts:
+  - id: F1
+    kind: element
+    text: "Task: plan the inspection date"
+    evidence: "The scheduler plans the inspection date"
+  - id: F2
+    kind: relation
+    text: "The scheduler performs Plan the inspection date"
+    evidence: "The scheduler plans the inspection date"
+  - id: F3
+    kind: element
+    text: "Task: assign a technician"
+    evidence: "assigns a technician"
+  - id: F4
+    kind: relation
+    text: "The scheduler performs Assign a technician"
+    evidence: "The scheduler plans the inspection date and assigns a technician"
+  - id: F5
+    kind: element
+    text: "Task: perform the inspection, which consists of three steps"
+    evidence: "the technician performs the inspection, which consists of three steps"
+  - id: F6
+    kind: relation
+    text: "The technician performs the inspection"
+    evidence: "On site, the technician performs the inspection"
+  - id: F7
+    kind: relation
+    text: "Assign a technician happens before the inspection"
+    evidence: "assigns a technician. On site, the technician performs the inspection"
+  - id: F8
+    kind: relation
+    text: "Test the emergency brake is a step of the inspection"
+    evidence: "test the emergency brake"
+  - id: F9
+    kind: relation
+    text: "Check the door sensors is a step of the inspection"
+    evidence: "check the door sensors"
+  - id: F10
+    kind: relation
+    text: "Measure the wear of the suspension ropes is a step of the inspection"
+    evidence: "measure the wear of the suspension ropes"
+  - id: F11
+    kind: relation
+    text: "Test the emergency brake happens before Check the door sensors"
+    evidence: "three steps in a fixed order: test the emergency brake, check the door sensors"
+  - id: F12
+    kind: relation
+    text: "Check the door sensors happens before Measure the wear of the suspension ropes"
+    evidence: "check the door sensors and measure the wear of the suspension ropes"
+  - id: F13
+    kind: element
+    text: "Document: the inspection report, a form recording the result of each step"
+    evidence: "the inspection report, a form that records the result of each step"
+  - id: F14
+    kind: relation
+    text: "The technician fills in the inspection report during the three inspection steps"
+    evidence: "During all three steps, the technician fills in the inspection report"
+  - id: F15
+    kind: element
+    text: "Event: a broken safety part is found"
+    evidence: "finds a broken safety part"
+  - id: F16
+    kind: relation
+    text: "Finding a broken safety part at any point during the inspection stops the inspection at once"
+    evidence: "If the technician finds a broken safety part at any point during the inspection, he stops the inspection at once"
+  - id: F17
+    kind: element
+    text: "Task: take the lift out of service"
+    evidence: "takes the lift out of service"
+  - id: F18
+    kind: element
+    text: "Task: report the fault to the scheduler"
+    evidence: "reports the fault to the scheduler"
+  - id: F19
+    kind: relation
+    text: "Stopping the inspection is followed by Take the lift out of service"
+    evidence: "he stops the inspection at once, takes the lift out of service"
+  - id: F20
+    kind: relation
+    text: "Take the lift out of service happens before Report the fault"
+    evidence: "takes the lift out of service and reports the fault"
+  - id: F21
+    kind: relation
+    text: "The technician performs Take the lift out of service"
+    evidence: "he stops the inspection at once, takes the lift out of service"
+  - id: F22
+    kind: relation
+    text: "The technician performs Report the fault to the scheduler"
+    evidence: "he stops the inspection at once, takes the lift out of service and reports the fault to the scheduler"
+  - id: F23
+    kind: element
+    text: "Task: hand the completed inspection report to the quality engineer"
+    evidence: "the technician hands the completed inspection report to the quality engineer"
+  - id: F24
+    kind: relation
+    text: "If no broken safety part is found, Hand the report to the quality engineer follows the inspection"
+    evidence: "Otherwise, the technician hands the completed inspection report to the quality engineer"
+  - id: F25
+    kind: element
+    text: "Task: decide whether the lift passes"
+    evidence: "decides whether the lift passes"
+  - id: F26
+    kind: relation
+    text: "The quality engineer performs Decide whether the lift passes"
+    evidence: "the quality engineer, who reads it and decides whether the lift passes"
+  - id: F27
+    kind: relation
+    text: "Decide whether the lift passes uses (reads) the inspection report"
+    evidence: "who reads it and decides"
+  - id: F28
+    kind: element
+    text: "Task: issue the inspection certificate"
+    evidence: "the quality engineer issues the inspection certificate"
+  - id: F29
+    kind: relation
+    text: "If the lift passes, the quality engineer performs Issue the inspection certificate"
+    evidence: "If it passes, the quality engineer issues the inspection certificate"
+  - id: F30
+    kind: element
+    text: "Task: plan a repair"
+    evidence: "the scheduler plans a repair"
+  - id: F31
+    kind: relation
+    text: "If the lift fails, the scheduler performs Plan a repair"
+    evidence: "If it fails, the scheduler plans a repair"
+  - id: F32
+    kind: attribute
+    text: "Decide whether the lift passes has a deadline of three working days"
+    evidence: "The quality engineer must decide within three working days"
+  - id: F33
+    kind: relation
+    text: "If no decision has been made within three working days, the head of the service department takes over and makes the decision instead of the quality engineer"
+    evidence: "if no decision has been made by then, the head of the service department takes over and makes the decision instead"
+not_in_text:
+  - "Sending the certificate to the building owner"
+  - "Repairing the lift after the fault report, or putting it back into service"
+  - "A repeated inspection after the repair"
+  - "A notification of the building owner or of an authority"
+  - "Payment or invoicing of the inspection"
+  - "Rules for what happens after the head of the service department decides"

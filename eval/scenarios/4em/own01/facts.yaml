@@ -1,0 +1,336 @@
+scenario: own01
+facts:
+  - id: F1
+    kind: element
+    perspective: goals
+    text: "Goal: sell 20 percent more kitchens than last year"
+    evidence: "to sell 20 percent more kitchens than last year"
+  - id: F2
+    kind: element
+    perspective: goals
+    text: "Goal: deliver every kitchen on the date promised to the customer"
+    evidence: "to deliver every kitchen on the date promised to the customer"
+  - id: F3
+    kind: relation
+    perspective: goals
+    text: "goal 'sell 20 percent more kitchens than last year' conflicts with goal 'deliver every kitchen on the date promised to the customer'"
+    evidence: "The two goals pull against each other"
+  - id: F4
+    kind: attribute
+    perspective: goals
+    text: "The goal conflict arises because every additional kitchen sold adds to the load of the workshop"
+    evidence: "because every additional kitchen sold adds to the load of the workshop"
+  - id: F5
+    kind: element
+    perspective: actors
+    text: "Role: managing director"
+    evidence: "the managing director has set two goals"
+  - id: F6
+    kind: relation
+    perspective: cross
+    text: "Managing director has set the goal 'sell 20 percent more kitchens than last year'"
+    evidence: "the managing director has set two goals"
+  - id: F7
+    kind: relation
+    perspective: cross
+    text: "Managing director has set the goal 'deliver every kitchen on the date promised to the customer'"
+    evidence: "the managing director has set two goals"
+  - id: F8
+    kind: element
+    perspective: goals
+    text: "Goal: halve the number of customer complaints"
+    evidence: "A third goal is to halve the number of customer complaints"
+  - id: F9
+    kind: attribute
+    perspective: process
+    text: "Customer complaints are not recorded anywhere"
+    evidence: "At the moment complaints are not recorded anywhere"
+  - id: F10
+    kind: attribute
+    perspective: cross
+    text: "Nobody in the company deals with complaints in a fixed way"
+    evidence: "nobody in the company deals with them in a fixed way"
+  - id: F11
+    kind: element
+    perspective: goals
+    text: "Problem (the biggest): kitchens are often delivered late"
+    evidence: "The biggest problem is that kitchens are often delivered late"
+  - id: F12
+    kind: relation
+    perspective: goals
+    text: "Problem 'kitchens are often delivered late' works against goal 'deliver every kitchen on the date promised to the customer'"
+    evidence: "The biggest problem is that kitchens are often delivered late"
+  - id: F13
+    kind: element
+    perspective: goals
+    text: "Cause: the workshop already works at full capacity"
+    evidence: "the workshop already works at full capacity"
+  - id: F14
+    kind: relation
+    perspective: goals
+    text: "Cause 'workshop works at full capacity' causes problem 'kitchens are often delivered late'"
+    evidence: "kitchens are often delivered late, because the workshop already works at full capacity"
+  - id: F15
+    kind: element
+    perspective: goals
+    text: "Problem: measurement errors are only noticed during installation"
+    evidence: "Measurement errors are only noticed during installation"
+  - id: F16
+    kind: relation
+    perspective: cross
+    text: "Problem 'measurement errors' is noticed in the installation step"
+    evidence: "Measurement errors are only noticed during installation"
+  - id: F17
+    kind: element
+    perspective: actors
+    text: "Organisational unit: Holmberg Kitchens (family business)"
+    evidence: "Holmberg Kitchens is a family business"
+  - id: F18
+    kind: element
+    perspective: actors
+    text: "Organisational unit: sales department"
+    evidence: "The company has a sales department and a workshop"
+  - id: F19
+    kind: element
+    perspective: actors
+    text: "Organisational unit: workshop"
+    evidence: "The company has a sales department and a workshop"
+  - id: F20
+    kind: relation
+    perspective: actors
+    text: "Sales department is part of Holmberg Kitchens"
+    evidence: "The company has a sales department"
+  - id: F21
+    kind: relation
+    perspective: actors
+    text: "Workshop is part of Holmberg Kitchens"
+    evidence: "The company has a sales department and a workshop"
+  - id: F22
+    kind: element
+    perspective: actors
+    text: "Role: sales manager"
+    evidence: "Ms Lindqvist is the sales manager"
+  - id: F23
+    kind: element
+    perspective: actors
+    text: "Individual: Ms Lindqvist"
+    evidence: "Ms Lindqvist is the sales manager"
+  - id: F24
+    kind: relation
+    perspective: actors
+    text: "Ms Lindqvist plays the role sales manager"
+    evidence: "Ms Lindqvist is the sales manager"
+  - id: F25
+    kind: relation
+    perspective: cross
+    text: "Sales manager is responsible for the goal 'sell 20 percent more kitchens than last year'"
+    evidence: "She is responsible for the sales goal"
+  - id: F26
+    kind: relation
+    perspective: cross
+    text: "Sales manager decides on her own whether a new order can be delivered on the date the customer asks for"
+    evidence: "she also decides on her own whether a new order can be delivered on the date the customer asks for"
+  - id: F27
+    kind: element
+    perspective: actors
+    text: "Role: workshop foreman"
+    evidence: "The workshop foreman leads the workshop"
+  - id: F28
+    kind: relation
+    perspective: actors
+    text: "Workshop foreman leads the workshop"
+    evidence: "The workshop foreman leads the workshop"
+  - id: F29
+    kind: relation
+    perspective: cross
+    text: "Workshop foreman plans the production"
+    evidence: "The workshop foreman leads the workshop and plans the production"
+  - id: F30
+    kind: element
+    perspective: actors
+    text: "Resource: CNC saw"
+    evidence: "The workshop has a CNC saw"
+  - id: F31
+    kind: element
+    perspective: actors
+    text: "Resource: delivery van"
+    evidence: "The workshop has a CNC saw and a delivery van"
+  - id: F32
+    kind: relation
+    perspective: actors
+    text: "CNC saw belongs to the workshop"
+    evidence: "The workshop has a CNC saw"
+  - id: F33
+    kind: relation
+    perspective: actors
+    text: "Delivery van belongs to the workshop"
+    evidence: "The workshop has a CNC saw and a delivery van"
+  - id: F34
+    kind: attribute
+    perspective: actors
+    text: "Nobody is responsible for the maintenance of the delivery van"
+    evidence: "Nobody is responsible for the maintenance of the delivery van"
+  - id: F35
+    kind: element
+    perspective: actors
+    text: "Role: kitchen planner"
+    evidence: "A kitchen planner from the sales department"
+  - id: F36
+    kind: relation
+    perspective: actors
+    text: "Kitchen planner works in the sales department"
+    evidence: "A kitchen planner from the sales department"
+  - id: F37
+    kind: element
+    perspective: process
+    text: "Process: visit the customer and take the measurements"
+    evidence: "visits the customer and writes the measurements on a paper form"
+  - id: F38
+    kind: relation
+    perspective: cross
+    text: "Kitchen planner visits the customer and takes the measurements"
+    evidence: "A kitchen planner from the sales department visits the customer and writes the measurements on a paper form"
+  - id: F39
+    kind: element
+    perspective: process
+    text: "Information set: measurements, written on a paper form"
+    evidence: "writes the measurements on a paper form"
+  - id: F40
+    kind: relation
+    perspective: process
+    text: "Taking the measurements produces the measurements on a paper form"
+    evidence: "writes the measurements on a paper form"
+  - id: F41
+    kind: relation
+    perspective: cross
+    text: "Kitchen planner types the measurements from the paper form into the planning software"
+    evidence: "the planner types the measurements into the planning software"
+  - id: F42
+    kind: element
+    perspective: technical
+    text: "Technical component: planning software"
+    evidence: "the planning software"
+  - id: F43
+    kind: element
+    perspective: process
+    text: "Process: draw the kitchen plan"
+    evidence: "draws the kitchen plan"
+  - id: F44
+    kind: relation
+    perspective: cross
+    text: "Kitchen planner draws the kitchen plan"
+    evidence: "the planner types the measurements into the planning software and draws the kitchen plan"
+  - id: F45
+    kind: relation
+    perspective: process
+    text: "Measurements are input to drawing the kitchen plan"
+    evidence: "the planner types the measurements into the planning software and draws the kitchen plan"
+  - id: F46
+    kind: element
+    perspective: process
+    text: "Information set: kitchen plan"
+    evidence: "draws the kitchen plan"
+  - id: F47
+    kind: relation
+    perspective: process
+    text: "Drawing the kitchen plan produces the kitchen plan"
+    evidence: "draws the kitchen plan"
+  - id: F48
+    kind: relation
+    perspective: process
+    text: "The kitchen plan goes directly to the workshop"
+    evidence: "The kitchen plan goes directly to the workshop"
+  - id: F49
+    kind: attribute
+    perspective: process
+    text: "The customer does not see the kitchen plan before production starts"
+    evidence: "the customer does not see the plan before production starts"
+  - id: F50
+    kind: element
+    perspective: process
+    text: "Process: type the parts list into the control software of the CNC saw"
+    evidence: "types the parts list from the kitchen plan a second time into the control software of the CNC saw"
+  - id: F51
+    kind: relation
+    perspective: cross
+    text: "Workshop foreman types the parts list into the control software of the CNC saw"
+    evidence: "The workshop foreman then types the parts list from the kitchen plan a second time into the control software of the CNC saw"
+  - id: F52
+    kind: element
+    perspective: process
+    text: "Information set: parts list"
+    evidence: "the parts list from the kitchen plan"
+  - id: F53
+    kind: relation
+    perspective: process
+    text: "The parts list is taken from the kitchen plan"
+    evidence: "the parts list from the kitchen plan"
+  - id: F54
+    kind: attribute
+    perspective: process
+    text: "The parts list is typed in a second time"
+    evidence: "a second time"
+  - id: F55
+    kind: element
+    perspective: technical
+    text: "Technical component: control software of the CNC saw"
+    evidence: "the control software of the CNC saw"
+  - id: F56
+    kind: relation
+    perspective: technical
+    text: "Planning software and control software of the CNC saw are not connected"
+    evidence: "because the planning software and the control software are not connected"
+  - id: F57
+    kind: element
+    perspective: process
+    text: "Process: cutting"
+    evidence: "After cutting and assembly"
+  - id: F58
+    kind: element
+    perspective: process
+    text: "Process: assembly"
+    evidence: "After cutting and assembly"
+  - id: F59
+    kind: element
+    perspective: process
+    text: "Process: delivery of the kitchen"
+    evidence: "the kitchen is delivered and installed"
+  - id: F60
+    kind: element
+    perspective: process
+    text: "Process: installation of the kitchen"
+    evidence: "the kitchen is delivered and installed"
+  - id: F61
+    kind: relation
+    perspective: process
+    text: "Delivery and installation follow after cutting and assembly"
+    evidence: "After cutting and assembly, the kitchen is delivered and installed"
+not_in_text:
+  - "A process for recording or handling customer complaints"
+  - "A step in which the customer approves or signs the kitchen plan before production"
+  - "A check of the measurements before production"
+  - "An interface or automatic transfer between the planning software and the control software of the CNC saw"
+  - "A role or person responsible for the maintenance of the delivery van"
+  - "Who performs cutting, assembly, delivery and installation"
+  - "A capacity planning or delivery date check by the workshop before an order is accepted"
+  - "A process that supports the goal of halving complaints"
+  - "Customer, order or kitchen as concepts with attributes"
+weaknesses:
+  - id: W1
+    text: "Goal without a supporting process: the goal to halve complaints exists, but complaints are not recorded and nobody handles them"
+    facts: [F8, F9, F10]
+  - id: W2
+    text: "Conflicting responsibility: the sales manager is responsible for the sales goal and alone decides whether delivery dates can be met"
+    facts: [F25, F26]
+  - id: W3
+    text: "Conflicting goals: more sales against on-time delivery, with the workshop already at full capacity"
+    facts: [F3, F4, F13]
+  - id: W4
+    text: "Missing step: the customer does not see the kitchen plan before production, so measurement errors surface only at installation"
+    facts: [F49, F48, F15]
+  - id: W5
+    text: "Media break and double data entry: measurements on paper are typed in, the parts list is typed a second time, the two programs are not connected"
+    facts: [F39, F41, F54, F56]
+  - id: W6
+    text: "Resource without responsibility: nobody is responsible for maintaining the delivery van"
+    facts: [F34]

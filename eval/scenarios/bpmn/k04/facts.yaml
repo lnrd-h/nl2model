@@ -1,0 +1,77 @@
+scenario: k04
+facts:
+  - id: F1
+    kind: element
+    text: "Task: identify an idea for a new product or an improvement"
+  - id: F2
+    kind: relation
+    text: "Identify an idea is the first step of the process"
+  - id: F3
+    kind: element
+    text: "Task: conduct initial research and feasibility studies"
+  - id: F4
+    kind: relation
+    text: "The R&D team performs Conduct initial research and feasibility studies"
+  - id: F5
+    kind: relation
+    text: "Identify an idea happens before Conduct initial research and feasibility studies"
+  - id: F6
+    kind: element
+    text: "Task: draft design concepts"
+  - id: F7
+    kind: relation
+    text: "The R&D team performs Draft design concepts"
+  - id: F8
+    kind: relation
+    text: "Conduct initial research and feasibility studies happens before Draft design concepts"
+  - id: F9
+    kind: element
+    text: "Task: select a promising design"
+  - id: F10
+    kind: relation
+    text: "Draft design concepts happens before Select a promising design"
+  - id: F11
+    kind: element
+    text: "Task: build a prototype"
+  - id: F12
+    kind: relation
+    text: "Select a promising design happens before Build a prototype"
+  - id: F13
+    kind: element
+    text: "Task: test the prototype for functionality, safety and market potential"
+  - id: F14
+    kind: relation
+    text: "Build a prototype happens before Test the prototype"
+  - id: F15
+    kind: element
+    text: "Task: collect feedback from the testing"
+  - id: F16
+    kind: relation
+    text: "Test the prototype happens before Collect feedback"
+  - id: F17
+    kind: element
+    text: "Decision: whether a refinement is needed"
+  - id: F18
+    kind: element
+    text: "Task: refine the prototype"
+  - id: F19
+    kind: relation
+    text: "If a refinement is needed, Refine the prototype follows"
+  - id: F20
+    kind: relation
+    text: "After Refine the prototype, the testing is repeated (loop back to Test the prototype)"
+  - id: F21
+    kind: attribute
+    text: "The process has two outcomes: the prototype is approved for further development, or it is discarded"
+  - id: F22
+    kind: element
+    text: "End: the prototype is approved for further development"
+  - id: F23
+    kind: element
+    text: "End: the prototype is discarded"
+not_in_text:
+  - "A named role or board that approves or discards the prototype"
+  - "Criteria for approval or discarding"
+  - "A limit on the number of test rounds"
+  - "Production, market launch or patent application"
+  - "A path that discards the idea already after the feasibility study"

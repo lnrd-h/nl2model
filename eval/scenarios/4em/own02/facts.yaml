@@ -1,0 +1,365 @@
+scenario: own02
+facts:
+  - id: F1
+    kind: element
+    perspective: actors
+    text: "Organisational unit: Brightline Dental Lab"
+    evidence: "Brightline Dental Lab makes crowns and bridges"
+  - id: F2
+    kind: element
+    perspective: actors
+    text: "External actor: dental practice"
+    evidence: "for dental practices in the region"
+  - id: F3
+    kind: element
+    perspective: goals
+    text: "Goal (main): deliver every crown within five working days"
+    evidence: "Its main goal is to deliver every crown within five working days"
+  - id: F4
+    kind: relation
+    perspective: cross
+    text: "The goal 'deliver every crown within five working days' is realised by the crown production process"
+    evidence: "this goal is realised by the crown production process"
+  - id: F5
+    kind: element
+    perspective: goals
+    text: "Goal: keep the remake rate below three percent"
+    evidence: "keeping the remake rate below three percent"
+  - id: F6
+    kind: relation
+    perspective: cross
+    text: "The goal 'keep the remake rate below three percent' is supported by the quality check"
+    evidence: "A second goal, keeping the remake rate below three percent, is supported by the quality check"
+  - id: F7
+    kind: element
+    perspective: goals
+    text: "Problem: the milling machine is often fully booked"
+    evidence: "The milling machine is often fully booked"
+  - id: F8
+    kind: relation
+    perspective: goals
+    text: "Problem 'milling machine often fully booked' hinders the goal 'deliver every crown within five working days'"
+    evidence: "The milling machine is often fully booked, which hinders the five-day goal"
+  - id: F9
+    kind: relation
+    perspective: cross
+    text: "Problem 'milling machine often fully booked' concerns the resource milling machine"
+    evidence: "The milling machine is often fully booked"
+  - id: F10
+    kind: element
+    perspective: process
+    text: "Process: crown production process"
+    evidence: "the crown production process"
+  - id: F11
+    kind: element
+    perspective: process
+    text: "External process: dental practice sends a digital impression (outside the lab)"
+    evidence: "a dental practice sends a digital impression; sending happens outside the lab"
+  - id: F12
+    kind: relation
+    perspective: process
+    text: "Sending (by the dental practice) delivers the digital impression"
+    evidence: "a dental practice sends a digital impression"
+  - id: F13
+    kind: relation
+    perspective: process
+    text: "The crown production process starts when the dental practice sends a digital impression"
+    evidence: "The crown production process starts when a dental practice sends a digital impression"
+  - id: F14
+    kind: element
+    perspective: process
+    text: "Information set: digital impression"
+    evidence: "a digital impression"
+  - id: F15
+    kind: attribute
+    perspective: process
+    text: "The crown production process has four steps"
+    evidence: "The process itself has four steps"
+  - id: F16
+    kind: element
+    perspective: process
+    text: "Process: order intake"
+    evidence: "In order intake"
+  - id: F17
+    kind: relation
+    perspective: process
+    text: "Order intake is a step of the crown production process"
+    evidence: "The process itself has four steps. In order intake"
+  - id: F18
+    kind: relation
+    perspective: process
+    text: "Digital impression is input to order intake"
+    evidence: "In order intake, the lab creates a work order from the digital impression"
+  - id: F19
+    kind: element
+    perspective: process
+    text: "Information set: work order"
+    evidence: "creates a work order"
+  - id: F20
+    kind: relation
+    perspective: process
+    text: "Order intake produces the work order"
+    evidence: "In order intake, the lab creates a work order"
+  - id: F21
+    kind: element
+    perspective: technical
+    text: "Technical component: lab management system"
+    evidence: "the lab management system"
+  - id: F22
+    kind: relation
+    perspective: cross
+    text: "Lab management system supports order intake"
+    evidence: "Order intake is supported by the lab management system"
+  - id: F23
+    kind: relation
+    perspective: cross
+    text: "Lab management system stores the work orders"
+    evidence: "the lab management system, which also stores the work orders"
+  - id: F24
+    kind: element
+    perspective: process
+    text: "Process: crown design"
+    evidence: "In crown design"
+  - id: F25
+    kind: relation
+    perspective: process
+    text: "Crown design is a step of the crown production process"
+    evidence: "In crown design"
+  - id: F26
+    kind: relation
+    perspective: cross
+    text: "Dental technician performs crown design"
+    evidence: "In crown design, the dental technician uses the digital impression and the work order"
+  - id: F27
+    kind: relation
+    perspective: process
+    text: "Digital impression is input to crown design"
+    evidence: "the dental technician uses the digital impression"
+  - id: F28
+    kind: relation
+    perspective: process
+    text: "Work order is input to crown design"
+    evidence: "the dental technician uses the digital impression and the work order"
+  - id: F29
+    kind: element
+    perspective: process
+    text: "Information set: crown design"
+    evidence: "to produce a crown design"
+  - id: F30
+    kind: relation
+    perspective: process
+    text: "Crown design (step) produces the crown design"
+    evidence: "to produce a crown design on the CAD workstation"
+  - id: F31
+    kind: relation
+    perspective: cross
+    text: "Crown design (step) uses the resource CAD workstation"
+    evidence: "to produce a crown design on the CAD workstation"
+  - id: F32
+    kind: element
+    perspective: process
+    text: "Process: milling"
+    evidence: "In milling"
+  - id: F33
+    kind: relation
+    perspective: process
+    text: "Milling is a step of the crown production process"
+    evidence: "In milling"
+  - id: F34
+    kind: relation
+    perspective: cross
+    text: "Milling uses the resource milling machine"
+    evidence: "In milling, the milling machine cuts the crown"
+  - id: F35
+    kind: relation
+    perspective: process
+    text: "Crown design is input to milling"
+    evidence: "according to the crown design"
+  - id: F36
+    kind: relation
+    perspective: process
+    text: "Milling uses a zirconia block (material input)"
+    evidence: "cuts the crown from a zirconia block"
+  - id: F37
+    kind: element
+    perspective: process
+    text: "Information set (material): crown"
+    evidence: "cuts the crown"
+  - id: F38
+    kind: relation
+    perspective: process
+    text: "Milling produces the crown"
+    evidence: "the milling machine cuts the crown from a zirconia block"
+  - id: F39
+    kind: element
+    perspective: process
+    text: "Process: quality check"
+    evidence: "the quality check"
+  - id: F40
+    kind: relation
+    perspective: process
+    text: "Quality check is the last step of the crown production process"
+    evidence: "The last step, the quality check"
+  - id: F41
+    kind: relation
+    perspective: process
+    text: "Crown is input to the quality check"
+    evidence: "compares the crown with the digital impression"
+  - id: F42
+    kind: relation
+    perspective: process
+    text: "Digital impression is input to the quality check"
+    evidence: "compares the crown with the digital impression"
+  - id: F43
+    kind: element
+    perspective: process
+    text: "Information set: quality report"
+    evidence: "produces a quality report"
+  - id: F44
+    kind: relation
+    perspective: process
+    text: "Quality check produces the quality report"
+    evidence: "compares the crown with the digital impression and produces a quality report"
+  - id: F45
+    kind: element
+    perspective: actors
+    text: "Role: dental technician"
+    evidence: "The dental technician works in the production team"
+  - id: F46
+    kind: element
+    perspective: actors
+    text: "Organisational unit: production team"
+    evidence: "the production team, which is part of the lab"
+  - id: F47
+    kind: relation
+    perspective: actors
+    text: "Dental technician works in the production team"
+    evidence: "The dental technician works in the production team"
+  - id: F48
+    kind: relation
+    perspective: actors
+    text: "Production team is part of the lab"
+    evidence: "the production team, which is part of the lab"
+  - id: F49
+    kind: element
+    perspective: actors
+    text: "Role: lab manager"
+    evidence: "The lab manager is responsible for the crown production process"
+  - id: F50
+    kind: relation
+    perspective: cross
+    text: "Lab manager is responsible for the crown production process"
+    evidence: "The lab manager is responsible for the crown production process"
+  - id: F51
+    kind: relation
+    perspective: cross
+    text: "Lab manager is responsible for the goal 'deliver every crown within five working days'"
+    evidence: "The lab manager is responsible for the crown production process and for the five-day goal"
+  - id: F52
+    kind: element
+    perspective: actors
+    text: "Resource: milling machine"
+    evidence: "The milling machine and the CAD workstation belong to the production team"
+  - id: F53
+    kind: element
+    perspective: actors
+    text: "Resource: CAD workstation"
+    evidence: "The milling machine and the CAD workstation belong to the production team"
+  - id: F54
+    kind: relation
+    perspective: actors
+    text: "Milling machine belongs to the production team"
+    evidence: "The milling machine and the CAD workstation belong to the production team"
+  - id: F55
+    kind: relation
+    perspective: actors
+    text: "CAD workstation belongs to the production team"
+    evidence: "The milling machine and the CAD workstation belong to the production team"
+  - id: F56
+    kind: element
+    perspective: concepts
+    text: "Concept: digital impression"
+    evidence: "A digital impression is a 3D scan of a patient's teeth"
+  - id: F57
+    kind: attribute
+    perspective: concepts
+    text: "Digital impression is a 3D scan of a patient's teeth"
+    evidence: "A digital impression is a 3D scan of a patient's teeth"
+  - id: F58
+    kind: attribute
+    perspective: concepts
+    text: "Digital impression has the attribute patient ID"
+    evidence: "with the attributes patient ID"
+  - id: F59
+    kind: attribute
+    perspective: concepts
+    text: "Digital impression has the attribute tooth number"
+    evidence: "tooth number"
+  - id: F60
+    kind: attribute
+    perspective: concepts
+    text: "Digital impression has the attribute scan date"
+    evidence: "scan date"
+  - id: F61
+    kind: element
+    perspective: concepts
+    text: "Concept: work order"
+    evidence: "A work order refers to exactly one digital impression"
+  - id: F62
+    kind: relation
+    perspective: concepts
+    text: "Work order refers to exactly one digital impression (n:1)"
+    evidence: "A work order refers to exactly one digital impression"
+  - id: F63
+    kind: attribute
+    perspective: concepts
+    text: "Work order has the attribute practice"
+    evidence: "has the attributes practice"
+  - id: F64
+    kind: attribute
+    perspective: concepts
+    text: "Work order has the attribute due date"
+    evidence: "due date"
+  - id: F65
+    kind: attribute
+    perspective: concepts
+    text: "Work order has the attribute material"
+    evidence: "has the attributes practice, due date and material"
+  - id: F66
+    kind: relation
+    perspective: cross
+    text: "Concept 'work order' is the information that order intake produces and crown design uses"
+    evidence: "The work order is the information that order intake produces and crown design uses"
+  - id: F67
+    kind: element
+    perspective: product
+    text: "Product: zirconia crown"
+    evidence: "the zirconia crown"
+  - id: F68
+    kind: element
+    perspective: product
+    text: "Product: three-unit bridge"
+    evidence: "the three-unit bridge"
+  - id: F69
+    kind: element
+    perspective: product
+    text: "Feature: metal-free"
+    evidence: "The zirconia crown has the feature metal-free"
+  - id: F70
+    kind: relation
+    perspective: product
+    text: "Zirconia crown has the feature metal-free"
+    evidence: "The zirconia crown has the feature metal-free"
+  - id: F71
+    kind: relation
+    perspective: cross
+    text: "Zirconia crown is produced by the crown production process"
+    evidence: "is produced by the crown production process"
+not_in_text:
+  - "Who performs order intake, milling and the quality check"
+  - "A process that produces the three-unit bridge"
+  - "Attributes of the crown, the crown design or the quality report"
+  - "A link between the concept 'digital impression' and the information set of the same name beyond what the process text says"
+  - "What happens when the quality check fails (remake loop)"
+  - "An external service partner or supplier for the zirconia blocks"
+  - "Requirements on the lab management system"

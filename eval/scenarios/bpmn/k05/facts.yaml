@@ -1,0 +1,80 @@
+scenario: k05
+facts:
+  - id: F1
+    kind: element
+    text: "Start: a customer files a complaint about a product or service"
+  - id: F2
+    kind: element
+    text: "Task: log the complaint"
+  - id: F3
+    kind: relation
+    text: "Customer service performs Log the complaint"
+  - id: F4
+    kind: element
+    text: "Task: assign the complaint to the relevant department"
+  - id: F5
+    kind: relation
+    text: "Customer service performs Assign the complaint to the relevant department"
+  - id: F6
+    kind: relation
+    text: "Log the complaint happens before Assign the complaint"
+  - id: F7
+    kind: element
+    text: "Task: review the details"
+  - id: F8
+    kind: relation
+    text: "The relevant department (the team) performs Review the details"
+  - id: F9
+    kind: relation
+    text: "Assign the complaint happens before Review the details"
+  - id: F10
+    kind: element
+    text: "Task: determine whether the complaint is valid and whether a refund is justified"
+  - id: F11
+    kind: relation
+    text: "Review the details happens before Determine validity and refund"
+  - id: F12
+    kind: element
+    text: "Task: notify the customer of the decision"
+  - id: F13
+    kind: relation
+    text: "The team performs Notify the customer of the decision"
+  - id: F14
+    kind: relation
+    text: "Determine validity and refund happens before Notify the customer"
+  - id: F15
+    kind: element
+    text: "Decision: refund approved or rejected (two outcomes)"
+  - id: F16
+    kind: element
+    text: "Task: process the reimbursement"
+  - id: F17
+    kind: relation
+    text: "The financial team performs Process the reimbursement"
+  - id: F18
+    kind: relation
+    text: "If the refund is approved, Process the reimbursement follows"
+  - id: F19
+    kind: element
+    text: "Task: mark the complaint as resolved"
+  - id: F20
+    kind: relation
+    text: "If the refund is approved, Mark the complaint as resolved happens after the customer receives the refund"
+  - id: F21
+    kind: relation
+    text: "If the refund is rejected, Mark the complaint as resolved follows directly after Notify the customer"
+  - id: F22
+    kind: element
+    text: "Step: the customer provides feedback on their satisfaction"
+  - id: F23
+    kind: attribute
+    text: "Providing feedback is optional"
+  - id: F24
+    kind: relation
+    text: "Mark the complaint as resolved happens before the customer feedback"
+not_in_text:
+  - "A separate path for an invalid complaint (other than the rejected refund)"
+  - "Replacement or repair instead of a refund"
+  - "Escalation or a second review"
+  - "A reminder or survey sent to the customer"
+  - "An action taken on the feedback"

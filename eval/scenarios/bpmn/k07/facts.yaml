@@ -1,0 +1,83 @@
+scenario: k07
+facts:
+  - id: F1
+    kind: element
+    text: "Task: outline the objectives for the upcoming period"
+  - id: F2
+    kind: relation
+    text: "The department performs Outline the objectives"
+  - id: F3
+    kind: relation
+    text: "Outline the objectives is the first step of the process"
+  - id: F4
+    kind: element
+    text: "Task: draft a plan with cost estimates and justifications for the budget"
+  - id: F5
+    kind: relation
+    text: "The department's team performs Draft a plan"
+  - id: F6
+    kind: relation
+    text: "Outline the objectives happens before Draft a plan"
+  - id: F7
+    kind: element
+    text: "Task: review the plan in a strategic alignment meeting"
+  - id: F8
+    kind: relation
+    text: "Draft a plan happens before the strategic alignment review"
+  - id: F9
+    kind: element
+    text: "Task: detailed review of the budget's feasibility"
+  - id: F10
+    kind: relation
+    text: "The finance department performs the detailed feasibility review"
+  - id: F11
+    kind: relation
+    text: "The strategic alignment review happens before the finance department's detailed review"
+  - id: F12
+    kind: element
+    text: "Task: adjust the plan based on review feedback"
+  - id: F13
+    kind: attribute
+    text: "Adjusting the plan is optional (only when the reviews lead to it)"
+  - id: F14
+    kind: relation
+    text: "Review and adjustment can repeat for several rounds (loop)"
+  - id: F15
+    kind: element
+    text: "Task: document the adjustment"
+  - id: F16
+    kind: element
+    text: "Task: approve the adjustment"
+  - id: F17
+    kind: relation
+    text: "The necessary stakeholders perform Approve the adjustment"
+  - id: F18
+    kind: relation
+    text: "Each adjustment is followed by Document the adjustment and Approve the adjustment"
+  - id: F19
+    kind: element
+    text: "Task: approve the final version of the budget"
+  - id: F20
+    kind: element
+    text: "Task: allocate the budget to the department"
+  - id: F21
+    kind: relation
+    text: "Approve the final version happens before Allocate the budget"
+  - id: F22
+    kind: element
+    text: "Task: distribute the budget"
+  - id: F23
+    kind: element
+    text: "Task: begin implementing the plan"
+  - id: F24
+    kind: relation
+    text: "The department performs Begin implementing the plan"
+  - id: F25
+    kind: element
+    text: "End: the budget is distributed and the department begins implementing its plan"
+not_in_text:
+  - "A path for a budget that is rejected for good"
+  - "A maximum number of review rounds"
+  - "A named approver of the final version (board, CFO, management)"
+  - "A budget cut or reduction step"
+  - "Monitoring or reporting of budget spending"

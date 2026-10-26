@@ -1,0 +1,119 @@
+scenario: k08
+facts:
+  - id: F1
+    kind: element
+    text: "Start: a guest calls room service"
+  - id: F2
+    kind: element
+    text: "Task: take down the order"
+  - id: F3
+    kind: relation
+    text: "The room-service manager performs Take down the order"
+  - id: F4
+    kind: element
+    text: "Task: submit an order ticket to the kitchen"
+  - id: F5
+    kind: relation
+    text: "The room-service manager performs Submit an order ticket to the kitchen"
+  - id: F6
+    kind: relation
+    text: "Take down the order happens before Submit an order ticket to the kitchen"
+  - id: F7
+    kind: element
+    text: "Task: give an order to the sommelier"
+  - id: F8
+    kind: relation
+    text: "The room-service manager performs Give an order to the sommelier"
+  - id: F9
+    kind: element
+    text: "Task: assign the order to the waiter"
+  - id: F10
+    kind: relation
+    text: "The room-service manager performs Assign the order to the waiter"
+  - id: F11
+    kind: relation
+    text: "Submit an order ticket to the kitchen happens before Assign the order to the waiter"
+  - id: F12
+    kind: relation
+    text: "Give an order to the sommelier happens before Assign the order to the waiter"
+  - id: F13
+    kind: element
+    text: "Task: prepare the food"
+  - id: F14
+    kind: relation
+    text: "The kitchen performs Prepare the food"
+  - id: F15
+    kind: relation
+    text: "Submit an order ticket to the kitchen happens before Prepare the food"
+  - id: F16
+    kind: element
+    text: "Task: fetch wine from the cellar"
+  - id: F17
+    kind: element
+    text: "Task: prepare other alcoholic beverages"
+  - id: F18
+    kind: relation
+    text: "The sommelier performs Fetch wine from the cellar"
+  - id: F19
+    kind: relation
+    text: "The sommelier performs Prepare other alcoholic beverages"
+  - id: F20
+    kind: relation
+    text: "Give an order to the sommelier happens before the sommelier's tasks"
+  - id: F21
+    kind: attribute
+    text: "Not every order includes wine or another alcoholic beverage (80 percent do)"
+  - id: F22
+    kind: element
+    text: "Task: ready a cart (tablecloth, silverware)"
+  - id: F23
+    kind: relation
+    text: "The waiter performs Ready a cart"
+  - id: F24
+    kind: relation
+    text: "Assign the order to the waiter happens before Ready a cart"
+  - id: F25
+    kind: relation
+    text: "Ready a cart happens at the same time as the kitchen's and the sommelier's tasks"
+  - id: F26
+    kind: relation
+    text: "The kitchen's and the sommelier's tasks happen at the same time"
+  - id: F27
+    kind: element
+    text: "Task: prepare nonalcoholic drinks"
+  - id: F28
+    kind: relation
+    text: "The waiter performs Prepare nonalcoholic drinks"
+  - id: F29
+    kind: element
+    text: "Task: deliver the order to the guest's room"
+  - id: F30
+    kind: relation
+    text: "The waiter performs Deliver the order to the guest's room"
+  - id: F31
+    kind: relation
+    text: "Deliver the order waits until the food, the wine and the cart are all ready"
+  - id: F32
+    kind: element
+    text: "Task: return to the room-service station"
+  - id: F33
+    kind: relation
+    text: "Deliver the order happens before Return to the room-service station"
+  - id: F34
+    kind: element
+    text: "Task: debit the guest's account"
+  - id: F35
+    kind: relation
+    text: "The waiter performs Debit the guest's account"
+  - id: F36
+    kind: relation
+    text: "Return to the room-service station happens before Debit the guest's account"
+  - id: F37
+    kind: attribute
+    text: "The billing may be postponed if the waiter has another order to prepare or deliver"
+not_in_text:
+  - "Payment by the guest at the door or a signature on the bill"
+  - "A check of the guest's satisfaction"
+  - "A path for an order the kitchen cannot prepare"
+  - "Collecting the cart or dishes from the room later"
+  - "A check of the guest's age or identity for alcohol"

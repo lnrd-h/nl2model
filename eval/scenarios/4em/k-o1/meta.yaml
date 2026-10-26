@@ -1,0 +1,23 @@
+id: "k-o1"
+kind: "kolev-organized"
+source_file: "scenarios_organized.pdf"
+scenario_number: 1
+style: "organized"
+language: "en"
+license: "CC BY 4.0"
+citation: "Kolev et al. 2026, dataset Zenodo 10.5281/zenodo.17195451"
+origin: "Kolev et al. 2026, unchanged"
+words: 321
+facts: 53
+facts_by_kind:
+  element: 23
+  relation: 20
+  attribute: 10
+cross_facts: 8
+difficulty: "easy"
+difficulty_basis: "Kolev scenario number and style (controlled/organized #1-#2 easy, #3 medium, #4 hard; tangled one step harder)"
+notes:
+  - "The source text carries the sub-model headings GM, ARM, BPM, TRM, PM, CM; they are kept as plain lines."
+  - "Text taken with pdftotext -layout -enc UTF-8; words hyphenated at a line break joined with their hyphen (energy-efficient, sub-processes), bullets rendered as '- '. Wording, spelling and typos unchanged."
+  - "Cumulative: each #n contains the text of #n-1 and adds to it (added text highlighted in color in the PDF, lost in pdftotext). Not purely additive: the specification step no longer 'concludes the innovation process' from #2 on, 'Our company' becomes 'Our company MultiHeat' from #3 on, the GM sentence listing the sub-goals is extended in #4, and the sentence on heat pump characteristics moves into the heat pump bullet in #3."
+  - "PM: 'SmartHeat' without hyphen next to 'Smart-Heat'; kept as in the source."

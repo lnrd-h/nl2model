@@ -1,0 +1,74 @@
+scenario: k03
+facts:
+  - id: F1
+    kind: element
+    text: "Start: an employee or customer reports an incident"
+  - id: F2
+    kind: element
+    text: "Task: log the report in a tracking system"
+  - id: F3
+    kind: element
+    text: "Task: assign the report to the appropriate team"
+  - id: F4
+    kind: relation
+    text: "Log the report happens before Assign the report to the appropriate team"
+  - id: F5
+    kind: element
+    text: "Task: gather necessary information"
+  - id: F6
+    kind: relation
+    text: "The team performs Gather necessary information"
+  - id: F7
+    kind: relation
+    text: "Assign the report happens before Gather necessary information"
+  - id: F8
+    kind: element
+    text: "Task: identify the cause of the incident"
+  - id: F9
+    kind: relation
+    text: "The team performs Identify the cause of the incident"
+  - id: F10
+    kind: relation
+    text: "Gather necessary information happens before Identify the cause of the incident"
+  - id: F11
+    kind: element
+    text: "Task: propose corrective actions"
+  - id: F12
+    kind: relation
+    text: "The team performs Propose corrective actions"
+  - id: F13
+    kind: relation
+    text: "Identify the cause of the incident happens before Propose corrective actions"
+  - id: F14
+    kind: element
+    text: "Task: implement the solution"
+  - id: F15
+    kind: relation
+    text: "Propose corrective actions happens before Implement the solution"
+  - id: F16
+    kind: attribute
+    text: "The solution can be a fix, training, or a policy change"
+  - id: F17
+    kind: element
+    text: "Task: follow up to ensure the issue does not recur"
+  - id: F18
+    kind: relation
+    text: "Implement the solution happens before the follow-up"
+  - id: F19
+    kind: element
+    text: "Task: close the incident report"
+  - id: F20
+    kind: element
+    text: "Task: notify all stakeholders"
+  - id: F21
+    kind: relation
+    text: "The follow-up happens before Close the incident report"
+  - id: F22
+    kind: element
+    text: "End: the incident report is closed and all stakeholders are notified"
+not_in_text:
+  - "Classification or prioritisation of the incident"
+  - "Escalation"
+  - "A path for an incident that cannot be resolved"
+  - "A decision whether the follow-up finds a recurrence, or a loop back to the investigation"
+  - "Feedback from the reporter"

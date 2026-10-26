@@ -1,0 +1,136 @@
+scenario: own02
+facts:
+  - id: F1
+    kind: element
+    text: "Start: a tenant reports damage in the flat by phone"
+    evidence: "tenants report damage in their flats by phone"
+  - id: F2
+    kind: element
+    text: "Task: write the report on a paper form"
+    evidence: "writes the report on a paper form"
+  - id: F3
+    kind: relation
+    text: "The receptionist performs Write the report on a paper form"
+    evidence: "The receptionist takes the call and writes the report on a paper form"
+  - id: F4
+    kind: element
+    text: "Task: collect the forms from the reception desk"
+    evidence: "collects the forms from the reception desk"
+  - id: F5
+    kind: relation
+    text: "The caretaker performs Collect the forms"
+    evidence: "the caretaker collects the forms from the reception desk"
+  - id: F6
+    kind: attribute
+    text: "The forms are collected once a day"
+    evidence: "Once a day, the caretaker collects the forms"
+  - id: F7
+    kind: element
+    text: "Task: inspect the damage in the flat (first inspection)"
+    evidence: "inspects the damage in each flat"
+  - id: F8
+    kind: relation
+    text: "The caretaker performs the first inspection"
+    evidence: "the caretaker collects the forms from the reception desk, inspects the damage in each flat"
+  - id: F9
+    kind: relation
+    text: "Collect the forms happens before the first inspection"
+    evidence: "collects the forms from the reception desk, inspects the damage in each flat"
+  - id: F10
+    kind: element
+    text: "Task: write the findings on the form"
+    evidence: "writes his findings on the form for the property manager"
+  - id: F11
+    kind: relation
+    text: "The caretaker performs Write the findings on the form"
+    evidence: "inspects the damage in each flat and writes his findings on the form"
+  - id: F12
+    kind: relation
+    text: "The first inspection happens before Write the findings"
+    evidence: "inspects the damage in each flat and writes his findings"
+  - id: F13
+    kind: element
+    text: "Task: inspect the damage in the flat again (second inspection)"
+    evidence: "visits the flat a second time and inspects the damage herself"
+  - id: F14
+    kind: relation
+    text: "The property manager performs the second inspection"
+    evidence: "The property manager then visits the flat a second time and inspects the damage herself"
+  - id: F15
+    kind: relation
+    text: "Write the findings happens before the second inspection"
+    evidence: "The property manager then visits the flat a second time"
+  - id: F16
+    kind: element
+    text: "Decision: whether the company pays for the repair"
+    evidence: "she decides whether the company pays for the repair"
+  - id: F17
+    kind: relation
+    text: "The property manager makes the decision whether the company pays"
+    evidence: "After her inspection she decides whether the company pays for the repair"
+  - id: F18
+    kind: relation
+    text: "The second inspection happens before the decision whether the company pays"
+    evidence: "After her inspection she decides"
+  - id: F19
+    kind: element
+    text: "Task: copy the details from the form into the maintenance spreadsheet"
+    evidence: "copies the details from the form into the maintenance spreadsheet"
+  - id: F20
+    kind: relation
+    text: "If the company pays, the property manager performs Copy the details into the spreadsheet"
+    evidence: "If the company pays, she copies the details from the form into the maintenance spreadsheet"
+  - id: F21
+    kind: element
+    text: "Task: commission a contractor by email"
+    evidence: "commissions a contractor by email"
+  - id: F22
+    kind: relation
+    text: "The property manager performs Commission a contractor"
+    evidence: "she copies the details from the form into the maintenance spreadsheet and commissions a contractor by email"
+  - id: F23
+    kind: relation
+    text: "Copy the details into the spreadsheet happens before Commission a contractor"
+    evidence: "into the maintenance spreadsheet and commissions a contractor"
+  - id: F24
+    kind: element
+    text: "Task: carry out the repair"
+    evidence: "the contractor carries out the repair"
+  - id: F25
+    kind: relation
+    text: "The contractor performs Carry out the repair"
+    evidence: "the contractor carries out the repair"
+  - id: F26
+    kind: relation
+    text: "Commission a contractor happens before Carry out the repair"
+    evidence: "commissions a contractor by email, and the contractor carries out the repair"
+  - id: F27
+    kind: element
+    text: "Task: mark the form as the tenant's responsibility and file it"
+    evidence: 'writes "tenant''s responsibility" on the form and files it'
+  - id: F28
+    kind: relation
+    text: "If the company does not pay, the property manager performs Mark the form as the tenant's responsibility and file it"
+    evidence: 'If the company does not pay, she writes "tenant''s responsibility" on the form'
+  - id: F29
+    kind: element
+    text: "End: filing the form closes the case"
+    evidence: "files it, which closes the case"
+not_in_text:
+  - "A notification of the tenant about the decision"
+  - "An appointment agreed with the tenant for the repair"
+  - "A check or acceptance of the repair after the contractor's work"
+  - "An invoice from the contractor or a payment step"
+  - "Any electronic ticket system or online form"
+  - "A path for damage that the caretaker can repair himself"
+weaknesses:
+  - id: W1
+    text: "Duplicate inspection: the property manager inspects the damage again after the caretaker has done so"
+    facts: [F7, F13]
+  - id: W2
+    text: "Media break: the phone report is written on a paper form and later copied by hand into the spreadsheet"
+    facts: [F2, F19]
+  - id: W3
+    # kept if neither outcome of the decision is followed by a step that informs the tenant (see not_in_text)
+    text: "The tenant is never informed about the decision or about when the contractor will come"
+    facts: [F20, F24, F28, F29]

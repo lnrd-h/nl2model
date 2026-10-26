@@ -1,0 +1,24 @@
+id: own04
+kind: stress
+origin: llm-generated
+generated_by: Claude Opus 5.5
+generated: 2026-10-26
+reviewed: false
+topic: annual safety inspection of passenger lifts
+license: CC BY 4.0
+words: 180
+facts: 33
+difficulty: medium
+constructs: [grouped steps, document, interruption, deadline with takeover, roles]
+stress:
+  limit: "Constructs that metamodel.yaml does not cover (header comment: data objects, sub-processes, boundary events)"
+  points:
+    - construct: sub-process (the inspection with three ordered steps)
+      facts: [F5, F8, F9, F10, F11, F12]
+    - construct: data object (the inspection report, written during the steps, read for the decision)
+      facts: [F13, F14, F23, F27]
+    - construct: interrupting boundary event on the sub-process (broken safety part at any point)
+      facts: [F15, F16, F19]
+    - construct: timer boundary event on a task (three working days, then takeover)
+      facts: [F32, F33]
+difficulty_basis: "fact count: easy up to 25, medium 26 to 35, hard above 35 (recalibrated 26.10.2026, atomic facts)"

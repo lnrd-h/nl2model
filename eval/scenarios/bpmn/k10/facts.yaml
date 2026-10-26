@@ -1,0 +1,136 @@
+scenario: k10
+facts:
+  - id: F1
+    kind: element
+    text: "Task: submit an application online (first step)"
+  - id: F2
+    kind: relation
+    text: "The prospective student performs Submit an application online"
+  - id: F3
+    kind: element
+    text: "Task: review the application and supporting documents"
+  - id: F4
+    kind: relation
+    text: "The admissions office performs Review the application and supporting documents"
+  - id: F5
+    kind: element
+    text: "Decision: whether documents are missing"
+  - id: F6
+    kind: element
+    text: "Task: notify the applicant to provide the missing items"
+  - id: F7
+    kind: relation
+    text: "If documents are missing, Notify the applicant follows the review"
+  - id: F8
+    kind: relation
+    text: "The evaluation by the committee waits until all documents are received"
+  - id: F9
+    kind: element
+    text: "Task: evaluate the application"
+  - id: F10
+    kind: relation
+    text: "The admissions committee performs Evaluate the application"
+  - id: F11
+    kind: element
+    text: "Task: process application fees or waivers"
+  - id: F12
+    kind: relation
+    text: "The finance department performs Process application fees or waivers"
+  - id: F13
+    kind: relation
+    text: "Process application fees or waivers happens in parallel with Evaluate the application"
+  - id: F14
+    kind: element
+    text: "Decision: whether the application is accepted"
+  - id: F15
+    kind: relation
+    text: "If the application is accepted, Send an acceptance letter follows"
+  - id: F16
+    kind: relation
+    text: "If the application is not accepted, Send a rejection letter follows and the process ends"
+  - id: F17
+    kind: element
+    text: "Task: confirm enrollment"
+  - id: F18
+    kind: relation
+    text: "Send an acceptance letter happens before Confirm enrollment"
+  - id: F19
+    kind: attribute
+    text: "Confirm enrollment has a deadline"
+  - id: F20
+    kind: relation
+    text: "If the student does not confirm by the deadline, the application is canceled"
+  - id: F21
+    kind: element
+    text: "Task: send orientation materials to the student"
+  - id: F22
+    kind: element
+    text: "Task: set up student accounts for email, online portals and library access"
+  - id: F23
+    kind: relation
+    text: "The IT department performs Set up student accounts"
+  - id: F24
+    kind: relation
+    text: "If the student confirms, Send orientation materials and Set up student accounts follow"
+  - id: F25
+    kind: element
+    text: "Task: assist with visa processing (only for international students)"
+  - id: F26
+    kind: relation
+    text: "The international student office performs Assist with visa processing"
+  - id: F27
+    kind: element
+    text: "Task: obtain a student ID card"
+  - id: F28
+    kind: element
+    text: "Task: create a study plan"
+  - id: F29
+    kind: element
+    text: "Task: meet with an academic advisor (part of the study plan)"
+  - id: F30
+    kind: element
+    text: "Task: select courses (part of the study plan)"
+  - id: F31
+    kind: element
+    text: "Task: resolve schedule conflicts (part of the study plan)"
+  - id: F32
+    kind: element
+    text: "Task: begin attending classes"
+  - id: F33
+    kind: element
+    text: "Task: add or drop courses (optional, only within the add/drop period)"
+  - id: F34
+    kind: element
+    text: "Task: post grades at the end of the semester"
+  - id: F35
+    kind: element
+    text: "Task: review grades online"
+  - id: F36
+    kind: relation
+    text: "Post grades happens before Review grades online"
+  - id: F37
+    kind: element
+    text: "Task: file an appeal (optional, only if the student has grievances)"
+  - id: F38
+    kind: element
+    text: "Task: submit an appeal form (part of the appeal)"
+  - id: F39
+    kind: element
+    text: "Task: meet with the appeals committee (part of the appeal)"
+  - id: F40
+    kind: element
+    text: "Step: await a decision (part of the appeal)"
+  - id: F41
+    kind: relation
+    text: "The semester steps repeat each semester until the student graduates or withdraws (loop)"
+  - id: F42
+    kind: element
+    text: "End: the student graduates or withdraws"
+not_in_text:
+  - "A deadline or reminder for the missing documents"
+  - "A path for an applicant who never provides the missing documents"
+  - "An interview or entrance test"
+  - "Payment of tuition fees each semester"
+  - "A visa refusal path"
+  - "The outcome of the appeal (grade change or rejection)"
+  - "A minimum number of credits or a check for academic progress"

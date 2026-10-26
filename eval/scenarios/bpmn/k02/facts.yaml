@@ -1,0 +1,71 @@
+scenario: k02
+facts:
+  - id: F1
+    kind: element
+    text: "Start: a potential customer inquires about a product or service"
+  - id: F2
+    kind: element
+    text: "Task: collect relevant information"
+  - id: F3
+    kind: element
+    text: "Task: address concerns or questions"
+  - id: F4
+    kind: relation
+    text: "Sales staff or customer support performs Collect relevant information"
+  - id: F5
+    kind: relation
+    text: "Sales staff or customer support performs Address concerns or questions"
+  - id: F6
+    kind: element
+    text: "Decision: whether the customer is interested"
+  - id: F7
+    kind: relation
+    text: "Address concerns or questions happens before the decision whether the customer is interested"
+  - id: F8
+    kind: element
+    text: "Task: guide the customer through selecting the product or service"
+  - id: F9
+    kind: relation
+    text: "If the customer is interested, Guide the customer through selection follows"
+  - id: F10
+    kind: element
+    text: "Task: provide a quote"
+  - id: F11
+    kind: relation
+    text: "The sales representative performs Provide a quote"
+  - id: F12
+    kind: relation
+    text: "Guide the customer through selection happens before Provide a quote"
+  - id: F13
+    kind: element
+    text: "Step: the customer approves the quote"
+  - id: F14
+    kind: relation
+    text: "Provide a quote happens before the customer's approval"
+  - id: F15
+    kind: element
+    text: "Task: place the order"
+  - id: F16
+    kind: relation
+    text: "The customer's approval happens before Place the order"
+  - id: F17
+    kind: element
+    text: "Task: record the order in the system"
+  - id: F18
+    kind: relation
+    text: "Place the order happens before Record the order in the system"
+  - id: F19
+    kind: element
+    text: "Task: send the order confirmation to the customer"
+  - id: F20
+    kind: relation
+    text: "Record the order in the system happens before Send the order confirmation"
+  - id: F21
+    kind: element
+    text: "End: the order is placed and confirmed"
+not_in_text:
+  - "A path for a customer who is not interested"
+  - "A path for a rejected quote, or a negotiation of the quote"
+  - "Payment, invoicing or credit check"
+  - "Delivery or shipping"
+  - "A stock or availability check"

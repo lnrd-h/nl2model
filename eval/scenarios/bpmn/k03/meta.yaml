@@ -1,0 +1,21 @@
+id: k03
+kind: benchmark
+origin: Kourani et al. 2025, process modeling benchmark
+topic: incident reporting and resolution
+source:
+  repository: https://github.com/humam-kourani/EvaluatingLLMsProcessModeling
+  file: ground_truth/ground_truth_process_descriptions/long/08.txt
+  url: https://github.com/humam-kourani/EvaluatingLLMsProcessModeling/blob/0a0f8cbee9defa46163719f8a19abc520f39022a/ground_truth/ground_truth_process_descriptions/long/08.txt
+  original_number: 8
+  variant: long   # the repository holds short, med and long versions; long is the 79 to 230 word set
+  commit: 0a0f8cbee9defa46163719f8a19abc520f39022a
+  commit_date: 2024-11-13
+  blob_sha: 23c25c659c37ecaf0792e16292620eb01e954da3
+  fetched: 2026-10-26
+license: none stated
+usage: test input only, text unchanged; cite, do not reprint
+words: 92
+facts: 22
+difficulty: easy
+constructs: [sequence, roles]
+difficulty_basis: "fact count: easy up to 25, medium 26 to 35, hard above 35 (recalibrated 26.10.2026, atomic facts)"

@@ -1,0 +1,23 @@
+id: "k-c2"
+kind: "kolev-controlled"
+source_file: "scenarios_controlled.pdf"
+scenario_number: 2
+style: "controlled"
+language: "en"
+license: "CC BY 4.0"
+citation: "Kolev et al. 2026, dataset Zenodo 10.5281/zenodo.17195451"
+origin: "Kolev et al. 2026, unchanged"
+words: 522
+facts: 85
+facts_by_kind:
+  element: 37
+  relation: 34
+  attribute: 14
+cross_facts: 9
+difficulty: "easy"
+difficulty_basis: "Kolev scenario number and style (controlled/organized #1-#2 easy, #3 medium, #4 hard; tangled one step harder)"
+notes:
+  - "The source text carries the sub-model headings GM, ARM, BPM, TRM, PM, CM; they are kept as plain lines."
+  - "Text taken with pdftotext -layout -enc UTF-8; words hyphenated at a line break joined with their hyphen (energy-efficient, sub-processes), bullets rendered as '- '. Wording, spelling and typos unchanged."
+  - "Cumulative: each #n contains the text of #n-1 and adds to it (the PDF says the added text is highlighted in color; the color is lost in pdftotext). Not purely additive: where a part is extended, sentences of #n-1 are reworded, e.g. #1 'for reaching the goal' becomes 'to reach the goal' in #2, 'the last step' moves from product specification to product design, 'the company' becomes 'MultiHeat' from #3 on, and in GM of #3 the problem sentence moves before the sub-goals."
+  - "ARM: the product designer works in the product development department, 'which is another organizational unit of the company', although it is the same department as the product owner's."

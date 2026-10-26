@@ -1,0 +1,74 @@
+scenario: k01
+facts:
+  - id: F1
+    kind: element
+    text: "Start: the company schedules a compliance audit"
+  - id: F2
+    kind: element
+    text: "Task: prepare documentation"
+  - id: F3
+    kind: element
+    text: "Task: gather evidence"
+  - id: F4
+    kind: element
+    text: "Task: conduct a self-assessment"
+  - id: F5
+    kind: relation
+    text: "Internal teams perform Prepare documentation"
+  - id: F6
+    kind: relation
+    text: "Internal teams perform Gather evidence"
+  - id: F7
+    kind: relation
+    text: "Internal teams perform Conduct a self-assessment"
+  - id: F8
+    kind: relation
+    text: "Conduct a self-assessment happens before the external audit (Review the company's processes)"
+  - id: F9
+    kind: element
+    text: "Task: review the company's processes"
+  - id: F10
+    kind: element
+    text: "Task: identify gaps or issues"
+  - id: F11
+    kind: relation
+    text: "Auditors perform Review the company's processes"
+  - id: F12
+    kind: relation
+    text: "Auditors perform Identify gaps or issues"
+  - id: F13
+    kind: element
+    text: "Task: make the necessary corrections or improvements"
+  - id: F14
+    kind: relation
+    text: "Identify gaps or issues happens before Make corrections or improvements"
+  - id: F15
+    kind: element
+    text: "Task: final audit"
+  - id: F16
+    kind: relation
+    text: "Make corrections or improvements happens before Final audit"
+  - id: F17
+    kind: element
+    text: "Decision after the final audit: whether all criteria are met"
+  - id: F18
+    kind: element
+    text: "Task: award certification"
+  - id: F19
+    kind: relation
+    text: "If all criteria are met, Award certification follows the final audit"
+  - id: F20
+    kind: element
+    text: "Task: issue official documents"
+  - id: F21
+    kind: relation
+    text: "Award certification happens before Issue official documents"
+  - id: F22
+    kind: element
+    text: "End: the process ends with the issuance of official documents"
+not_in_text:
+  - "A path for when the criteria are not met (failed audit, repeated final audit)"
+  - "A decision whether gaps were found before the corrections"
+  - "Separate tasks per regulation (ISO, safety, environment)"
+  - "Notification of the company or of authorities about the result"
+  - "Audit fees or payment"

@@ -1,0 +1,129 @@
+scenario: own03
+facts:
+  - id: F1
+    kind: element
+    text: "Party: the car owner"
+    evidence: "Three parties take part when a damaged car windscreen is replaced: the car owner"
+  - id: F2
+    kind: element
+    text: "Party: the glass repair workshop"
+    evidence: "a glass repair workshop"
+  - id: F3
+    kind: element
+    text: "Party: the insurance company"
+    evidence: "the owner's insurance company"
+  - id: F4
+    kind: relation
+    text: "The service desk is a unit of the workshop"
+    evidence: "The workshop's service desk"
+  - id: F5
+    kind: relation
+    text: "The technician is a role of the workshop"
+    evidence: "the workshop's technician"
+  - id: F6
+    kind: relation
+    text: "The claims department is a unit of the insurance company"
+    evidence: "to the insurance company, where the claims department checks the policy"
+  - id: F7
+    kind: relation
+    text: "The accounts department is a unit of the insurance company"
+    evidence: "There, the accounts department pays the invoice"
+  - id: F8
+    kind: element
+    text: "Task: report the damage through an online form"
+    evidence: "The car owner reports the damage to the workshop through an online form"
+  - id: F9
+    kind: relation
+    text: "Message: damage report from the car owner to the workshop"
+    evidence: "reports the damage to the workshop"
+  - id: F10
+    kind: relation
+    text: "Message: cost coverage request from the workshop's service desk to the insurance company"
+    evidence: "The workshop's service desk then sends a cost coverage request to the insurance company"
+  - id: F11
+    kind: relation
+    text: "The damage report arrives before the cost coverage request is sent"
+    evidence: "through an online form. The workshop's service desk then sends a cost coverage request"
+  - id: F12
+    kind: element
+    text: "Task: check the policy"
+    evidence: "the claims department checks the policy"
+  - id: F13
+    kind: relation
+    text: "The claims department performs Check the policy"
+    evidence: "the claims department checks the policy"
+  - id: F14
+    kind: relation
+    text: "The cost coverage request arrives before Check the policy"
+    evidence: "sends a cost coverage request to the insurance company, where the claims department checks the policy"
+  - id: F15
+    kind: relation
+    text: "Message: either an approval or a refusal from the insurance company (claims department) to the workshop, sent after Check the policy"
+    evidence: "checks the policy and sends back either an approval or a refusal"
+  - id: F16
+    kind: element
+    text: "Decision in the workshop: refusal or approval received (two outcomes)"
+    evidence: "If the workshop receives a refusal"
+  - id: F17
+    kind: relation
+    text: "Message: cost estimate from the workshop's service desk to the car owner, only after a refusal"
+    evidence: "If the workshop receives a refusal, the service desk sends the car owner a cost estimate"
+  - id: F18
+    kind: element
+    text: "End: the case ends after the cost estimate"
+    evidence: "the service desk sends the car owner a cost estimate, and the case ends"
+  - id: F19
+    kind: relation
+    text: "Message: appointment from the workshop's service desk to the car owner, only after an approval"
+    evidence: "If it receives an approval, the service desk sends the car owner an appointment"
+  - id: F20
+    kind: element
+    text: "Task: replace the windscreen"
+    evidence: "the workshop's technician replaces the windscreen"
+  - id: F21
+    kind: relation
+    text: "The technician performs Replace the windscreen"
+    evidence: "the workshop's technician replaces the windscreen"
+  - id: F22
+    kind: relation
+    text: "Sending the appointment happens before Replace the windscreen (on the appointment day)"
+    evidence: "sends the car owner an appointment, and on that day the workshop's technician replaces the windscreen"
+  - id: F23
+    kind: relation
+    text: "Message: invoice from the workshop's service desk to the insurance company"
+    evidence: "the service desk sends the invoice to the insurance company"
+  - id: F24
+    kind: relation
+    text: "Replace the windscreen happens before the invoice is sent"
+    evidence: "Afterwards the service desk sends the invoice"
+  - id: F25
+    kind: element
+    text: "Task: pay the invoice by bank transfer"
+    evidence: "pays the invoice by bank transfer to the workshop"
+  - id: F26
+    kind: relation
+    text: "The accounts department performs Pay the invoice"
+    evidence: "the accounts department pays the invoice"
+  - id: F27
+    kind: relation
+    text: "Message: payment from the insurance company to the workshop"
+    evidence: "pays the invoice by bank transfer to the workshop"
+  - id: F28
+    kind: element
+    text: "Task: close the order"
+    evidence: "the service desk closes the order"
+  - id: F29
+    kind: relation
+    text: "The service desk performs Close the order"
+    evidence: "the service desk closes the order"
+  - id: F30
+    kind: relation
+    text: "Close the order waits until the payment has arrived"
+    evidence: "closes the order once the payment has arrived"
+not_in_text:
+  - "The car owner bringing the car to the workshop or confirming the appointment"
+  - "A response of the car owner to the cost estimate (accepting or declining it)"
+  - "A deductible paid by the car owner"
+  - "A check of the invoice by the insurance company before payment"
+  - "A completion notice or invoice to the car owner"
+  - "An inspection of the car by the insurance company"

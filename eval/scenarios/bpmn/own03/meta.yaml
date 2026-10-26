@@ -1,0 +1,17 @@
+id: own03
+kind: stress
+origin: llm-generated
+generated_by: Claude Opus 5.5
+generated: 2026-10-26
+reviewed: false
+topic: windscreen replacement between car owner, workshop and insurer
+license: CC BY 4.0
+words: 146
+facts: 30
+difficulty: medium
+constructs: [three parties, lanes in two parties, message exchange, decision on a received message]
+stress:
+  limit: "Collaboration: three pools, lanes in two of them, seven messages between pools"
+  package_support: "covered by metamodel.yaml (Participant, Lane, MessageFlow with scope any_model); the stress lies in several process models plus cross-model message flows in one run, and in the car owner pool whose own process is only partly described"
+  facts: [F1, F2, F3, F4, F5, F6, F7, F9, F10, F15, F17, F19, F23, F27]
+difficulty_basis: "fact count: easy up to 25, medium 26 to 35, hard above 35 (recalibrated 26.10.2026, atomic facts)"

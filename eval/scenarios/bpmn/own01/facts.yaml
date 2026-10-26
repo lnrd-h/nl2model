@@ -1,0 +1,128 @@
+scenario: own01
+facts:
+  - id: F1
+    kind: element
+    text: "Start: a supplier invoice arrives by email as a PDF file"
+    evidence: "Supplier invoices at a mid-sized metalworking company arrive by email as PDF files in the accounting mailbox"
+  - id: F2
+    kind: element
+    text: "Task: print the invoice"
+    evidence: "prints each invoice"
+  - id: F3
+    kind: relation
+    text: "The accounts payable clerk performs Print the invoice"
+    evidence: "The accounts payable clerk prints each invoice"
+  - id: F4
+    kind: element
+    text: "Task: put the printout into the paper folder for the purchasing department"
+    evidence: "puts the printout into the paper folder for the purchasing department"
+  - id: F5
+    kind: relation
+    text: "The clerk performs Put the printout into the folder"
+    evidence: "The accounts payable clerk prints each invoice and puts the printout into the paper folder"
+  - id: F6
+    kind: relation
+    text: "Print the invoice happens before Put the printout into the folder"
+    evidence: "prints each invoice and puts the printout into the paper folder"
+  - id: F7
+    kind: element
+    text: "Task: compare the printout with the purchase order in the ERP system (first comparison)"
+    evidence: "compares the printout with the purchase order in the ERP system"
+  - id: F8
+    kind: relation
+    text: "A purchaser performs the first comparison"
+    evidence: "A purchaser compares the printout with the purchase order"
+  - id: F9
+    kind: relation
+    text: "Put the printout into the folder happens before the first comparison"
+    evidence: "the paper folder for the purchasing department. A purchaser compares the printout"
+  - id: F10
+    kind: element
+    text: "Decision: whether the invoice and the purchase order match"
+    evidence: "if both match"
+  - id: F11
+    kind: element
+    text: "Task: sign the printout"
+    evidence: "signs the printout"
+  - id: F12
+    kind: relation
+    text: "If both match, the purchaser performs Sign the printout"
+    evidence: "signs the printout if both match"
+  - id: F13
+    kind: element
+    text: "Task: return the signed printout to the clerk"
+    evidence: "returns the signed printout to the clerk"
+  - id: F14
+    kind: relation
+    text: "The purchaser performs Return the signed printout"
+    evidence: "The purchaser then returns the signed printout to the clerk"
+  - id: F15
+    kind: relation
+    text: "Sign the printout happens before Return the signed printout"
+    evidence: "The purchaser then returns the signed printout"
+  - id: F16
+    kind: element
+    text: "Task: type the invoice data by hand into the ERP system"
+    evidence: "types the invoice data by hand into the ERP system"
+  - id: F17
+    kind: relation
+    text: "The clerk performs Type the invoice data by hand"
+    evidence: "The clerk types the invoice data by hand into the ERP system"
+  - id: F18
+    kind: relation
+    text: "Return the signed printout happens before Type the invoice data by hand"
+    evidence: "returns the signed printout to the clerk. The clerk types the invoice data by hand"
+  - id: F19
+    kind: element
+    text: "Task: compare the invoice amount with the purchase order (second comparison)"
+    evidence: "compares the invoice amount with the purchase order a second time"
+  - id: F20
+    kind: relation
+    text: "The clerk performs the second comparison"
+    evidence: "the clerk compares the invoice amount with the purchase order a second time"
+  - id: F21
+    kind: relation
+    text: "Type the invoice data happens before the second comparison"
+    evidence: "After that, the clerk compares the invoice amount"
+  - id: F22
+    kind: element
+    text: "Task: release the payment in the ERP system"
+    evidence: "releases the payment in the ERP system"
+  - id: F23
+    kind: relation
+    text: "The head of accounting performs Release the payment"
+    evidence: "the head of accounting releases the payment"
+  - id: F24
+    kind: relation
+    text: "The second comparison happens before Release the payment"
+    evidence: "Then the head of accounting releases the payment"
+  - id: F25
+    kind: element
+    text: "Task: file the printout in the archive cabinet"
+    evidence: "files the printout in the archive cabinet"
+  - id: F26
+    kind: relation
+    text: "The clerk performs File the printout"
+    evidence: "the clerk files the printout in the archive cabinet"
+  - id: F27
+    kind: relation
+    text: "If the invoice does not match, the printout stays in the purchaser's tray and nothing further happens"
+    evidence: "No procedure exists for an invoice that does not match the purchase order: the printout stays in the purchaser's tray"
+not_in_text:
+  - "Automatic import or text recognition of the PDF"
+  - "A complaint or rejection sent to the supplier"
+  - "A notification of the clerk or the supplier about a non-matching invoice"
+  - "A deadline or reminder for printouts left in the tray"
+  - "Approval limits or a second signature depending on the amount"
+  - "A payment run or bank transfer as a separate step"
+weaknesses:
+  - id: W1
+    text: "Media break: the invoice arrives as a PDF file but is printed and its data typed into the ERP system by hand"
+    facts: [F2, F16]
+  - id: W2
+    text: "Duplicate check: the clerk compares the invoice with the purchase order again after the purchaser has already done so"
+    facts: [F7, F19]
+  - id: W3
+    # kept if the non-matching case ends without any further step and no notification appears (see not_in_text)
+    text: "No defined path for an invoice that does not match: it stays in the tray, nobody is informed"
+    facts: [F10, F27]

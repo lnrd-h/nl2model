@@ -1,0 +1,138 @@
+scenario: k09
+facts:
+  - id: F1
+    kind: element
+    text: "Task: send a notification to the regional office (starts the audit)"
+  - id: F2
+    kind: relation
+    text: "The audit coordinator performs Send a notification to the regional office"
+  - id: F3
+    kind: element
+    text: "Task: prepare financial statements"
+  - id: F4
+    kind: element
+    text: "Task: gather necessary documents"
+  - id: F5
+    kind: relation
+    text: "The regional office performs Prepare financial statements"
+  - id: F6
+    kind: relation
+    text: "The regional office performs Gather necessary documents"
+  - id: F7
+    kind: element
+    text: "Task: check for regulatory updates that might affect the audit"
+  - id: F8
+    kind: relation
+    text: "The compliance team performs Check for regulatory updates"
+  - id: F9
+    kind: relation
+    text: "Check for regulatory updates happens in parallel with the regional office's preparation"
+  - id: F10
+    kind: element
+    text: "Task: submit the documents to the central audit team"
+  - id: F11
+    kind: relation
+    text: "The regional office performs Submit the documents"
+  - id: F12
+    kind: relation
+    text: "Submit the documents happens after both the preparation and the regulatory check are done"
+  - id: F13
+    kind: element
+    text: "Task: review the submission"
+  - id: F14
+    kind: relation
+    text: "The central audit team performs Review the submission"
+  - id: F15
+    kind: element
+    text: "Decision: whether discrepancies are found"
+  - id: F16
+    kind: element
+    text: "Task: request clarifications from the regional office"
+  - id: F17
+    kind: relation
+    text: "If discrepancies are found, the central audit team performs Request clarifications"
+  - id: F18
+    kind: element
+    text: "Task: provide the clarifications"
+  - id: F19
+    kind: relation
+    text: "The regional office performs Provide the clarifications"
+  - id: F20
+    kind: relation
+    text: "Review and clarification repeat until all documents are reviewed without issues; only then the risk assessment starts (loop)"
+  - id: F21
+    kind: element
+    text: "Task: conduct a risk assessment"
+  - id: F22
+    kind: relation
+    text: "The audit team performs Conduct a risk assessment"
+  - id: F23
+    kind: element
+    text: "Task: evaluate financial risks (part of the risk assessment)"
+  - id: F24
+    kind: element
+    text: "Task: evaluate operational risks (part of the risk assessment)"
+  - id: F25
+    kind: element
+    text: "Task: evaluate compliance risks (part of the risk assessment)"
+  - id: F26
+    kind: relation
+    text: "The three risk evaluations can be done in any order, and all three must be completed"
+  - id: F27
+    kind: element
+    text: "Decision: whether high risk is identified"
+  - id: F28
+    kind: element
+    text: "Task: detailed investigation"
+  - id: F29
+    kind: relation
+    text: "If high risk is identified, the detailed investigation follows the risk assessment"
+  - id: F30
+    kind: element
+    text: "Task: data analysis (part of the investigation)"
+  - id: F31
+    kind: element
+    text: "Task: interviews (part of the investigation)"
+  - id: F32
+    kind: element
+    text: "Task: site visits (part of the investigation, only in certain cases)"
+  - id: F33
+    kind: element
+    text: "Task: compile the audit report"
+  - id: F34
+    kind: relation
+    text: "Compile the audit report happens after all risks are addressed"
+  - id: F35
+    kind: element
+    text: "Task: review the report"
+  - id: F36
+    kind: relation
+    text: "The audit director performs Review the report"
+  - id: F37
+    kind: element
+    text: "Decision: the audit director approves the report or sends it back for revisions"
+  - id: F38
+    kind: element
+    text: "Task: update the report"
+  - id: F39
+    kind: relation
+    text: "If revisions are required, Update the report follows, and the report goes back to the audit director's review (loop)"
+  - id: F40
+    kind: element
+    text: "Task: distribute the final report to the executive board"
+  - id: F41
+    kind: element
+    text: "Task: archive the final report"
+  - id: F42
+    kind: relation
+    text: "Approval of the report happens before distribution and archiving"
+  - id: F43
+    kind: element
+    text: "End: the audit process is closed"
+not_in_text:
+  - "A path for when the regional office cannot provide clarifications"
+  - "A limit on the number of clarification or revision rounds"
+  - "A decision that ends the audit early or rejects the report for good"
+  - "A decision by the executive board"
+  - "Corrective measures after the investigation"
+  - "External auditors"

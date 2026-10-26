@@ -1,0 +1,1187 @@
+scenario: k-c4
+facts:
+  - id: F1
+    kind: element
+    perspective: goals
+    text: "Goal: provide the most energy-efficient heating solution on the market"
+    evidence: "The goal of the company is to provide the most energy-efficient heating solution on the market"
+  - id: F2
+    kind: element
+    perspective: goals
+    text: "Problem: the energy consumption of the current product version is too high"
+    evidence: "the energy consumption of the current product version is too high"
+  - id: F3
+    kind: relation
+    perspective: goals
+    text: "Problem 'energy consumption of the current product version is too high' hinders goal 'most energy-efficient heating solution'"
+    evidence: "The problem that hinders reaching the high-level goal"
+  - id: F4
+    kind: element
+    perspective: goals
+    text: "Goal (sub-goal 1): minimize the energy consumption of the heat pump"
+    evidence: "sub-goal 1 is to minimize the energy consumption of the heat pump"
+  - id: F5
+    kind: element
+    perspective: goals
+    text: "Goal (sub-goal 2): produce the remaining energy required by the heat pump with the integrated photovoltaic module"
+    evidence: "sub-goal 2 is to produce the remaining energy required by the heat pump with the integrated photovoltaic module"
+  - id: F6
+    kind: relation
+    perspective: goals
+    text: "Sub-goal 1 refines goal 'most energy-efficient heating solution'"
+    evidence: "This high-level goal can be divided into three sub-goals"
+  - id: F7
+    kind: relation
+    perspective: goals
+    text: "Sub-goal 2 refines goal 'most energy-efficient heating solution'"
+    evidence: "This high-level goal can be divided into three sub-goals"
+  - id: F8
+    kind: element
+    perspective: goals
+    text: "Goal (sub-goal 3): provide services supporting high availability of the heat pump"
+    evidence: "sub-goal 3 is to provide services supporting high availability of the heat pump"
+  - id: F9
+    kind: relation
+    perspective: goals
+    text: "Sub-goal 3 refines goal 'most energy-efficient heating solution'"
+    evidence: "This high-level goal can be divided into three sub-goals"
+  - id: F10
+    kind: element
+    perspective: goals
+    text: "Constraint: the maximum energy production of the photovoltaic module is 50 kWh"
+    evidence: "the maximum energy production of the photovoltaic module is 50 kWh"
+  - id: F11
+    kind: relation
+    perspective: goals
+    text: "Constraint 'maximum energy production 50 kWh' relates to sub-goal 2 'produce the remaining energy with the integrated photovoltaic module'"
+    evidence: "There is a constraint related to sub-goal 2"
+  - id: F12
+    kind: element
+    perspective: goals
+    text: "Goal (sub-goal 11): develop a new heat extractor with very low energy consumption"
+    evidence: "sub-goal 11 is to develop a new heat extractor with very low energy consumption"
+  - id: F13
+    kind: element
+    perspective: goals
+    text: "Goal (sub-goal 12): re-design the existing heat extractor by adapting it for a new refrigerant"
+    evidence: "sub-goal 12 is to re-design the existing heat extractor by adapting it for a new refrigerant"
+  - id: F14
+    kind: relation
+    perspective: goals
+    text: "Sub-goal 11 refines sub-goal 1 'minimize the energy consumption of the heat pump'"
+    evidence: "Sub-goal 1 also can be refined into two sub-goals"
+  - id: F15
+    kind: relation
+    perspective: goals
+    text: "Sub-goal 12 refines sub-goal 1 'minimize the energy consumption of the heat pump'"
+    evidence: "Sub-goal 1 also can be refined into two sub-goals"
+  - id: F16
+    kind: attribute
+    perspective: goals
+    text: "Sub-goals 11 and 12 are alternatives (OR): reaching one of them reaches sub-goal 1"
+    evidence: "Sub-goal 11 and sub-goal 12 are alternate sub-goals, i.e., only one of them has to be reached to reach sub-goal 1"
+  - id: F17
+    kind: element
+    perspective: goals
+    text: "Problem: short period available for the development"
+    evidence: "the short period available for the development"
+  - id: F18
+    kind: relation
+    perspective: goals
+    text: "Problem 'short period available for the development' hinders sub-goal 11 'develop a new heat extractor'"
+    evidence: "The problem that hinders sub-goal 11 is the short period available for the development"
+  - id: F19
+    kind: element
+    perspective: goals
+    text: "Problem: new refrigerants are very expensive"
+    evidence: "new refrigerants are very expensive"
+  - id: F20
+    kind: relation
+    perspective: goals
+    text: "Problem 'new refrigerants are very expensive' hinders sub-goal 12 're-design the existing heat extractor'"
+    evidence: "the problem that hinders sub-goal 12 is that new refrigerants are very expensive"
+  - id: F21
+    kind: element
+    perspective: goals
+    text: "Problem: the control unit has to be connected to the Internet to provide the status information required for the service"
+    evidence: "the control unit has to be connected to the Internet to provide the status information required for the service"
+  - id: F22
+    kind: relation
+    perspective: goals
+    text: "Problem 'control unit has to be connected to the Internet' hinders sub-goal 3 'provide services supporting high availability of the heat pump'"
+    evidence: "The problems that hinder sub-goal 3 are that the control unit has to be connected to the Internet"
+  - id: F23
+    kind: element
+    perspective: goals
+    text: "Problem: the company does not have much experience with online information processing"
+    evidence: "the company does not have much experience with online information processing"
+  - id: F24
+    kind: relation
+    perspective: goals
+    text: "Problem 'not much experience with online information processing' hinders sub-goal 3 'provide services supporting high availability of the heat pump'"
+    evidence: "The problems that hinder sub-goal 3 are that the control unit has to be connected to the Internet to provide the status information required for the service and that the company does not have much experience with online information processing"
+  - id: F25
+    kind: element
+    perspective: goals
+    text: "Opportunity: a new European regulation for energy-efficient heating that requires continuous monitoring of devices"
+    evidence: "a new European regulation for energy-efficient heating that requires continuous monitoring of devices"
+  - id: F26
+    kind: relation
+    perspective: goals
+    text: "Opportunity 'new European regulation' is connected to sub-goal 3 'provide services supporting high availability of the heat pump'"
+    evidence: "The opportunity connected to sub-goal 3 is a new European regulation"
+  - id: F27
+    kind: element
+    perspective: actors
+    text: "Organisational unit: MultiHeat"
+    evidence: "Our company MultiHeat"
+  - id: F28
+    kind: element
+    perspective: actors
+    text: "Role: product owner (for the heat pump Smart-Heat)"
+    evidence: "the role of the product owner for the heat pump “Smart-Heat”"
+  - id: F29
+    kind: element
+    perspective: actors
+    text: "Organisational unit: product development department"
+    evidence: "the product development department, an organisational unit of"
+  - id: F30
+    kind: relation
+    perspective: actors
+    text: "Product owner works in the product development department"
+    evidence: "The product owner works in the product development department"
+  - id: F31
+    kind: relation
+    perspective: actors
+    text: "Product development department is an organisational unit of MultiHeat"
+    evidence: "the product development department, an organisational unit of MultiHeat"
+  - id: F32
+    kind: relation
+    perspective: cross
+    text: "Product owner is responsible for the product innovation process"
+    evidence: "is responsible for the product innovation process"
+  - id: F33
+    kind: relation
+    perspective: cross
+    text: "Product owner is responsible for goal 'most energy-efficient heating solution'"
+    evidence: "has the responsibility to reach the goal of the most energy-efficient heating solution"
+  - id: F34
+    kind: relation
+    perspective: cross
+    text: "Product owner role is for the product Smart-Heat"
+    evidence: "the role of the product owner for the heat pump “Smart-Heat”"
+  - id: F35
+    kind: element
+    perspective: actors
+    text: "Role: product designer"
+    evidence: "The role of product designer"
+  - id: F36
+    kind: relation
+    perspective: actors
+    text: "Product designer works in the product development department"
+    evidence: "The role of product designer also works in the product development department"
+  - id: F37
+    kind: relation
+    perspective: cross
+    text: "Product designer is responsible for sub-goal 1 'minimize the energy consumption of the heat pump'"
+    evidence: "The product designer is responsible for the sub-goal of minimizing the energy consumption of the heat pump"
+  - id: F38
+    kind: element
+    perspective: actors
+    text: "Organisational unit: marketing department"
+    evidence: "MultiHeat has three more organizational units: the marketing department"
+  - id: F39
+    kind: element
+    perspective: actors
+    text: "Organisational unit: social media group"
+    evidence: "MultiHeat has three more organizational units: the marketing department, the social media group, and the print media group"
+  - id: F40
+    kind: element
+    perspective: actors
+    text: "Organisational unit: print media group"
+    evidence: "MultiHeat has three more organizational units: the marketing department, the social media group, and the print media group"
+  - id: F41
+    kind: relation
+    perspective: actors
+    text: "Marketing department is an organisational unit of MultiHeat"
+    evidence: "MultiHeat has three more organizational units: the marketing department"
+  - id: F42
+    kind: relation
+    perspective: actors
+    text: "Social media group is part of the marketing department"
+    evidence: "The print media group and the social media group are both part of the marketing department"
+  - id: F43
+    kind: relation
+    perspective: actors
+    text: "Print media group is part of the marketing department"
+    evidence: "The print media group and the social media group are both part of the marketing department"
+  - id: F44
+    kind: element
+    perspective: actors
+    text: "Resource: printing press"
+    evidence: "The printing press is a resource of the MultiHeat"
+  - id: F45
+    kind: relation
+    perspective: actors
+    text: "Printing press belongs to the print media department (called 'print media group' elsewhere in the text)"
+    evidence: "The printing press is a resource of the MultiHeat that belongs to the print media department"
+  - id: F46
+    kind: element
+    perspective: actors
+    text: "Role: print designer"
+    evidence: "The role of print designer works in the print media group"
+  - id: F47
+    kind: relation
+    perspective: actors
+    text: "Print designer works in the print media group"
+    evidence: "The role of print designer works in the print media group"
+  - id: F48
+    kind: relation
+    perspective: cross
+    text: "Print designer is responsible for the process 'run print media campaign'"
+    evidence: "is responsible for the process “run print media campaign”"
+  - id: F49
+    kind: element
+    perspective: actors
+    text: "Role: printing press operator"
+    evidence: "The role of printing press operator also works in the print media group"
+  - id: F50
+    kind: relation
+    perspective: actors
+    text: "Printing press operator works in the print media group"
+    evidence: "The role of printing press operator also works in the print media group"
+  - id: F51
+    kind: relation
+    perspective: actors
+    text: "Printing press operator operates the printing press"
+    evidence: "operates the printing press"
+  - id: F52
+    kind: element
+    perspective: actors
+    text: "Role: social media designer"
+    evidence: "The role of social media designer works in the social media group"
+  - id: F53
+    kind: relation
+    perspective: actors
+    text: "Social media designer works in the social media group"
+    evidence: "The role of social media designer works in the social media group"
+  - id: F54
+    kind: relation
+    perspective: cross
+    text: "Social media designer is responsible for the process 'run social media campaign'"
+    evidence: "is responsible for the process “run social media campaign”"
+  - id: F55
+    kind: element
+    perspective: actors
+    text: "Role: content specialist"
+    evidence: "The role of content specialist also works in the social media group"
+  - id: F56
+    kind: relation
+    perspective: actors
+    text: "Content specialist works in the social media group"
+    evidence: "The role of content specialist also works in the social media group"
+  - id: F57
+    kind: element
+    perspective: actors
+    text: "Role: general manager"
+    evidence: "The role of the general manager manages the company MultiHeat"
+  - id: F58
+    kind: relation
+    perspective: actors
+    text: "General manager manages the company MultiHeat"
+    evidence: "The role of the general manager manages the company MultiHeat"
+  - id: F59
+    kind: element
+    perspective: process
+    text: "Process: product innovation process"
+    evidence: "The product innovation process starts with the sub-process of target setting"
+  - id: F60
+    kind: element
+    perspective: process
+    text: "Process: target setting"
+    evidence: "the sub-process of target setting"
+  - id: F61
+    kind: relation
+    perspective: process
+    text: "Target setting is the first sub-process of the product innovation process"
+    evidence: "The product innovation process starts with the sub-process of target setting"
+  - id: F62
+    kind: element
+    perspective: process
+    text: "Information set: customer survey"
+    evidence: "receives the customer survey as input information"
+  - id: F63
+    kind: relation
+    perspective: process
+    text: "Customer survey is input to target setting"
+    evidence: "receives the customer survey as input information"
+  - id: F64
+    kind: element
+    perspective: process
+    text: "Information set: list of target features (target feature list)"
+    evidence: "produces the list of target features as output information"
+  - id: F65
+    kind: relation
+    perspective: process
+    text: "Target setting produces the list of target features"
+    evidence: "produces the list of target features as output information"
+  - id: F66
+    kind: element
+    perspective: process
+    text: "Process: define the product specification (product specification sub-process)"
+    evidence: "the next sub-process, which is to define the product specification"
+  - id: F67
+    kind: relation
+    perspective: process
+    text: "Define the product specification is the next sub-process of the product innovation process, after target setting"
+    evidence: "The target feature list is the input for the next sub-process, which is to define the product specification"
+  - id: F68
+    kind: relation
+    perspective: process
+    text: "Target feature list is input to define the product specification"
+    evidence: "The target feature list is the input for the next sub-process"
+  - id: F69
+    kind: element
+    perspective: process
+    text: "Information set: specification document"
+    evidence: "This sub-process has the specification document as output"
+  - id: F70
+    kind: relation
+    perspective: process
+    text: "Define the product specification produces the specification document"
+    evidence: "This sub-process has the specification document as output"
+  - id: F71
+    kind: element
+    perspective: process
+    text: "Process: product design"
+    evidence: "the next sub-process “product design”"
+  - id: F72
+    kind: relation
+    perspective: process
+    text: "Product design is the next sub-process of the product innovation process, after the product specification"
+    evidence: "which is the input for the next sub-process “product design”"
+  - id: F73
+    kind: relation
+    perspective: process
+    text: "Specification document is input to product design"
+    evidence: "the specification document as output, which is the input for the next sub-process “product design”"
+  - id: F74
+    kind: element
+    perspective: process
+    text: "Information set: design description"
+    evidence: "This sub-process has the design description as output"
+  - id: F75
+    kind: relation
+    perspective: process
+    text: "Product design produces the design description"
+    evidence: "This sub-process has the design description as output"
+  - id: F76
+    kind: attribute
+    perspective: process
+    text: "Product design is the last step of the innovation process"
+    evidence: "This sub-process has the design description as output and is the last step in the innovation process"
+  - id: F77
+    kind: relation
+    perspective: cross
+    text: "Product owner performs target setting"
+    evidence: "The product owner performs the target setting and the product specification sub-process"
+  - id: F78
+    kind: relation
+    perspective: cross
+    text: "Product owner performs the product specification sub-process"
+    evidence: "The product owner performs the target setting and the product specification sub-process"
+  - id: F79
+    kind: relation
+    perspective: cross
+    text: "Product designer performs product design"
+    evidence: "The product designer performs the product design sub-process"
+  - id: F80
+    kind: element
+    perspective: process
+    text: "Process: marketing campaign process"
+    evidence: "The marketing campaign process can be decomposed into four processes"
+  - id: F81
+    kind: element
+    perspective: process
+    text: "Process: plan marketing campaign"
+    evidence: "four processes: plan marketing campaign"
+  - id: F82
+    kind: element
+    perspective: process
+    text: "Process: run social media campaign"
+    evidence: "run social media campaign"
+  - id: F83
+    kind: element
+    perspective: process
+    text: "Process: run print media campaign"
+    evidence: "run print media campaign"
+  - id: F84
+    kind: element
+    perspective: process
+    text: "Process: supervise campaign results"
+    evidence: "supervise campaign results"
+  - id: F85
+    kind: relation
+    perspective: process
+    text: "Plan marketing campaign is part of the marketing campaign process"
+    evidence: "The marketing campaign process can be decomposed into four processes: plan marketing campaign"
+  - id: F86
+    kind: relation
+    perspective: process
+    text: "Run social media campaign is part of the marketing campaign process"
+    evidence: "The marketing campaign process can be decomposed into four processes: plan marketing campaign, run social media campaign"
+  - id: F87
+    kind: relation
+    perspective: process
+    text: "Run print media campaign is part of the marketing campaign process"
+    evidence: "The marketing campaign process can be decomposed into four processes: plan marketing campaign, run social media campaign, run print media campaign"
+  - id: F88
+    kind: relation
+    perspective: process
+    text: "Supervise campaign results is part of the marketing campaign process"
+    evidence: "The marketing campaign process can be decomposed into four processes: plan marketing campaign, run social media campaign, run print media campaign and supervise campaign results"
+  - id: F89
+    kind: element
+    perspective: process
+    text: "Information set: campaign target document"
+    evidence: "receives the campaign target document as input information"
+  - id: F90
+    kind: relation
+    perspective: process
+    text: "Campaign target document is input to plan marketing campaign"
+    evidence: "“Plan marketing campaign” receives the campaign target document as input information"
+  - id: F91
+    kind: element
+    perspective: process
+    text: "Information set: campaign plan"
+    evidence: "produces the campaign plan as output"
+  - id: F92
+    kind: relation
+    perspective: process
+    text: "Plan marketing campaign produces the campaign plan"
+    evidence: "produces the campaign plan as output"
+  - id: F93
+    kind: relation
+    perspective: process
+    text: "After plan marketing campaign the flow splits into run social media campaign and run print media campaign, in parallel"
+    evidence: "What follows are two processes in parallel, which means that there is a split into two processes"
+  - id: F94
+    kind: relation
+    perspective: process
+    text: "Campaign plan is input to run social media campaign"
+    evidence: "Both receive the campaign plan as input"
+  - id: F95
+    kind: relation
+    perspective: process
+    text: "Campaign plan is input to run print media campaign"
+    evidence: "Both receive the campaign plan as input"
+  - id: F96
+    kind: element
+    perspective: process
+    text: "Information set: campaign statistics"
+    evidence: "produce the campaign statistics as output"
+  - id: F97
+    kind: relation
+    perspective: process
+    text: "Run social media campaign produces the campaign statistics"
+    evidence: "produce the campaign statistics as output"
+  - id: F98
+    kind: relation
+    perspective: process
+    text: "Run print media campaign produces the campaign statistics"
+    evidence: "produce the campaign statistics as output"
+  - id: F99
+    kind: relation
+    perspective: process
+    text: "Supervise campaign results follows after both run social media campaign and run print media campaign are completed (join)"
+    evidence: "After the completion of both processes, the process “supervise campaign results” follows"
+  - id: F100
+    kind: element
+    perspective: process
+    text: "Information set: campaign result document"
+    evidence: "produces the campaign result document as output"
+  - id: F101
+    kind: relation
+    perspective: process
+    text: "Supervise campaign results produces the campaign result document"
+    evidence: "the process “supervise campaign results” follows and produces the campaign result document as output"
+  - id: F102
+    kind: relation
+    perspective: cross
+    text: "Marketing department is responsible for plan marketing campaign"
+    evidence: "The marketing department is responsible for all four processes that are part of the marketing campaign process"
+  - id: F103
+    kind: relation
+    perspective: cross
+    text: "Marketing department is responsible for run social media campaign"
+    evidence: "The marketing department is responsible for all four processes that are part of the marketing campaign process"
+  - id: F104
+    kind: relation
+    perspective: cross
+    text: "Marketing department is responsible for run print media campaign"
+    evidence: "The marketing department is responsible for all four processes that are part of the marketing campaign process"
+  - id: F105
+    kind: relation
+    perspective: cross
+    text: "Marketing department is responsible for supervise campaign results"
+    evidence: "The marketing department is responsible for all four processes that are part of the marketing campaign process"
+  - id: F106
+    kind: element
+    perspective: process
+    text: "External process: submit customer order"
+    evidence: "“Submit customer order” is an external process"
+  - id: F107
+    kind: element
+    perspective: process
+    text: "Information set: order specification"
+    evidence: "results in an order specification"
+  - id: F108
+    kind: relation
+    perspective: process
+    text: "Submit customer order produces the order specification"
+    evidence: "“Submit customer order” is an external process that results in an order specification"
+  - id: F109
+    kind: element
+    perspective: process
+    text: "Process: check order validity"
+    evidence: "the process “check order validity”"
+  - id: F110
+    kind: relation
+    perspective: process
+    text: "Order specification is input to check order validity"
+    evidence: "The order specification is the input to the process “check order validity”"
+  - id: F111
+    kind: element
+    perspective: process
+    text: "Information set: verified order specification"
+    evidence: "the output “verified order specification”"
+  - id: F112
+    kind: element
+    perspective: process
+    text: "Information set: rejected order specification"
+    evidence: "the output “rejected order specification”"
+  - id: F113
+    kind: relation
+    perspective: process
+    text: "Check order validity produces the verified order specification"
+    evidence: "This process either produces the output “verified order specification”"
+  - id: F114
+    kind: relation
+    perspective: process
+    text: "Check order validity produces the rejected order specification"
+    evidence: "or the output “rejected order specification”"
+  - id: F115
+    kind: attribute
+    perspective: process
+    text: "The two outputs of check order validity are alternatives (either verified or rejected)"
+    evidence: "This process either produces the output"
+  - id: F116
+    kind: element
+    perspective: process
+    text: "Process: handle customer order"
+    evidence: "the process “handle customer order”"
+  - id: F117
+    kind: relation
+    perspective: process
+    text: "Verified order specification is input to handle customer order"
+    evidence: "“verified order specification”, which is the input to the process “handle customer order”"
+  - id: F118
+    kind: element
+    perspective: process
+    text: "Process: reject customer order"
+    evidence: "the process “reject customer order”"
+  - id: F119
+    kind: relation
+    perspective: process
+    text: "Rejected order specification is input to reject customer order"
+    evidence: "“rejected order specification”, which is the input to the process “reject customer order”"
+  - id: F120
+    kind: element
+    perspective: process
+    text: "Information set: order confirmation"
+    evidence: "“Handle customer order” produces the output “order confirmation”"
+  - id: F121
+    kind: relation
+    perspective: process
+    text: "Handle customer order produces the order confirmation"
+    evidence: "“Handle customer order” produces the output “order confirmation”"
+  - id: F122
+    kind: element
+    perspective: process
+    text: "Process: prepare product delivery"
+    evidence: "“prepare product delivery”"
+  - id: F123
+    kind: relation
+    perspective: process
+    text: "Order confirmation is input to prepare product delivery"
+    evidence: "“order confirmation” that is the input to “prepare product delivery”"
+  - id: F124
+    kind: element
+    perspective: process
+    text: "Process: check availability"
+    evidence: "the first sub-process is “check availability”"
+  - id: F125
+    kind: element
+    perspective: process
+    text: "Process: check customer status"
+    evidence: "the second sub-process is ”check customer status”"
+  - id: F126
+    kind: element
+    perspective: process
+    text: "Process: check configuration"
+    evidence: "the third sub-process is “check configuration”"
+  - id: F127
+    kind: relation
+    perspective: process
+    text: "Check availability is a sub-process of process 'handle customer order'"
+    evidence: "The “handle customer order” process can be decomposed into three sub-processes"
+  - id: F128
+    kind: relation
+    perspective: process
+    text: "Check customer status is a sub-process of process 'handle customer order'"
+    evidence: "The “handle customer order” process can be decomposed into three sub-processes"
+  - id: F129
+    kind: relation
+    perspective: process
+    text: "Check configuration is a sub-process of process 'handle customer order'"
+    evidence: "The “handle customer order” process can be decomposed into three sub-processes"
+  - id: F130
+    kind: attribute
+    perspective: process
+    text: "The three sub-processes of handle customer order run in parallel"
+    evidence: "three sub-processes that all run in parallel"
+  - id: F131
+    kind: relation
+    perspective: process
+    text: "Check availability, check customer status and check configuration together produce the order confirmation"
+    evidence: "All sub-processes together produce the output “order confirmation"
+  - id: F132
+    kind: element
+    perspective: technical
+    text: "Technical component: production system"
+    evidence: "the production system and the version management system"
+  - id: F133
+    kind: element
+    perspective: technical
+    text: "Technical component: version management system"
+    evidence: "the production system and the version management system"
+  - id: F134
+    kind: relation
+    perspective: cross
+    text: "Production system supports the product innovation process"
+    evidence: "The technical components supporting the product innovation process are the production system"
+  - id: F135
+    kind: relation
+    perspective: cross
+    text: "Version management system supports the product innovation process"
+    evidence: "The technical components supporting the product innovation process are the production system and the version management system"
+  - id: F136
+    kind: relation
+    perspective: technical
+    text: "Version management system supports the production system"
+    evidence: "The version management system supports the production system"
+  - id: F137
+    kind: element
+    perspective: technical
+    text: "Technical component: database system"
+    evidence: "the database system, the transaction middleware and the user interface component"
+  - id: F138
+    kind: element
+    perspective: technical
+    text: "Technical component: transaction middleware"
+    evidence: "the database system, the transaction middleware and the user interface component"
+  - id: F139
+    kind: element
+    perspective: technical
+    text: "Technical component: user interface component"
+    evidence: "the database system, the transaction middleware and the user interface component"
+  - id: F140
+    kind: relation
+    perspective: technical
+    text: "Database system is a component of the production system"
+    evidence: "The production system consists of three components: the database system"
+  - id: F141
+    kind: relation
+    perspective: technical
+    text: "Transaction middleware is a component of the production system"
+    evidence: "The production system consists of three components: the database system, the transaction middleware"
+  - id: F142
+    kind: relation
+    perspective: technical
+    text: "User interface component is a component of the production system"
+    evidence: "The production system consists of three components: the database system, the transaction middleware and the user interface component"
+  - id: F143
+    kind: element
+    perspective: technical
+    text: "Technical component: social media studio"
+    evidence: "the social media studio"
+  - id: F144
+    kind: relation
+    perspective: cross
+    text: "Social media studio supports the marketing campaign process"
+    evidence: "Technical components supporting the marketing campaign process are the social media studio"
+  - id: F145
+    kind: element
+    perspective: technical
+    text: "Technical component: SM authoring system"
+    evidence: "the SM authoring system"
+  - id: F146
+    kind: element
+    perspective: technical
+    text: "Technical component: SM life system"
+    evidence: "the SM life system"
+  - id: F147
+    kind: relation
+    perspective: technical
+    text: "SM authoring system is a component of the social media studio"
+    evidence: "the social media studio, which consists of two components: the SM authoring system"
+  - id: F148
+    kind: relation
+    perspective: technical
+    text: "SM life system is a component of the social media studio"
+    evidence: "the social media studio, which consists of two components: the SM authoring system and the SM life system"
+  - id: F149
+    kind: element
+    perspective: technical
+    text: "Technical component: SM repository"
+    evidence: "share an additional component: the SM repository"
+  - id: F150
+    kind: relation
+    perspective: technical
+    text: "SM repository is a component of the SM authoring system"
+    evidence: "SM authoring and SM life system share an additional component: the SM repository"
+  - id: F151
+    kind: relation
+    perspective: technical
+    text: "SM repository is a component of the SM life system"
+    evidence: "SM authoring and SM life system share an additional component: the SM repository"
+  - id: F152
+    kind: element
+    perspective: technical
+    text: "Technical component: product planning system"
+    evidence: "the product planning system"
+  - id: F153
+    kind: element
+    perspective: technical
+    text: "Technical component: enterprise resource planning system"
+    evidence: "the enterprise resource planning system"
+  - id: F154
+    kind: relation
+    perspective: cross
+    text: "Product planning system supports handle customer order"
+    evidence: "Technical components supporting the handle customer order process are the product planning system"
+  - id: F155
+    kind: relation
+    perspective: cross
+    text: "Enterprise resource planning system supports handle customer order"
+    evidence: "Technical components supporting the handle customer order process are the product planning system and the enterprise resource planning system"
+  - id: F156
+    kind: element
+    perspective: technical
+    text: "Technical component: distributed database"
+    evidence: "Both systems share an additional component: the distributed database"
+  - id: F157
+    kind: relation
+    perspective: technical
+    text: "Distributed database is a component of the product planning system"
+    evidence: "Both systems share an additional component: the distributed database"
+  - id: F158
+    kind: relation
+    perspective: technical
+    text: "Distributed database is a component of the enterprise resource planning system"
+    evidence: "Both systems share an additional component: the distributed database"
+  - id: F159
+    kind: element
+    perspective: product
+    text: "Product: Smart-Heat"
+    evidence: "The “Smart-Heat” product"
+  - id: F160
+    kind: attribute
+    perspective: product
+    text: "Smart-Heat is a heat pump"
+    evidence: "The “Smart-Heat” product is a heat pump"
+  - id: F161
+    kind: element
+    perspective: product
+    text: "Component: indoor module"
+    evidence: "the indoor module and the outdoor module"
+  - id: F162
+    kind: element
+    perspective: product
+    text: "Component: outdoor module"
+    evidence: "the indoor module and the outdoor module"
+  - id: F163
+    kind: relation
+    perspective: product
+    text: "Smart-Heat consists of the indoor module"
+    evidence: "consists of two components: the indoor module"
+  - id: F164
+    kind: relation
+    perspective: product
+    text: "Smart-Heat consists of the outdoor module"
+    evidence: "consists of two components: the indoor module and the outdoor module"
+  - id: F165
+    kind: element
+    perspective: product
+    text: "Feature: energy-efficient"
+    evidence: "Smart-Heat has the feature of being energy-efficient"
+  - id: F166
+    kind: relation
+    perspective: product
+    text: "Smart-Heat has the feature energy-efficient"
+    evidence: "Smart-Heat has the feature of being energy-efficient"
+  - id: F167
+    kind: element
+    perspective: product
+    text: "Component: photovoltaic module"
+    evidence: "the photovoltaic module and the outdoor air exchange unit"
+  - id: F168
+    kind: element
+    perspective: product
+    text: "Component: outdoor air exchange unit"
+    evidence: "the photovoltaic module and the outdoor air exchange unit"
+  - id: F169
+    kind: relation
+    perspective: product
+    text: "Outdoor module consists of the photovoltaic module"
+    evidence: "The outdoor module also consists of two modules: the photovoltaic module"
+  - id: F170
+    kind: relation
+    perspective: product
+    text: "Outdoor module consists of the outdoor air exchange unit"
+    evidence: "The outdoor module also consists of two modules: the photovoltaic module and the outdoor air exchange unit"
+  - id: F171
+    kind: element
+    perspective: product
+    text: "Feature: zero-emission energy production"
+    evidence: "The photovoltaic module has the feature of zero-emission energy production"
+  - id: F172
+    kind: relation
+    perspective: product
+    text: "Photovoltaic module has the feature zero-emission energy production"
+    evidence: "The photovoltaic module has the feature of zero-emission energy production"
+  - id: F173
+    kind: element
+    perspective: product
+    text: "Product (service): maintenance and trouble-shooting"
+    evidence: "a service product called “maintenance and trouble-shooting”"
+  - id: F174
+    kind: element
+    perspective: product
+    text: "Service module: annual service"
+    evidence: "the service modules “annual service”"
+  - id: F175
+    kind: element
+    perspective: product
+    text: "Service module: repair"
+    evidence: "the service modules “annual service” and “repair”"
+  - id: F176
+    kind: element
+    perspective: product
+    text: "Product: service kit"
+    evidence: "the product “service kit”"
+  - id: F177
+    kind: relation
+    perspective: product
+    text: "Maintenance and trouble-shooting consists of annual service"
+    evidence: "This product consists of the service modules “annual service”"
+  - id: F178
+    kind: relation
+    perspective: product
+    text: "Maintenance and trouble-shooting consists of repair"
+    evidence: "This product consists of the service modules “annual service” and “repair”"
+  - id: F179
+    kind: relation
+    perspective: product
+    text: "Maintenance and trouble-shooting consists of the product service kit"
+    evidence: "This product consists of the service modules “annual service” and “repair”, and of the product “service kit”"
+  - id: F180
+    kind: element
+    perspective: product
+    text: "Feature: quick response to error situations"
+    evidence: "quick response to error situations"
+  - id: F181
+    kind: element
+    perspective: product
+    text: "Feature: discount prices in case of repairs"
+    evidence: "discount prices in case of repairs"
+  - id: F182
+    kind: element
+    perspective: product
+    text: "Feature: personal service technician"
+    evidence: "personal service technician"
+  - id: F183
+    kind: relation
+    perspective: product
+    text: "Maintenance and trouble-shooting has the feature quick response to error situations"
+    evidence: "The features of “maintenance and trouble-shooting” are quick response to error situations"
+  - id: F184
+    kind: relation
+    perspective: product
+    text: "Maintenance and trouble-shooting has the feature discount prices in case of repairs"
+    evidence: "The features of “maintenance and trouble-shooting” are quick response to error situations, discount prices in case of repairs"
+  - id: F185
+    kind: relation
+    perspective: product
+    text: "Maintenance and trouble-shooting has the feature personal service technician"
+    evidence: "The features of “maintenance and trouble-shooting” are quick response to error situations, discount prices in case of repairs and personal service technician"
+  - id: F186
+    kind: element
+    perspective: concepts
+    text: "Concept: energy-efficiency"
+    evidence: "Energy-efficiency: is calculated as the energy output for heating divided by the energy consumption"
+  - id: F187
+    kind: attribute
+    perspective: concepts
+    text: "Energy-efficiency is calculated as the energy output for heating divided by the energy consumption"
+    evidence: "is calculated as the energy output for heating divided by the energy consumption"
+  - id: F188
+    kind: element
+    perspective: concepts
+    text: "Concept: energy consumption"
+    evidence: "Energy consumption: is measured in kilowatt-hours (kWh) per year"
+  - id: F189
+    kind: attribute
+    perspective: concepts
+    text: "Energy consumption is measured in kWh per year"
+    evidence: "is measured in kilowatt-hours (kWh) per year"
+  - id: F190
+    kind: element
+    perspective: concepts
+    text: "Concept: customer survey"
+    evidence: "Customer survey: summarizes what expectations the customers have"
+  - id: F191
+    kind: attribute
+    perspective: concepts
+    text: "Customer survey summarizes what the customers expect of the next version of the company products"
+    evidence: "summarizes what expectations the customers have regarding the next version of the company products"
+  - id: F192
+    kind: element
+    perspective: concepts
+    text: "Concept: feature"
+    evidence: "Feature: is a characteristic of the product visible for the customer"
+  - id: F193
+    kind: attribute
+    perspective: concepts
+    text: "Feature is a characteristic of the product visible for the customer"
+    evidence: "is a characteristic of the product visible for the customer"
+  - id: F194
+    kind: element
+    perspective: concepts
+    text: "Concept: target feature"
+    evidence: "Target feature: is a feature to be implemented in the next version of the product"
+  - id: F195
+    kind: attribute
+    perspective: concepts
+    text: "Target feature is a feature to be implemented in the next version of the product"
+    evidence: "is a feature to be implemented in the next version of the product"
+  - id: F196
+    kind: element
+    perspective: concepts
+    text: "Concept: specification document"
+    evidence: "Specification document: defines the functional and non-functional characteristics"
+  - id: F197
+    kind: attribute
+    perspective: concepts
+    text: "Specification document defines the functional and non-functional characteristics to be achieved by a product"
+    evidence: "defines the functional and non-functional characteristics to be achieved by a product"
+  - id: F198
+    kind: element
+    perspective: concepts
+    text: "Concept: design description"
+    evidence: "Design description: defines the main building blocks of a product"
+  - id: F199
+    kind: attribute
+    perspective: concepts
+    text: "Design description defines the main building blocks of a product, their interfaces and dependencies"
+    evidence: "defines the main building blocks of a product, their interfaces and dependencies"
+  - id: F200
+    kind: element
+    perspective: concepts
+    text: "Concept: zero-emission energy production"
+    evidence: "Zero-emission energy production: means that energy is produced without causing CO2 emissions"
+  - id: F201
+    kind: attribute
+    perspective: concepts
+    text: "Zero-emission energy production means energy is produced without causing CO2 emissions"
+    evidence: "means that energy is produced without causing CO2 emissions"
+  - id: F202
+    kind: element
+    perspective: concepts
+    text: "Concept: heat pump"
+    evidence: "Heat pump: extracts heat from water or the air"
+  - id: F203
+    kind: attribute
+    perspective: concepts
+    text: "Heat pump extracts heat from water or the air, amplifies it and provides it to heat buildings"
+    evidence: "extracts heat from water or the air, amplifies it and provides it to heat buildings"
+  - id: F204
+    kind: attribute
+    perspective: concepts
+    text: "Heat pump has the attribute energy-efficiency"
+    evidence: "Some of the above concepts are attributes of the heat pump concept: energy-efficiency"
+  - id: F205
+    kind: attribute
+    perspective: concepts
+    text: "Heat pump has the attribute energy consumption"
+    evidence: "Some of the above concepts are attributes of the heat pump concept: energy-efficiency, energy consumption"
+  - id: F206
+    kind: attribute
+    perspective: concepts
+    text: "Heat pump has the attribute list of features"
+    evidence: "Some of the above concepts are attributes of the heat pump concept: energy-efficiency, energy consumption and a list of features"
+  - id: F207
+    kind: element
+    perspective: concepts
+    text: "Concept: campaign target document"
+    evidence: "Campaign target document: consists of the attributes"
+  - id: F208
+    kind: attribute
+    perspective: concepts
+    text: "Campaign target document has the attribute target group"
+    evidence: "consists of the attributes target group"
+  - id: F209
+    kind: attribute
+    perspective: concepts
+    text: "Campaign target document has the attribute campaign start date"
+    evidence: "campaign start date"
+  - id: F210
+    kind: attribute
+    perspective: concepts
+    text: "Campaign target document has the attribute campaign end date"
+    evidence: "campaign end date"
+  - id: F211
+    kind: attribute
+    perspective: concepts
+    text: "Campaign target document has the attribute campaign budget"
+    evidence: "campaign budget"
+  - id: F212
+    kind: element
+    perspective: concepts
+    text: "Concept: campaign plan"
+    evidence: "Campaign plan: describes what social media activities"
+  - id: F213
+    kind: attribute
+    perspective: concepts
+    text: "Campaign plan describes what social media activities and print media products are part of the campaign"
+    evidence: "describes what social media activities and print media products are part of the campaign"
+  - id: F214
+    kind: element
+    perspective: concepts
+    text: "Concept: campaign statistics"
+    evidence: "Campaign statistics: summarizes the response rates"
+  - id: F215
+    kind: attribute
+    perspective: concepts
+    text: "Campaign statistics summarizes the response rates for the social media and print media activities"
+    evidence: "summarizes the response rates for the social media and print media activities"
+  - id: F216
+    kind: element
+    perspective: concepts
+    text: "Concept: campaign result document"
+    evidence: "Campaign result document: summarizes the statistics"
+  - id: F217
+    kind: attribute
+    perspective: concepts
+    text: "Campaign result document summarizes the statistics and compares them with the attributes in the campaign target document"
+    evidence: "summarizes the statistics and compares them with the attributes in the campaign target document"
+  - id: F218
+    kind: element
+    perspective: concepts
+    text: "Concept: order specification"
+    evidence: "Order specification: provides all information relevant for a customer order"
+  - id: F219
+    kind: attribute
+    perspective: concepts
+    text: "Order specification has the attribute customer name"
+    evidence: "The order specification has the attributes customer name"
+  - id: F220
+    kind: attribute
+    perspective: concepts
+    text: "Order specification has the attribute customer id"
+    evidence: "customer name, customer id"
+  - id: F221
+    kind: attribute
+    perspective: concepts
+    text: "Order specification has the attribute order date"
+    evidence: "customer id, order date"
+  - id: F222
+    kind: attribute
+    perspective: concepts
+    text: "Order specification has the attribute desired delivery date"
+    evidence: "desired delivery date"
+  - id: F223
+    kind: attribute
+    perspective: concepts
+    text: "Order specification has the attribute list of ordered products"
+    evidence: "list of ordered products"
+  - id: F224
+    kind: element
+    perspective: concepts
+    text: "Concept: rejected order specification"
+    evidence: "Rejected order specification: is the order specification"
+  - id: F225
+    kind: relation
+    perspective: concepts
+    text: "Rejected order specification is an order specification (with an additional attribute)"
+    evidence: "Rejected order specification: is the order specification with an additional attribute"
+  - id: F226
+    kind: attribute
+    perspective: concepts
+    text: "Rejected order specification has an attribute describing the reason for the rejection"
+    evidence: "an additional attribute describing the reason for the rejection"
+  - id: F227
+    kind: element
+    perspective: concepts
+    text: "Concept: verified order specification"
+    evidence: "Verified order specification: is the order specification"
+  - id: F228
+    kind: relation
+    perspective: concepts
+    text: "Verified order specification is an order specification (with an additional attribute)"
+    evidence: "Verified order specification: is the order specification with an additional attribute"
+  - id: F229
+    kind: attribute
+    perspective: concepts
+    text: "Verified order specification has an attribute documenting who accepted the order"
+    evidence: "an additional attribute documenting who accepted the order"
+  - id: F230
+    kind: element
+    perspective: concepts
+    text: "Concept: order confirmation"
+    evidence: "Order confirmation: consists of the verified order specification and the delivery order"
+  - id: F231
+    kind: relation
+    perspective: concepts
+    text: "Order confirmation consists of the verified order specification"
+    evidence: "Order confirmation: consists of the verified order specification"
+  - id: F232
+    kind: relation
+    perspective: concepts
+    text: "Order confirmation consists of the delivery order"
+    evidence: "Order confirmation: consists of the verified order specification and the delivery order"
+  - id: F233
+    kind: element
+    perspective: concepts
+    text: "Concept: delivery order"
+    evidence: "Delivery order: specifies when and where the ordered products are prepared"
+  - id: F234
+    kind: attribute
+    perspective: concepts
+    text: "Delivery order specifies when and where the ordered products are prepared for delivery to the customer"
+    evidence: "specifies when and where the ordered products are prepared for delivery to the customer"
+not_in_text:
+  - "Individual persons or names for the roles"
+  - "Whether the product development department is responsible for the product innovation process (only the product owner role is)"
+  - "A link from the problem 'energy consumption too high' to a cause"
+  - "Process flow from define the product specification into production or manufacturing"
+  - "Attributes such as priority or criticality of goals"
+  - "Whether sub-goals 1 and 2 (and 3) are AND or OR alternatives of the high-level goal (the text only says 'divided into')"
+  - "Which unit the product designer reports to beyond working in the product development department"
+  - "An input of the campaign statistics to supervise campaign results (the text only says the process follows after both campaigns)"
+  - "Which technical component supports plan marketing campaign or supervise campaign results individually"
+  - "A process that uses the printing press"
+  - "Who performs check order validity, reject customer order or prepare product delivery"
+  - "An output of reject customer order or of prepare product delivery"
+  - "Who performs the check sub-processes of handle customer order"
+  - "A process that sends the order confirmation to the customer"

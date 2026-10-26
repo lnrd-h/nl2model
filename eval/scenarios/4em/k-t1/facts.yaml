@@ -1,0 +1,206 @@
+scenario: k-t1
+facts:
+  - id: F1
+    kind: element
+    perspective: actors
+    text: "Organisational unit: the company"
+    evidence: "Our company develops and manufactures heat pumps for family homes"
+  - id: F2
+    kind: element
+    perspective: actors
+    text: "Organisational unit: product development department"
+    evidence: "I work in the product development department"
+  - id: F3
+    kind: element
+    perspective: actors
+    text: "Role: product owner"
+    evidence: "I work in the product development department as product owner"
+  - id: F4
+    kind: relation
+    perspective: actors
+    text: "Product owner works in the product development department"
+    evidence: "I work in the product development department as product owner"
+  - id: F5
+    kind: element
+    perspective: product
+    text: "Product: Smart-Heat"
+    evidence: "our “Smart-Heat” product"
+  - id: F6
+    kind: relation
+    perspective: cross
+    text: "Product owner is responsible for the product Smart-Heat"
+    evidence: "In this role, I am responsible for our “Smart-Heat” product"
+  - id: F7
+    kind: attribute
+    perspective: product
+    text: "Smart-Heat is the next version the company will offer on the market"
+    evidence: "which is the next version we will offer on the market"
+  - id: F8
+    kind: element
+    perspective: product
+    text: "Component: indoor module"
+    evidence: "the indoor module and the outdoor module"
+  - id: F9
+    kind: element
+    perspective: product
+    text: "Component: outdoor module"
+    evidence: "the indoor module and the outdoor module"
+  - id: F10
+    kind: relation
+    perspective: product
+    text: "Smart-Heat consists of the indoor module"
+    evidence: "The “Smart-Heat” product consists of the indoor module"
+  - id: F11
+    kind: relation
+    perspective: product
+    text: "Smart-Heat consists of the outdoor module"
+    evidence: "The “Smart-Heat” product consists of the indoor module and the outdoor module"
+  - id: F12
+    kind: element
+    perspective: goals
+    text: "Goal: provide the most energy-efficient heating solution on the market"
+    evidence: "The company has the goal to provide the most energy-efficient heating solution on the market"
+  - id: F13
+    kind: element
+    perspective: goals
+    text: "Problem: the energy consumption of the current product version is too high"
+    evidence: "the energy consumption of the current product version is too high"
+  - id: F14
+    kind: relation
+    perspective: goals
+    text: "Problem 'energy consumption of the current product version is too high' stands against (hinders) goal 'most energy-efficient heating solution'"
+    evidence: "The problem we have to solve is that the energy consumption of the current product version is too high"
+  - id: F15
+    kind: relation
+    perspective: cross
+    text: "Product owner is responsible for solving the problem 'energy consumption too high'"
+    evidence: "I am responsible for solving the problem"
+  - id: F16
+    kind: relation
+    perspective: cross
+    text: "Product owner is responsible for reaching goal 'most energy-efficient heating solution'"
+    evidence: "I am responsible for solving the problem and reaching the goal"
+  - id: F17
+    kind: element
+    perspective: process
+    text: "Process: product innovation process"
+    evidence: "the product innovation process for “Smart-Heat”"
+  - id: F18
+    kind: relation
+    perspective: cross
+    text: "Product owner is in charge of the product innovation process"
+    evidence: "I am also in charge of the product innovation process"
+  - id: F19
+    kind: relation
+    perspective: cross
+    text: "The product innovation process is for the product Smart-Heat"
+    evidence: "the product innovation process for “Smart-Heat”"
+  - id: F20
+    kind: element
+    perspective: process
+    text: "Process: target setting"
+    evidence: "The first step in this process is target setting"
+  - id: F21
+    kind: relation
+    perspective: process
+    text: "Target setting is the first step of the product innovation process"
+    evidence: "The first step in this process is target setting"
+  - id: F22
+    kind: relation
+    perspective: cross
+    text: "Product owner is in charge of target setting (one of 'its two steps')"
+    evidence: "I am also in charge of the product innovation process for “Smart-Heat” and its two steps"
+  - id: F23
+    kind: relation
+    perspective: cross
+    text: "Product owner is in charge of defining the product specification (one of 'its two steps')"
+    evidence: "I am also in charge of the product innovation process for “Smart-Heat” and its two steps"
+  - id: F24
+    kind: element
+    perspective: process
+    text: "Information set: customer survey"
+    evidence: "we need the customer survey as input"
+  - id: F25
+    kind: relation
+    perspective: process
+    text: "Customer survey is input to target setting"
+    evidence: "In target setting, we need the customer survey as input"
+  - id: F26
+    kind: element
+    perspective: process
+    text: "Information set: list of target features (target feature list)"
+    evidence: "use it to develop the list of target features"
+  - id: F27
+    kind: relation
+    perspective: process
+    text: "Target setting produces the list of target features"
+    evidence: "use it to develop the list of target features"
+  - id: F28
+    kind: attribute
+    perspective: concepts
+    text: "Customer survey gives an overview of what customers expect for the next version of the products"
+    evidence: "The customer survey provides an overview of what our customers expect for the next version of our products"
+  - id: F29
+    kind: element
+    perspective: process
+    text: "Process: define the product specification"
+    evidence: "The next step is to define the product specification"
+  - id: F30
+    kind: relation
+    perspective: process
+    text: "Define the product specification is the next step of the product innovation process, after target setting"
+    evidence: "The next step is to define the product specification"
+  - id: F31
+    kind: relation
+    perspective: process
+    text: "Target feature list is input to define the product specification"
+    evidence: "define the product specification based on the target feature list"
+  - id: F32
+    kind: element
+    perspective: process
+    text: "Information set: specification document"
+    evidence: "The result is the specification document"
+  - id: F33
+    kind: relation
+    perspective: process
+    text: "Define the product specification produces the specification document"
+    evidence: "The result is the specification document"
+  - id: F34
+    kind: attribute
+    perspective: process
+    text: "Define the product specification concludes the product innovation process"
+    evidence: "The result is the specification document and concludes the product innovation process"
+  - id: F35
+    kind: attribute
+    perspective: concepts
+    text: "Specification document defines the functional and non-functional characteristics to be offered by the product"
+    evidence: "Specification document defines the functional and non-functional characteristics to be offered by the product"
+  - id: F36
+    kind: element
+    perspective: technical
+    text: "IT system: production system"
+    evidence: "the production system and the version management system"
+  - id: F37
+    kind: element
+    perspective: technical
+    text: "IT system: version management system"
+    evidence: "the production system and the version management system"
+  - id: F38
+    kind: relation
+    perspective: cross
+    text: "Production system is used in the product innovation process"
+    evidence: "In the process, two IT-systems are used: the production system"
+  - id: F39
+    kind: relation
+    perspective: cross
+    text: "Version management system is used in the product innovation process"
+    evidence: "two IT-systems are used: the production system and the version management system"
+  - id: F40
+    kind: relation
+    perspective: technical
+    text: "Version management system supports the production system"
+    evidence: "The version management system only is a support for the production system"
+not_in_text:
+  - "Concepts for energy-efficiency, energy consumption, feature or target feature (the tangled text defines only customer survey and specification document)"
+  - "A feature 'energy-efficient' of Smart-Heat"
+  - "Individual persons or names for the roles"

@@ -1,0 +1,319 @@
+scenario: k-t2
+facts:
+  - id: F1
+    kind: element
+    perspective: actors
+    text: "Organisational unit: the company"
+    evidence: "Our company develops and manufactures heat pumps for family homes"
+  - id: F2
+    kind: element
+    perspective: actors
+    text: "Organisational unit: product development department"
+    evidence: "I work in the product development department"
+  - id: F3
+    kind: element
+    perspective: actors
+    text: "Role: product owner"
+    evidence: "I work in the product development department as product owner"
+  - id: F4
+    kind: relation
+    perspective: actors
+    text: "Product owner works in the product development department"
+    evidence: "I work in the product development department as product owner"
+  - id: F5
+    kind: element
+    perspective: product
+    text: "Product: Smart-Heat"
+    evidence: "our “Smart-Heat” product"
+  - id: F6
+    kind: relation
+    perspective: cross
+    text: "Product owner is responsible for the product Smart-Heat"
+    evidence: "In this role, I am responsible for our “Smart-Heat” product"
+  - id: F7
+    kind: attribute
+    perspective: product
+    text: "Smart-Heat is the next version the company will offer on the market"
+    evidence: "which is the next version we will offer on the market"
+  - id: F8
+    kind: element
+    perspective: product
+    text: "Component: indoor module"
+    evidence: "the indoor module and the outdoor module"
+  - id: F9
+    kind: element
+    perspective: product
+    text: "Component: outdoor module"
+    evidence: "the indoor module and the outdoor module"
+  - id: F10
+    kind: relation
+    perspective: product
+    text: "Smart-Heat consists of the indoor module"
+    evidence: "The “Smart-Heat” product consists of the indoor module"
+  - id: F11
+    kind: relation
+    perspective: product
+    text: "Smart-Heat consists of the outdoor module"
+    evidence: "The “Smart-Heat” product consists of the indoor module and the outdoor module"
+  - id: F12
+    kind: element
+    perspective: product
+    text: "Component: photovoltaic module"
+    evidence: "the photovoltaic module and the outdoor air exchange unit"
+  - id: F13
+    kind: element
+    perspective: product
+    text: "Component: outdoor air exchange unit"
+    evidence: "the photovoltaic module and the outdoor air exchange unit"
+  - id: F14
+    kind: relation
+    perspective: product
+    text: "Outdoor module consists of the photovoltaic module"
+    evidence: "The outdoor module also consists of two modules: the photovoltaic module"
+  - id: F15
+    kind: relation
+    perspective: product
+    text: "Outdoor module consists of the outdoor air exchange unit"
+    evidence: "The outdoor module also consists of two modules: the photovoltaic module and the outdoor air exchange unit"
+  - id: F16
+    kind: element
+    perspective: goals
+    text: "Goal: provide the most energy-efficient heating solution on the market"
+    evidence: "The company has the main goal to provide the most energy-efficient heating solution on the market"
+  - id: F17
+    kind: element
+    perspective: goals
+    text: "Problem: the energy consumption of the current product version is too high"
+    evidence: "the energy consumption of the current product version is too high"
+  - id: F18
+    kind: relation
+    perspective: goals
+    text: "Problem 'energy consumption of the current product version is too high' stands against (hinders) goal 'most energy-efficient heating solution'"
+    evidence: "The problem we have to solve is that the energy consumption of the current product version is too high"
+  - id: F19
+    kind: relation
+    perspective: cross
+    text: "Product owner is responsible for solving the problem 'energy consumption too high'"
+    evidence: "I am responsible for solving the problem"
+  - id: F20
+    kind: relation
+    perspective: cross
+    text: "Product owner is responsible for reaching goal 'most energy-efficient heating solution'"
+    evidence: "I am responsible for solving the problem and reaching the goal"
+  - id: F21
+    kind: element
+    perspective: goals
+    text: "Goal: minimize the energy consumption of the heat pump"
+    evidence: "to minimize the energy consumption of the heat pump"
+  - id: F22
+    kind: element
+    perspective: goals
+    text: "Goal: produce the remaining energy required by the heat pump with the integrated photovoltaic module"
+    evidence: "to produce the remaining energy required by the heat pump with the integrated photovoltaic module"
+  - id: F23
+    kind: relation
+    perspective: goals
+    text: "Goal 'minimize the energy consumption' refines goal 'most energy-efficient heating solution'"
+    evidence: "When breaking down our main goal, we defined two sub-goals"
+  - id: F24
+    kind: relation
+    perspective: goals
+    text: "Goal 'produce the remaining energy with the photovoltaic module' refines goal 'most energy-efficient heating solution'"
+    evidence: "When breaking down our main goal, we defined two sub-goals"
+  - id: F25
+    kind: element
+    perspective: process
+    text: "Process: product innovation process"
+    evidence: "the product innovation process for “Smart-Heat”"
+  - id: F26
+    kind: relation
+    perspective: cross
+    text: "Product owner is in charge of the product innovation process"
+    evidence: "I am also in charge of the product innovation process"
+  - id: F27
+    kind: relation
+    perspective: cross
+    text: "The product innovation process is for the product Smart-Heat"
+    evidence: "the product innovation process for “Smart-Heat”"
+  - id: F28
+    kind: element
+    perspective: process
+    text: "Process: target setting"
+    evidence: "The first step in this process is target setting"
+  - id: F29
+    kind: relation
+    perspective: process
+    text: "Target setting is the first step of the product innovation process"
+    evidence: "The first step in this process is target setting"
+  - id: F30
+    kind: relation
+    perspective: cross
+    text: "Product owner is in charge of target setting (one of 'its two steps')"
+    evidence: "I am also in charge of the product innovation process for “Smart-Heat” and its two steps"
+  - id: F31
+    kind: relation
+    perspective: cross
+    text: "Product owner is in charge of defining the product specification (one of 'its two steps')"
+    evidence: "I am also in charge of the product innovation process for “Smart-Heat” and its two steps"
+  - id: F32
+    kind: element
+    perspective: process
+    text: "Information set: customer survey"
+    evidence: "we need the customer survey as input"
+  - id: F33
+    kind: relation
+    perspective: process
+    text: "Customer survey is input to target setting"
+    evidence: "In target setting, we need the customer survey as input"
+  - id: F34
+    kind: element
+    perspective: process
+    text: "Information set: list of target features (target feature list)"
+    evidence: "use it to develop the list of target features"
+  - id: F35
+    kind: relation
+    perspective: process
+    text: "Target setting produces the list of target features"
+    evidence: "use it to develop the list of target features"
+  - id: F36
+    kind: attribute
+    perspective: concepts
+    text: "Customer survey gives an overview of what customers expect for the next version of the products"
+    evidence: "The customer survey provides an overview of what our customers expect for the next version of our products"
+  - id: F37
+    kind: element
+    perspective: process
+    text: "Process: define the product specification"
+    evidence: "The next step is to define the product specification"
+  - id: F38
+    kind: relation
+    perspective: process
+    text: "Define the product specification is the next step of the product innovation process, after target setting"
+    evidence: "The next step is to define the product specification"
+  - id: F39
+    kind: relation
+    perspective: process
+    text: "Target feature list is input to define the product specification"
+    evidence: "define the product specification based on the target feature list"
+  - id: F40
+    kind: element
+    perspective: process
+    text: "Information set: specification document"
+    evidence: "The result is the specification document"
+  - id: F41
+    kind: relation
+    perspective: process
+    text: "Define the product specification produces the specification document"
+    evidence: "The result is the specification document"
+  - id: F42
+    kind: attribute
+    perspective: concepts
+    text: "Specification document defines the functional and non-functional characteristics to be offered by the product"
+    evidence: "Specification document defines the functional and non-functional characteristics to be offered by the product"
+  - id: F43
+    kind: element
+    perspective: technical
+    text: "IT system: production system"
+    evidence: "the production system and the version management system"
+  - id: F44
+    kind: element
+    perspective: technical
+    text: "IT system: version management system"
+    evidence: "the production system and the version management system"
+  - id: F45
+    kind: relation
+    perspective: cross
+    text: "Production system is used in the product innovation process"
+    evidence: "In the process, two IT-systems are used: the production system"
+  - id: F46
+    kind: relation
+    perspective: cross
+    text: "Version management system is used in the product innovation process"
+    evidence: "two IT-systems are used: the production system and the version management system"
+  - id: F47
+    kind: relation
+    perspective: technical
+    text: "Version management system supports the production system"
+    evidence: "The version management system only is a support for the production system"
+  - id: F48
+    kind: element
+    perspective: technical
+    text: "IT component: database system"
+    evidence: "the database system, the transaction middleware and the user interface"
+  - id: F49
+    kind: element
+    perspective: technical
+    text: "IT component: transaction middleware"
+    evidence: "the database system, the transaction middleware and the user interface"
+  - id: F50
+    kind: element
+    perspective: technical
+    text: "IT component: user interface"
+    evidence: "the database system, the transaction middleware and the user interface"
+  - id: F51
+    kind: relation
+    perspective: technical
+    text: "Database system is a component of the production system"
+    evidence: "The production system consists of three components: the database system"
+  - id: F52
+    kind: relation
+    perspective: technical
+    text: "Transaction middleware is a component of the production system"
+    evidence: "The production system consists of three components: the database system, the transaction middleware"
+  - id: F53
+    kind: relation
+    perspective: technical
+    text: "User interface is a component of the production system"
+    evidence: "The production system consists of three components: the database system, the transaction middleware and the user interface"
+  - id: F54
+    kind: element
+    perspective: actors
+    text: "Role: product designer"
+    evidence: "I have a colleague in the department who is the product designer"
+  - id: F55
+    kind: relation
+    perspective: actors
+    text: "Product designer works in the product development department"
+    evidence: "I have a colleague in the department who is the product designer"
+  - id: F56
+    kind: relation
+    perspective: cross
+    text: "Product designer is responsible for goal 'minimize the energy consumption of the heat pump'"
+    evidence: "he is responsible for minimizing the energy consumption of the heat pump"
+  - id: F57
+    kind: element
+    perspective: process
+    text: "Process: product design"
+    evidence: "the last step of the product innovation process: the product design"
+  - id: F58
+    kind: relation
+    perspective: process
+    text: "Product design is the last step of the product innovation process"
+    evidence: "the last step of the product innovation process: the product design"
+  - id: F59
+    kind: relation
+    perspective: cross
+    text: "Product designer is in charge of product design"
+    evidence: "He is also in charge of the last step of the product innovation process: the product design"
+  - id: F60
+    kind: relation
+    perspective: process
+    text: "Specification document is input to product design"
+    evidence: "starts from the specification document"
+  - id: F61
+    kind: element
+    perspective: process
+    text: "Information set: design description"
+    evidence: "develops the design description"
+  - id: F62
+    kind: relation
+    perspective: process
+    text: "Product design produces the design description"
+    evidence: "develops the design description"
+not_in_text:
+  - "Concepts for energy-efficiency, energy consumption, feature or target feature (the tangled text defines only customer survey and specification document)"
+  - "A feature 'energy-efficient' of Smart-Heat"
+  - "Individual persons or names for the roles"
+  - "Whether the two sub-goals are AND or OR"
+  - "A third step for the product owner: the text says 'its two steps' although product design is added as the last step"
+  - "Features of the photovoltaic module"
