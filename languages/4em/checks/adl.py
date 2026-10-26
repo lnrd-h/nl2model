@@ -78,8 +78,6 @@ def check(text):
                 if m["name"] in names:
                     problems.append(f"model '{head['name']}': instance name <{m['name']}> is used twice")
                 names[m["name"]] = m["cls"]
-                if not re.search(r"ATTRIBUTE <Position>\s*\n\s*VALUE \"NODE ", u):
-                    problems.append(f"instance <{m['name']}>: Position attribute missing")
             else:
                 m = RELATION.match(u)
                 if not m:
@@ -149,6 +147,15 @@ def read(text):
     return {"models": models}
 
 
+def _set_position(unit, attr, value):
+    # route A may leave positions out; the layout owns them either way
+    pattern = rf'(ATTRIBUTE <{attr}>\s*\n\s*VALUE )"[^"]*"'
+    if re.search(pattern, unit):
+        return re.sub(pattern, lambda m: m.group(1) + value, unit, count=1)
+    head, _, rest = unit.partition("\n")
+    return f"{head}\n\n\tATTRIBUTE <{attr}>\n\tVALUE {value}\n{rest}"
+
+
 def layout(text):
     # layered left-to-right layout per model: longest path from the sources, 4 x 2 cm boxes
     out, pos = [], 0
@@ -177,10 +184,9 @@ def layout(text):
             counter += 1
             if u.startswith("INSTANCE"):
                 x, y = coords[INSTANCE.match(u)["name"]]
-                value = f'"NODE x:{x:g}cm y:{y:g}cm w:4cm h:2cm index:{counter}"'
-                u = re.sub(r'(ATTRIBUTE <Position>\s*\n\s*VALUE )"[^"]*"', lambda m: m.group(1) + value, u, count=1)
+                u = _set_position(u, "Position", f'"NODE x:{x:g}cm y:{y:g}cm w:4cm h:2cm index:{counter}"')
             else:
-                u = re.sub(r'(ATTRIBUTE <Positions>\s*\n\s*VALUE )"[^"]*"', lambda m: m.group(1) + f'"EDGE 0 index:{counter}"', u, count=1)
+                u = _set_position(u, "Positions", f'"EDGE 0 index:{counter}"')
             new_units.append(u)
         prefix = body[:len(body) - sum(map(len, units(body)))] if units(body) else body
         out.append(prefix + "".join(new_units))

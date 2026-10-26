@@ -66,4 +66,4 @@ belongs to (Resource to Organizational Unit), responsible for (Role or Organizat
 1:1, 1:n or n:m (between concepts). Leave the value empty (`""`) for links to and from AND, OR, split,
 join and PartOF nodes, for a concept to its attribute, a feature of a product, and any other link.
 
-Positions are placeholders; the layout is computed afterwards. Number the index values in order of appearance.
+Positions are placeholders and may be left out; the layout is computed afterwards and fills them in.

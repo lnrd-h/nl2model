@@ -56,6 +56,9 @@ def check_package(root) -> Report:
     except jsonschema.SchemaError as exc:
         report.add("IR schema", False, exc.message)
 
+    if "A" in pkg.routes:
+        # without a reader, route A would be checked less strictly than route B
+        report.add("reader for route A", bool(pkg.tool.get("reader")), "" if pkg.tool.get("reader") else "tool.yaml has no reader")
     if not pkg.examples:
         report.add("examples", False, "no examples")
     for ex in pkg.examples:
