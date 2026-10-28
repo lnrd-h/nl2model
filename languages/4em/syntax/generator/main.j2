@@ -37,6 +37,7 @@ INSTANCE <{{ names[o.id] }}> : <{{ o["class"] | spell }}>
 {% set counter.i = counter.i + 1 %}
 {% set source = v.object(r["from"]) %}
 {% set target = v.object(r.to) %}
+{% set label = tool.relation_labels_by_model.get(m.type, {}).get(r.type, tool.relation_labels.get(r.type, "")) %}
 RELATION <4EM_Relation>
 	FROM <{{ names[source.id] }}> : <{{ source["class"] | spell }}>
 	TO <{{ names[target.id] }}> : <{{ target["class"] | spell }}>
@@ -45,7 +46,7 @@ RELATION <4EM_Relation>
 	VALUE "EDGE 0 index:{{ counter.i }}"
 
 	ATTRIBUTE <Type>
-	VALUE {{ (r.attributes.cardinality if r.type == "Association" and r.attributes.cardinality else tool.relation_labels[r.type]) | adl_str }}
+	VALUE {{ (r.attributes.cardinality if r.type == "Association" and r.attributes.cardinality else label) | adl_str }}
 
 
 {% endfor %}

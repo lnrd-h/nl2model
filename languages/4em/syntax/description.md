@@ -60,10 +60,29 @@ RELATION <4EM_Relation>
 	VALUE "Hinders"
 ```
 
-Type values: Supports, Hinders, Contradicts, Causes, requires, Input (Information Set to Process),
-Output (Process to Information Set), plays (Individual to Role), works in (Role to Organizational Unit),
-belongs to (Resource to Organizational Unit), responsible for (Role or Organizational Unit to Resource),
-1:1, 1:n or n:m (between concepts). Leave the value empty (`""`) for links to and from AND, OR, split,
-join and PartOF nodes, for a concept to its attribute, a feature of a product, and any other link.
+Type values per model type, exactly as written (case matters); no other pairs are allowed:
+
+- Goal Model: Supports (Goal or Opportunity to Goal), Hinders (Problem, Constraint or Goal to Goal),
+  Contradicts (Goal to Goal), Causes (Cause to Problem or Opportunity)
+- Technical Components and Requirements Model, lower case: supports (IS Technical Component to
+  IS Technical Component or IS Requirement), hinders (IS Technical Component to IS Technical Component)
+- Product-Service-Model: requires (Feature to Unspecific/Product/Service or Component)
+- Concepts Model: 1:1, 1:n or n:m (Concept to Concept, always one of the three)
+- Business Process Model: Input (Information Set to Process or External Process),
+  Output (Process or External Process to Information Set)
+- Actors and Resources Model: plays (Individual to Role), works in (Role to Organizational Unit),
+  belongs to (Resource to Organizational Unit), responsible for (Role or Organizational Unit to Resource)
+
+Leave the value empty (`""`) for:
+
+- a link between an AND, AND/OR, OR or PartOF (AND) node and an element, in either direction:
+  Goal, Problem, Opportunity; IS Technical Component, IS Requirement; Unspecific/Product/Service,
+  Component, Feature
+- a link between a split or join node and a Process, External Process or Information Set, in either direction
+- Concept to Attribute; Component or Unspecific/Product/Service to Unspecific/Product/Service (part of)
+- any other link between two elements of an Actors and Resources Model
+
+A sub-element is never linked to its parent directly: sub-goal to AND node, AND node to parent goal.
+Two processes are linked through an Information Set (Output, then Input), not directly.
 
 Positions are placeholders and may be left out; the layout is computed afterwards and fills them in.

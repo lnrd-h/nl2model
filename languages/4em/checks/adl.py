@@ -100,9 +100,13 @@ def read(text):
     by_spelling = defaultdict(list)
     for name, spelling in SPELL.items():
         by_spelling[spelling].append(name)
-    labels = defaultdict(list)
-    for rel, label in LABELS.items():
-        labels[label].append(rel)
+    def labels_of(model_type):
+        own = TOOL.get("relation_labels_by_model", {}).get(model_type, {})
+        result = defaultdict(list)
+        for rel, label in LABELS.items():
+            result[own.get(rel, label)].append(rel)
+        return result
+
     rel_ends = {r["name"]: (r["from"], r["to"]) for r in META["relations"]}
     mt_by_spelling = {SPELL[m["name"]]: m for m in META["model_types"]}
     parents = {c["name"]: c.get("extends") for c in META["classes"]}
@@ -117,6 +121,7 @@ def read(text):
     models = []
     for i, (head, body) in enumerate(split_models(text)):
         mt = mt_by_spelling[head["type"]]
+        labels = labels_of(mt["name"])
         mid = f"m{i + 1}"
         objects, relations, ids = [], [], {}
         for u in units(body):

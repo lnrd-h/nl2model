@@ -37,16 +37,18 @@ spellings:
   ComposedOf: PartOF (AND)
 
 # value of the Type attribute of 4EM_Relation; empty where the export leaves it empty
+# (the toolkit relation list writes " " or "-" there, the export wins)
 relation_labels:
   Supports: Supports
   Hinders: Hinders
   Contradicts: Contradicts
   Causes: Causes
   Refines: ""
+  Decomposes: ""
   Requires: requires
-  HasFeature: ""
   HasAttribute: ""
-  Flow: ""
+  FlowIn: ""
+  FlowOut: ""
   Input: Input
   Output: Output
   Plays: plays
@@ -55,6 +57,13 @@ relation_labels:
   PartOf: ""
   ResponsibleFor: responsible for
   RelatedTo: ""
+
+# lower case in this model type, as in the toolkit relation list and mostly in the export
+# (TC -> TC supports 68 / Supports 57, TC -> Requirement 99 / 33)
+relation_labels_by_model:
+  TechnicalComponentsModel:
+    Supports: supports
+    Hinders: hinders
 
 # the export is a Windows single-byte code page, not UTF-8 (0xF6 for "ö")
 encoding: cp1252

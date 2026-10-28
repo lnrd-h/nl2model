@@ -3,13 +3,14 @@
 # dataset (Zenodo 10.5281/zenodo.17195451), counts from that file.
 # Not covered yet: Business Rule Model (not in the toolkit), ISA/PartOF nodes of the
 # Concepts Model, inter-model links (format not visible in the export).
+# Relation ends follow the toolkit relation list; labels in tool.yaml as the export writes them.
 language: 4EM
 
 model_types:
   - name: GoalsModel                   # S. 77, 88 f.
     description: What the organisation wants to achieve or avoid, and why.
     classes: [Goal, Problem, Cause, Constraint, Opportunity, GoalAnd, GoalOr]
-    relations: [Supports, Hinders, Contradicts, Causes, Refines]
+    relations: [Supports, Hinders, Contradicts, Causes, Refines, Decomposes]
   - name: ConceptsModel                # S. 77, 112
     description: The things and phenomena the other sub-models talk about, with their attributes.
     classes: [Concept, ConceptAttribute]
@@ -17,8 +18,10 @@ model_types:
   - name: BusinessProcessModel         # S. 77, 120
     description: Processes, their order and the information they consume and produce, similar to a data-flow diagram.
     classes: [Process, ExternalProcess, InformationSet, AndSplit, AndJoin, OrSplit]
-    relations: [Flow, Input, Output]
-# Process -> Process is left out on purpose: the BPM works like a data-flow diagram (S. 77)
+    relations: [FlowIn, FlowOut, Input, Output]
+# Process -> Process is left out on purpose: the BPM works like a data-flow diagram (S. 77).
+# The toolkit list also allows unlabelled InformationSet -> InformationSet and
+# Process <-> ExternalProcess (export 6); left out, each would need its own relation kind.
   - name: ActorsResourcesModel         # S. 78, 127
     description: Individuals, organisational units, roles and non-human resources and how they relate.
     classes: [Individual, OrganizationalUnit, Role, Resource]
@@ -26,11 +29,11 @@ model_types:
   - name: TechnicalComponentsModel     # S. 78 f., 135
     description: Requirements on an information system and the technical components that meet them.
     classes: [Requirement, TechnicalComponent, TechAnd, TechOr]
-    relations: [Supports, Requires, Refines]
+    relations: [Supports, Hinders, Refines, Decomposes]
   - name: ProductServiceModel          # toolkit only, not in the book
     description: Products and services, their components and features.
     classes: [Product, ProductComponent, Feature, ComposedOf]
-    relations: [Supports, Requires, Refines, HasFeature]
+    relations: [Requires, PartOf, Refines, Decomposes]
 
 classes:
   - name: Element
@@ -128,45 +131,50 @@ classes:
     description: Node that composes a product or component from parts.
 
 relations:
-  - name: Supports                     # S. 88; export Supports (423)
-    from: [Goal, Opportunity, Cause, GoalAnd, GoalOr, TechnicalComponent, Requirement, ProductComponent, Feature]
-    to: [Goal, Problem, Opportunity, Requirement, TechnicalComponent, ProductComponent, Feature, Product]
+  - name: Supports                     # S. 88; toolkit relation list; export Goal/Opportunity -> Goal 44, TC -> TC/Requirement 257
+    from: [Goal, Opportunity, TechnicalComponent]
+    to: [Goal, TechnicalComponent, Requirement]
     description: The source helps to achieve the target.
-  - name: Hinders                      # S. 88; export Hinders (246)
-    from: [Problem, Constraint, Cause, Goal]
-    to: [Goal, Opportunity, Problem]
+  - name: Hinders                      # S. 88; toolkit relation list; export in goal models 217
+    from: [Problem, Constraint, Goal, TechnicalComponent]
+    to: [Goal, TechnicalComponent]
     description: The source makes the target harder to achieve.
   - name: Contradicts                  # S. 88 "conflicts"
     from: [Goal]
     to: [Goal]
     description: Reaching one goal works against the other.
-  - name: Causes                       # export Causes (6)
+  - name: Causes                       # toolkit relation list; export 6
     from: [Cause]
-    to: [Problem]
-  - name: Refines                      # AND/OR decomposition, unlabelled in the export
-    from: [Goal, GoalAnd, GoalOr, TechnicalComponent, TechAnd, TechOr, Requirement, ProductComponent, ComposedOf, Product]
-    to: [Goal, GoalAnd, GoalOr, TechnicalComponent, TechAnd, TechOr, Requirement, ProductComponent, ComposedOf, Product]
-    description: Links a sub-element to an AND/OR node and the node to the parent element.
-  - name: Requires                     # export requires (20)
-    from: [Feature, ProductComponent, Product, TechnicalComponent]
-    to: [Product, ProductComponent, Feature, TechnicalComponent]
-  - name: HasFeature                   # export: unlabelled Product/Component -> Feature
-    from: [Product, ProductComponent]
-    to: [Feature]
+    to: [Problem, Opportunity]
+  - name: Refines                      # toolkit relation list: element -> AND/OR or PartOF node, unlabelled; export 664
+    from: [Goal, Problem, Opportunity, TechnicalComponent, Requirement, Product, ProductComponent, Feature]
+    to: [GoalAnd, GoalOr, TechAnd, TechOr, ComposedOf]
+    description: Links a sub-element to the AND/OR node that combines it with its siblings.
+  - name: Decomposes                   # toolkit relation list: node -> element, unlabelled; export 519
+    from: [GoalAnd, GoalOr, TechAnd, TechOr, ComposedOf]
+    to: [Goal, Problem, Opportunity, TechnicalComponent, Requirement, Product, ProductComponent, Feature]
+    description: Links an AND/OR node to the parent element it decomposes. A sub-element is never linked to its parent directly.
+  - name: Requires                     # toolkit relation list; export 14
+    from: [Feature]
+    to: [Product, ProductComponent]
 
-  - name: Association                  # S. 112; export 1:1, 1:n, n:m
+  - name: Association                  # S. 112; toolkit relation list: only 1:1, 1:n, n:m; export 804
     from: [Concept]
     to: [Concept]
     attributes:
-      - {name: cardinality, type: enum, values: ["1:1", "1:n", "n:m"]}
+      - {name: cardinality, type: enum, values: ["1:1", "1:n", "n:m"], required: true}
   - name: HasAttribute                 # export: Concept -> Attribute
     from: [Concept]
     to: [ConceptAttribute]
 
-  - name: Flow                         # to and from split/join nodes and between process and external process; unlabelled in the export
-    from: [Process, ExternalProcess, AndSplit, AndJoin, OrSplit, InformationSet]
-    to: [Process, ExternalProcess, AndSplit, AndJoin, OrSplit, InformationSet]
-    description: Connects processes with split and join nodes. Two processes are not connected directly but through the information set one produces and the other uses.
+  - name: FlowIn                       # toolkit relation list: element -> split/join node, unlabelled; export 142
+    from: [Process, ExternalProcess, InformationSet]
+    to: [AndSplit, AndJoin, OrSplit]
+    description: Leads into a split or join node.
+  - name: FlowOut                      # toolkit relation list: split/join node -> element, unlabelled; export 156
+    from: [AndSplit, AndJoin, OrSplit]
+    to: [Process, ExternalProcess, InformationSet]
+    description: Leads out of a split or join node. Two processes are not connected directly but through the information set one produces and the other uses.
   - name: Input                        # export Input (462)
     from: [InformationSet]
     to: [Process, ExternalProcess]
@@ -185,13 +193,14 @@ relations:
   - name: BelongsTo                    # export belongs to
     from: [Resource]
     to: [OrganizationalUnit]
-  - name: PartOf                       # export: unlabelled OU -> OU (142)
-    from: [OrganizationalUnit]
-    to: [OrganizationalUnit]
+  - name: PartOf                       # export: unlabelled OU -> OU (142); toolkit relation list adds Component/Product -> Product (export 8)
+    from: [OrganizationalUnit, ProductComponent, Product]
+    to: [OrganizationalUnit, Product]
+    description: The source is a part of the target.
   - name: ResponsibleFor               # export responsible for, is responsible for
     from: [Role, OrganizationalUnit]
     to: [Resource]
-  - name: RelatedTo                    # export: unlabelled ARM links, e.g. Role -> Resource (133)
+  - name: RelatedTo                    # export: unlabelled ARM links, e.g. Role -> Resource (133); toolkit allows unlabelled for any ARM pair
     from: [Role, Individual, OrganizationalUnit, Resource]
     to: [Role, Individual, OrganizationalUnit, Resource]
     description: Any other link between actors and resources.
@@ -200,4 +209,4 @@ rules:
   - kind: text
     text: Name every element as it is called in the description; use one model per sub-model the description talks about.
   - kind: text
-    text: AND and OR nodes always have at least two sub-elements and one parent.
+    text: AND and OR nodes always have at least two sub-elements (Refines) and one parent (Decomposes).

@@ -15,7 +15,7 @@
       "relations": [
         {"id": "gr1", "type": "Refines", "from": "g_schnell", "to": "g_and", "attributes": {}},
         {"id": "gr2", "type": "Refines", "from": "g_zufrieden", "to": "g_and", "attributes": {}},
-        {"id": "gr3", "type": "Refines", "from": "g_and", "to": "g_stamm", "attributes": {}},
+        {"id": "gr3", "type": "Decomposes", "from": "g_and", "to": "g_stamm", "attributes": {}},
         {"id": "gr4", "type": "Hinders", "from": "p_liefer", "to": "g_schnell", "attributes": {}},
         {"id": "gr5", "type": "Causes", "from": "c_haendler", "to": "p_liefer", "attributes": {}}
       ]
