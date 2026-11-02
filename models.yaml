@@ -13,6 +13,21 @@ sonnet:
   effort: medium
   max_tokens: 32000
 
+# Comparison cell for the reasoning level in the pilot.
+glm_high:
+  provider: openrouter
+  model: z-ai/glm-5.3-flash
+  temperature: 0.2
+  reasoning_effort: high
+  max_tokens: 32000
+  routing: {only: [near-ai], quantizations: [fp8], allow_fallbacks: false, require_parameters: true}
+
+sonnet_high:
+  provider: anthropic
+  model: claude-sonnet-5-5
+  effort: high
+  max_tokens: 32000
+
 # Judge for the evaluation: a third model family.
 # No thinking parameter is sent, so DeepSeek's default applies (thinking on);
 # the API offers JSON mode only, the judge validates against its schema.
