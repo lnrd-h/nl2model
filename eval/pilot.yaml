@@ -1,0 +1,13 @@
+# Pilot: checks that the matrix is measurable and gives runs for the judge comparison.
+# Not part of the evaluation results.
+runs: runs/pilot
+scenarios: eval/scenarios
+repetitions: 1
+cells:
+  - {language: bpmn, route: [A, B], model: [glm, sonnet], scenarios: [k01, own01]}
+  - {language: 4em, route: [A, B], model: [glm, sonnet], scenarios: [k-c1, own01]}
+  - {language: rota, route: [A, B], model: [glm, sonnet], scenarios: [own01, own05]}
+  # reasoning level high as comparison cell
+  - {language: bpmn, route: [A, B], model: [glm_high, sonnet_high], scenarios: [k01, own01]}
+  # ablation switch, one cell as a measurability check
+  - {language: bpmn, route: [A, B], model: glm, scenarios: [k01], leave_out: [examples]}

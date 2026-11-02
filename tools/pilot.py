@@ -38,9 +38,15 @@ def sample(runs: Path, n_runs: int, per_run: int, seed: int, out: Path) -> None:
     by_cell: dict[str, list[Path]] = {}
     for run in ok_runs(runs):
         by_cell.setdefault(run.parent.parent.name, []).append(run)
-    cells = sorted(by_cell)
-    rng.shuffle(cells)
-    chosen = [rng.choice(by_cell[c]) for c in cells[:n_runs]]
+    # round robin over languages, so every language is in the sample
+    by_lang: dict[str, list[str]] = {}
+    for c in sorted(by_cell):
+        by_lang.setdefault(c.split("_")[0], []).append(c)
+    for cells in by_lang.values():
+        rng.shuffle(cells)
+    order = [c for group in zip(*[cs + [None] * (max(map(len, by_lang.values())) - len(cs)) for cs in by_lang.values()])
+             for c in group if c]
+    chosen = [rng.choice(by_cell[c]) for c in order[:n_runs]]
     sheet, answers = ["# Hand sample", "",
                       "For each fact: is it in the model? yes, partial or no. Rate in `answers.yaml`.", ""], []
     for i, run in enumerate(chosen, 1):

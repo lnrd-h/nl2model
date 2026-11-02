@@ -158,7 +158,30 @@ def _deepseek(cfg: dict, system: str, messages: list[dict], schema: dict | None)
 PROVIDERS = {"openrouter": _openrouter, "anthropic": _anthropic, "deepseek": _deepseek}
 
 
+RETRY_WAIT = (30, 60, 120)  # seconds before each new attempt after a rate limit or overload
+
+
+def _transient(exc: Exception) -> bool:
+    if isinstance(exc, httpx.HTTPStatusError):
+        return exc.response.status_code in (429, 500, 502, 503, 529)
+    if isinstance(exc, httpx.TransportError):
+        return True
+    return isinstance(exc, RuntimeError) and any(f" {c}:" in str(exc) for c in ("429", "500", "502", "503", "529"))
+
+
 def complete(cfg: dict, system: str, messages: list[dict], schema: dict | None = None) -> Reply:
-    start = time.monotonic()
-    result, raw = PROVIDERS[cfg["provider"]](cfg, system, messages, schema)
-    return Reply(result["text"], result["usage"], round(time.monotonic() - start, 2), result["stop"], raw)
+    # seconds count the successful attempt only; waits are logged in retries
+    retries = []
+    for wait in (*RETRY_WAIT, None):
+        start = time.monotonic()
+        try:
+            result, raw = PROVIDERS[cfg["provider"]](cfg, system, messages, schema)
+        except Exception as exc:
+            if wait is None or not _transient(exc):
+                raise
+            retries.append({"error": str(exc)[:200], "wait": wait})
+            time.sleep(wait)
+            continue
+        usage = result["usage"] | ({"retries": len(retries)} if retries else {})
+        return Reply(result["text"], usage, round(time.monotonic() - start, 2), result["stop"], raw)
+    raise AssertionError("unreachable")
