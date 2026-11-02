@@ -1,0 +1,130 @@
+# rota, specification version 1 (spec/rota/SPEZIFIKATION.md). Section numbers refer to it.
+# Rules the core cannot express (dates, calendar arithmetic, positions) are checked by
+# checks/rota.py and listed here as text rules for the prompt.
+language: rota
+
+model_types:
+  - name: Arrangement                  # 3.3 arrangement; one per file
+    description: How a small group shares recurring duties. Exactly one Arrangement model; its name is the title of the arrangement.
+    classes: [Member, Duty, Rotation, Absence, Cover]
+    relations: [ResponsibleIs, Turn, AbsenceOf, During, CoverFor, CoveredBy]
+
+classes:
+  - name: Member                       # 3.3 member
+    description: A person, household or other unit that can take on duties. May appear only as a cover.
+    attributes:
+      - {name: label, type: text, required: true, description: the name as written in the scenario}
+
+  - name: Duty                         # 3.3 duty
+    description: A recurring task someone has to do, labelled as an activity ("Clean the kitchen"). Who does it is given by exactly one ResponsibleIs relation, to a Rotation or to a Member.
+    attributes:
+      - {name: label, type: text, required: true}
+      - {name: weekdays, type: text, description: "days within a turn on which the duty falls, lower-case English weekday names separated by commas, e.g. 'wednesday, saturday'; leave out if the scenario names no days"}
+
+  - name: Rotation                     # 3.3 rotation, 2.1
+    description: >-
+      Duties that pass in turns between members in a fixed order and at a fixed period. Time is divided into
+      turns: turn 0 starts on the start date, each turn lasts the period. In each turn exactly one member is
+      responsible for all duties of the rotation: the next one in the order, after the last one the first
+      again. The rotation never ends. Monthly turns are counted from the start date (from the 31st, a turn in a
+      shorter month starts on its last day). If the member whose turn it is is absent, a cover named for this
+      rotation takes the turn; without a cover the turn passes to the next member in the order who is present,
+      and the absent member comes again only in the next round.
+    attributes:
+      - {name: label, type: text}
+      - {name: every, type: number, required: true, description: length of a turn as a whole number of units, at least 1}
+      - {name: unit, type: enum, values: [day, week, month], required: true}
+      - {name: starting, type: text, required: true, description: "first day of turn 0, YYYY-MM-DD"}
+
+  - name: Absence                      # 3.3 absence
+    description: A member is not available from one date to another, both included. Covers inside it name who stands in; without a cover, a rotation skips the member and a fixed duty lapses.
+    attributes:
+      - {name: from, type: text, required: true, description: "YYYY-MM-DD"}
+      - {name: to, type: text, required: true, description: "YYYY-MM-DD, not before from"}
+
+  - name: Cover                        # 3.3 cover
+    description: During the absence it belongs to, the member it is CoveredBy stands in for the absent member, either for every turn of a rotation the absent member would have or for a duty fixed to the absent member.
+
+relations:
+  - name: ResponsibleIs                # 3.3 assign and rotation duties; R12
+    description: Who is responsible for a duty. To a Rotation, the duty is part of that rotation; to a Member, the duty is fixed to that member permanently.
+    from: [Duty]
+    to: [Rotation, Member]
+  - name: Turn                         # 3.3 rotation order; F1 in 3.4
+    description: A member takes part in a rotation; position gives the place in the order, 1 for the first member.
+    from: [Rotation]
+    to: [Member]
+    attributes:
+      - {name: position, type: number, required: true}
+  - name: AbsenceOf                    # 3.3 absence
+    description: The member who is absent.
+    from: [Absence]
+    to: [Member]
+  - name: During                       # 3.3 cover, absence 1..1 (nesting in the file); 3.4 cover-absence
+    description: The absence the cover belongs to.
+    from: [Cover]
+    to: [Absence]
+  - name: CoverFor                     # 3.3 cover, target
+    description: What the cover takes over, a rotation the absent member is in or a duty fixed to the absent member.
+    from: [Cover]
+    to: [Rotation, Duty]
+  - name: CoveredBy                    # 3.3 cover, by
+    description: The member who stands in.
+    from: [Cover]
+    to: [Member]
+
+rules:
+  - kind: degree                       # R12
+    class: Duty
+    relation: ResponsibleIs
+    direction: out
+    min: 1
+    max: 1
+    text: Every duty has exactly one ResponsibleIs relation, to one rotation or to one member.
+  - kind: degree                       # R10
+    class: Rotation
+    relation: Turn
+    direction: out
+    min: 2
+    max: 12
+    text: Every rotation has 2 to 12 members in its order.
+  - kind: degree                       # 3.3 absence, member 1..1
+    class: Absence
+    relation: AbsenceOf
+    direction: out
+    min: 1
+    max: 1
+    text: Every absence belongs to exactly one member.
+  - kind: degree                       # 3.3 cover, target 1..1
+    class: Cover
+    relation: CoverFor
+    direction: out
+    min: 1
+    max: 1
+    text: Every cover has exactly one CoverFor relation.
+  - kind: degree                       # 3.3 cover, by 1..1
+    class: Cover
+    relation: CoveredBy
+    direction: out
+    min: 1
+    max: 1
+    text: Every cover has exactly one CoveredBy relation.
+  - kind: degree                       # 3.3 cover, absence 1..1
+    class: Cover
+    relation: During
+    direction: out
+    min: 1
+    max: 1
+    text: Every cover belongs to exactly one absence.
+  - kind: text                         # R10, F1
+    text: The members of a rotation are distinct, and their positions are 1 to n without gaps.
+  - kind: text                         # R8, R9, R11
+    text: Dates are real calendar dates written YYYY-MM-DD; an absence does not end before it starts; a duty names each weekday at most once.
+  - kind: text                         # R13, R14
+    text: A cover for a rotation needs the absent member in that rotation; a cover for a duty needs that duty fixed to the absent member; nobody covers for themselves; one cover per target and absence.
+  - kind: text                         # R15
+    text: A cover is not itself absent in any turn (rotation) or on any day (duty) it covers.
+  - kind: text                         # R16
+    text: The absences of one member do not overlap.
+  - kind: text                         # R17
+    text: In every turn of a rotation at least one of its members is present.

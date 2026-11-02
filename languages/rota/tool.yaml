@@ -1,0 +1,13 @@
+# no target tool; the package's own parser is the check instance (spec, 5.1 to 5.3)
+check:
+  kind: command
+  command: [python, checks/rota.py, check, "{input}"]
+
+reader:
+  command: [python, checks/rota.py, read, "{input}"]
+
+# rota is textual, there is no layout (spec, 2.4)
+layout:
+  kind: none
+
+import_check: []

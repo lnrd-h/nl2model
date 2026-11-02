@@ -1,0 +1,155 @@
+{
+  "models": [
+    {
+      "id": "father_care",
+      "type": "Arrangement",
+      "name": "Caring for our father",
+      "objects": [
+        {
+          "id": "anna",
+          "class": "Member",
+          "attributes": {
+            "label": "Anna"
+          }
+        },
+        {
+          "id": "ben",
+          "class": "Member",
+          "attributes": {
+            "label": "Ben"
+          }
+        },
+        {
+          "id": "clara",
+          "class": "Member",
+          "attributes": {
+            "label": "Clara"
+          }
+        },
+        {
+          "id": "visit",
+          "class": "Duty",
+          "attributes": {
+            "label": "Visit father",
+            "weekdays": "sunday"
+          }
+        },
+        {
+          "id": "medication",
+          "class": "Duty",
+          "attributes": {
+            "label": "Collect medication from the pharmacy"
+          }
+        },
+        {
+          "id": "laundry",
+          "class": "Duty",
+          "attributes": {
+            "label": "Do father's laundry"
+          }
+        },
+        {
+          "id": "visit_rota",
+          "class": "Rotation",
+          "attributes": {
+            "every": 1,
+            "unit": "week",
+            "starting": "2027-03-07",
+            "label": "Sunday visits"
+          }
+        },
+        {
+          "id": "absence-1",
+          "class": "Absence",
+          "attributes": {
+            "from": "2027-03-15",
+            "to": "2027-03-28"
+          }
+        },
+        {
+          "id": "cover-1-1",
+          "class": "Cover",
+          "attributes": {}
+        }
+      ],
+      "relations": [
+        {
+          "id": "resp-visit",
+          "type": "ResponsibleIs",
+          "from": "visit",
+          "to": "visit_rota",
+          "attributes": {}
+        },
+        {
+          "id": "turn-visit_rota-1",
+          "type": "Turn",
+          "from": "visit_rota",
+          "to": "ben",
+          "attributes": {
+            "position": 1
+          }
+        },
+        {
+          "id": "turn-visit_rota-2",
+          "type": "Turn",
+          "from": "visit_rota",
+          "to": "clara",
+          "attributes": {
+            "position": 2
+          }
+        },
+        {
+          "id": "turn-visit_rota-3",
+          "type": "Turn",
+          "from": "visit_rota",
+          "to": "anna",
+          "attributes": {
+            "position": 3
+          }
+        },
+        {
+          "id": "resp-medication",
+          "type": "ResponsibleIs",
+          "from": "medication",
+          "to": "anna",
+          "attributes": {}
+        },
+        {
+          "id": "resp-laundry",
+          "type": "ResponsibleIs",
+          "from": "laundry",
+          "to": "clara",
+          "attributes": {}
+        },
+        {
+          "id": "absence-1-of",
+          "type": "AbsenceOf",
+          "from": "absence-1",
+          "to": "anna",
+          "attributes": {}
+        },
+        {
+          "id": "cover-1-1-during",
+          "type": "During",
+          "from": "cover-1-1",
+          "to": "absence-1",
+          "attributes": {}
+        },
+        {
+          "id": "cover-1-1-for",
+          "type": "CoverFor",
+          "from": "cover-1-1",
+          "to": "medication",
+          "attributes": {}
+        },
+        {
+          "id": "cover-1-1-by",
+          "type": "CoveredBy",
+          "from": "cover-1-1",
+          "to": "ben",
+          "attributes": {}
+        }
+      ]
+    }
+  ]
+}

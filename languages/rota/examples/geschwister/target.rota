@@ -1,0 +1,22 @@
+arrangement father_care "Caring for our father" {
+  member anna "Anna";
+  member ben "Ben";
+  member clara "Clara";
+
+  duty visit "Visit father" on sunday;
+  duty medication "Collect medication from the pharmacy";
+  duty laundry "Do father's laundry";
+
+  rotation visit_rota "Sunday visits" {
+    duties visit;
+    order ben, clara, anna;
+    every 1 week starting 2027-03-07;
+  }
+
+  assign medication to anna;
+  assign laundry to clara;
+
+  absence anna from 2027-03-15 to 2027-03-28 {
+    cover medication by ben;
+  }
+}

@@ -1,0 +1,36 @@
+{% set n = identifiers(ir) %}
+{% for m in v.models %}
+arrangement {{ n[m.id] }} {{ m.name | rota_str }} {
+{% for o in v.objects(m, "Member") %}
+  member {{ n[o.id] }} {{ o.attributes.label | rota_str }};
+{% endfor %}
+{% for o in v.objects(m, "Duty") %}
+{% set days = o.attributes.weekdays | weekdays %}
+  duty {{ n[o.id] }} {{ o.attributes.label | rota_str }}{% if days %} on {{ days | join(", ") }}{% endif %};
+{% endfor %}
+{% for o in v.objects(m, "Rotation") %}
+  rotation {{ n[o.id] }}{% if o.attributes.label %} {{ o.attributes.label | rota_str }}{% endif %} {
+    duties {{ v.incoming(o, "ResponsibleIs") | map(attribute="from") | map("lookup", n) | join(", ") }};
+    order {{ v.outgoing(o, "Turn") | sort(attribute="attributes.position") | map(attribute="to") | map("lookup", n) | join(", ") }};
+    every {{ o.attributes.every | int }} {{ unit(o.attributes.every, o.attributes.unit) }} starting {{ o.attributes.starting }};
+  }
+{% endfor %}
+{% for o in v.objects(m, "Member") %}
+{% for r in v.incoming(o, "ResponsibleIs") %}
+  assign {{ n[r.from] }} to {{ n[o.id] }};
+{% endfor %}
+{% endfor %}
+{% for a in v.objects(m, "Absence") %}
+{% set who = v.outgoing(a, "AbsenceOf") | first %}
+{% set covers = v.incoming(a, "During") %}
+  absence {{ n[who.to] }} from {{ a.attributes.from }} to {{ a.attributes.to }}{% if covers %} {
+{% for d in covers %}
+{% set c = v.object(d.from) %}
+    cover {{ n[(v.outgoing(c, "CoverFor") | first).to] }} by {{ n[(v.outgoing(c, "CoveredBy") | first).to] }};
+{% endfor %}
+  }
+{% else %};
+{% endif %}
+{% endfor %}
+}
+{% endfor %}

@@ -1,0 +1,8 @@
+name: rota
+title: rota (rotations of shared duties)
+version: 0.1.0
+format: 1
+file_extension: .rota
+routes: [A, B]
+sources:
+  - rota specification, version 1 of 2026-11-02 (spec/rota/SPEZIFIKATION.md)
