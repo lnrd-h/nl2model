@@ -11,3 +11,4 @@ Prüfen: `git diff freeze-1 -- src/nl2model languages/*/package.yaml`
 
 | Datum | Commit | Dateien | Anlass | wegen Minisprache | Bemerkung |
 |---|---|---|---|---|---|
+| 02.11.2026 | 93f5b49 | `clarify.py`, `prompts/clarify.j2`, `ui.py`, `static/ui.html` neu; `__main__.py`, `batch.py` | Klärungsschritt, Oberfläche | nein | neue Module und Einstiegspunkte; Paketformat, Prompts der Wege A und B, Prüfung und Generator unverändert. Liest aus dem Paket nur, was es schon gab (Metamodell, Titel, Wege) |
