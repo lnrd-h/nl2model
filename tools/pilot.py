@@ -92,10 +92,10 @@ def kappa(a: list[str], b: list[str]) -> float | None:
 def agreement(out: Path, variants: list[str]) -> None:
     answers = [a for a in yaml.safe_load((out / "answers.yaml").read_text(encoding="utf-8")) if a["present"] in LEVELS]
     print(f"{len(answers)} rated pairs")
-    print("| judge | n | raw agreement | kappa (3 levels) | kappa (yes vs not yes) | seconds | output tokens |")
-    print("|---|---|---|---|---|---|---|")
+    print("| judge | n | invalid runs | raw agreement | kappa (3 levels) | kappa (yes vs not yes) | seconds | output tokens |")
+    print("|---|---|---|---|---|---|---|---|")
     for v in variants:
-        hand, auto, secs, toks = [], [], 0.0, 0
+        hand, auto, secs, toks, invalid = [], [], 0.0, 0, 0
         for run in sorted({a["run"] for a in answers}):
             path = Path(run) / f"judge_{v}.json"
             if not path.exists():
@@ -103,6 +103,9 @@ def agreement(out: Path, variants: list[str]) -> None:
             j = json.loads(path.read_text(encoding="utf-8"))
             secs += j.get("seconds", 0)
             toks += j.get("usage_total", {}).get("output", 0)
+            if j.get("status") != "ok":
+                invalid += 1
+                continue
             present = {f["id"]: f["present"] for f in (j.get("verdict") or {}).get("facts", [])}
             for a in answers:
                 if a["run"] == run:
@@ -110,7 +113,7 @@ def agreement(out: Path, variants: list[str]) -> None:
                     auto.append(present.get(a["fact"], "no"))
         raw = round(sum(x == y for x, y in zip(hand, auto)) / len(hand), 4) if hand else None
         binary = kappa(["yes" if x == "yes" else "no" for x in hand], ["yes" if x == "yes" else "no" for x in auto])
-        print(f"| {v} | {len(hand)} | {raw} | {kappa(hand, auto)} | {binary} | {round(secs)} | {toks} |")
+        print(f"| {v} | {len(hand)} | {invalid} | {raw} | {kappa(hand, auto)} | {binary} | {round(secs)} | {toks} |")
 
 
 def main() -> None:
