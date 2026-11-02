@@ -52,7 +52,23 @@ def main(argv=None) -> int:
     p.add_argument("--models", type=Path, default=Path("models.yaml"))
     p.add_argument("--env-file", type=Path, default=Path(".env"))
     p.add_argument("--runs", type=Path, default=Path("runs"))
+    p.add_argument("--clarify", action="store_true", help="clarification step first, with stated assumptions")
     _leave_out_flags(p)
+
+    p = sub.add_parser("clarify", help="print the questions and assumptions of the clarification step")
+    p.add_argument("package", type=Path)
+    p.add_argument("scenario", type=Path)
+    p.add_argument("--mode", choices=["ask", "assume"], default="ask")
+    p.add_argument("--model", default="glm")
+    p.add_argument("--models", type=Path, default=Path("models.yaml"))
+    p.add_argument("--env-file", type=Path, default=Path(".env"))
+
+    p = sub.add_parser("ui", help="start the web interface")
+    p.add_argument("--port", type=int, default=8766)
+    p.add_argument("--languages", type=Path, default=Path("languages"))
+    p.add_argument("--models", type=Path, default=Path("models.yaml"))
+    p.add_argument("--env-file", type=Path, default=Path(".env"))
+    p.add_argument("--runs", type=Path, default=Path("runs/ui"))
 
     p = sub.add_parser("batch", help="run the cells of an evaluation spec, skipping finished runs")
     p.add_argument("spec", type=Path)
@@ -85,12 +101,36 @@ def main(argv=None) -> int:
         pkg = load_package(args.package)
         scenario = args.scenario.read_text(encoding="utf-8").strip()
         parts = _parts(args)
-        result, system = run(pkg, args.model, model, scenario, args.route, parts=parts)
-        folder = write_protocol(args.runs, pkg, args.model, model, args.route, scenario, system, result, parts=parts)
+        message, extra = scenario, None
+        if args.clarify:
+            from .clarify import clarify, with_clarification
+
+            c = clarify(pkg, model, scenario, "assume")
+            message = with_clarification(scenario, c)
+            extra = {"clarification": c.protocol(), "user_message": message}
+        result, system = run(pkg, args.model, model, message, args.route, parts=parts)
+        folder = write_protocol(args.runs, pkg, args.model, model, args.route, scenario, system, result, parts=parts,
+                                extra=extra)
         print(f"{result.status} after {len(result.rounds)} call(s), {result.seconds} s: {folder}")
         if result.reason:
             print(result.reason)
         return 0 if result.status == "ok" else 1
+
+    if args.cmd == "clarify":
+        from .clarify import clarify
+        from .llm import load_env, load_models
+
+        load_env(args.env_file)
+        c = clarify(load_package(args.package), load_models(args.models)[args.model],
+                    args.scenario.read_text(encoding="utf-8").strip(), args.mode)
+        print(json.dumps(c.protocol() | {"system_prompt": None}, indent=2, ensure_ascii=False))
+        return 0
+
+    if args.cmd == "ui":
+        from .ui import serve
+
+        serve(args.port, args.languages, args.models, args.env_file, args.runs)
+        return 0
 
     if args.cmd == "batch":
         from .batch import execute, judge_all, load_spec, plan, write_summary

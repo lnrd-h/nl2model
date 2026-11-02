@@ -43,6 +43,21 @@ uv run python tools/count_lines.py languages/bpmn languages/4em   # lines per co
 `package.yaml` carries `format`, the version of the package format the core reads (currently 1).
 The core refuses a package written for another format.
 
+**Clarification.** An optional LLM call before generation checks the scenario against the
+metamodel and returns questions (mode `ask`, web interface only) and stated assumptions. Answers
+and assumptions are appended to the scenario for generation; `run.json` keeps them under
+`clarification`, with the user message as sent. On the command line and in batch cells
+(`clarify: true`, cell suffix `_clar`) the step runs in mode `assume`; evaluation runs leave it off.
+
+```
+uv run python -m nl2model clarify languages/bpmn scenario.md --mode ask --model sonnet
+uv run python -m nl2model run languages/bpmn scenario.md --clarify
+```
+
+**Web interface.** `uv run python -m nl2model ui` serves
+`http://127.0.0.1:8766`: scenario, language, route and LLM, clarification questions to answer or
+skip, then the model file to download and the run protocol. Runs go to `runs/ui/`.
+
 `tools/viewer/index.html?file=<path>` renders a BPMN file with bpmn-js when the
 repository is served over HTTP.
 

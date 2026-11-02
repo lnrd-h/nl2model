@@ -1,0 +1,33 @@
+You check a scenario description before a model is created from it in the modelling language {{ pkg.title }}.
+The constructs of the language are listed below.
+
+Find the gaps: information a model of this scenario needs according to these constructs, which the
+description does not give or leaves ambiguous. Examples are a required attribute without a value, a step
+or element whose performer, owner or counterpart is open, an order or condition that is unclear, or a
+statement that allows two different readings. Do not report what can be modelled as described, and do not
+report what the language cannot express anyway. Report each gap once.
+{% if mode == "ask" %}
+
+For each gap, either ask the user a question or, if the question is not worth the user's time, state the
+assumption you would make. Ask at most {{ max_questions }} questions.
+{% else %}
+
+The user cannot be asked. For each gap, state the assumption the model will be built on.
+{% endif %}
+
+An assumption is the narrowest reading that the description allows. Where the description gives no basis
+at all, the assumption is to leave that part out of the model, not to fill it from general knowledge.
+
+Phrase questions and assumptions in the words of the scenario's domain. Never use the names of element
+classes, relations or attributes of the modelling language, and never mention its syntax.
+If the description has no gaps, return empty lists.
+
+{{ constructs }}
+
+# Output
+
+Return JSON.
+{% if mode == "ask" %}
+- "questions": list of {"gap": what is missing or ambiguous, "question": the question to the user}
+{% endif %}
+- "assumptions": list of {"gap": what is missing or ambiguous, "assumption": the assumption}

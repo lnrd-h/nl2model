@@ -30,6 +30,7 @@ class Planned:
     scenario_file: Path
     rep: int
     folder: Path
+    clarify: bool = False
 
     @property
     def done(self) -> bool:
@@ -59,7 +60,8 @@ def plan(spec: dict) -> list[Planned]:
             raise ValueError(f"leave_out: unknown part(s) {', '.join(sorted(unknown))}; known: {', '.join(PROMPT_PARTS)}")
         parts = tuple((p, p not in leave_out) for p in PROMPT_PARTS)
         for language, route, model in itertools.product(_list(cell["language"]), _list(cell["route"]), _list(cell["model"])):
-            name = cell.get("name") or "_".join([language, str(route), model, *(SHORT[p] for p, used in parts if not used)])
+            suffix = [*(SHORT[p] for p, used in parts if not used), *(["clar"] if cell.get("clarify") else [])]
+            name = cell.get("name") or "_".join([language, str(route), model, *suffix])
             package = Path(cell.get("package", Path(spec.get("languages", "languages")) / language))
             folder = scenarios_base / language
             ids = [str(s) for s in _list(cell["scenarios"])] if cell.get("scenarios") else \
@@ -69,7 +71,8 @@ def plan(spec: dict) -> list[Planned]:
             for sid in ids:
                 for rep in range(1, int(cell.get("repetitions", spec.get("repetitions", 3))) + 1):
                     planned.append(Planned(name, language, package, str(route), model, parts, sid,
-                                           folder / sid / "scenario.md", rep, runs_base / name / sid / str(rep)))
+                                           folder / sid / "scenario.md", rep, runs_base / name / sid / str(rep),
+                                           bool(cell.get("clarify"))))
     names = [(p.cell, p.scenario, p.rep) for p in planned]
     if len(names) != len(set(names)):
         raise ValueError("two cells write to the same folder; give them distinct names")
@@ -78,6 +81,7 @@ def plan(spec: dict) -> list[Planned]:
 
 def execute(planned: list[Planned], models_file: Path, log=print) -> int:
     """Runs what is not done yet; returns the number of runs that raised."""
+    from .clarify import clarify, with_clarification
     from .llm import load_models
     from .package import load_package
     from .run import run, write_protocol
@@ -90,13 +94,18 @@ def execute(planned: list[Planned], models_file: Path, log=print) -> int:
         pkg = packages.get(p.package) or packages.setdefault(p.package, load_package(p.package))
         scenario = p.scenario_file.read_text(encoding="utf-8").strip()
         parts = dict(p.parts)
+        extra = {"eval": {"cell": p.cell, "scenario": p.scenario, "scenario_file": p.scenario_file.as_posix(), "rep": p.rep}}
         try:
-            result, system = run(pkg, p.model, models[p.model], scenario, p.route, parts=parts)
+            message = scenario
+            if p.clarify:
+                c = clarify(pkg, models[p.model], scenario, "assume")
+                message = with_clarification(scenario, c)
+                extra |= {"clarification": c.protocol(), "user_message": message}
+            result, system = run(pkg, p.model, models[p.model], message, p.route, parts=parts)
         except Exception as exc:  # network or provider error: leave the folder without run.json, retry on resume
             errors += 1
             log(f"[{i}/{len(todo)}] {p.folder}: error {exc}")
             continue
-        extra = {"eval": {"cell": p.cell, "scenario": p.scenario, "scenario_file": p.scenario_file.as_posix(), "rep": p.rep}}
         write_protocol(p.folder.parent, pkg, p.model, models[p.model], p.route, scenario, system, result,
                        parts=parts, folder=p.folder, extra=extra)
         log(f"[{i}/{len(todo)}] {p.folder}: {result.status}, {len(result.rounds)} call(s), {result.seconds} s")

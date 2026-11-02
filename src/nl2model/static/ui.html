@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nl2model</title>
+<style>
+  :root { --fg: #1d1d1f; --muted: #6e6e73; --line: #d2d2d7; --bg: #fff; --panel: #f5f5f7; --accent: #0b57d0; --bad: #b3261e; --ok: #1e7d32; }
+  @media (prefers-color-scheme: dark) {
+    :root { --fg: #f5f5f7; --muted: #a1a1a6; --line: #3a3a3c; --bg: #1c1c1e; --panel: #2c2c2e; --accent: #8ab4f8; --bad: #f2b8b5; --ok: #81c995; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 system-ui, sans-serif; color: var(--fg); background: var(--bg); }
+  main { max-width: 860px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  p.lead { color: var(--muted); margin: 0 0 20px; }
+  label { display: block; font-weight: 600; margin: 14px 0 6px; }
+  textarea, select, input[type=text] { width: 100%; font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 8px; }
+  textarea#scenario { min-height: 180px; resize: vertical; }
+  .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+  .check { display: flex; gap: 8px; align-items: center; font-weight: 400; }
+  button { font: inherit; padding: 8px 16px; border-radius: 6px; border: 1px solid var(--accent); background: var(--accent); color: var(--bg); cursor: pointer; margin-top: 16px; }
+  button.secondary { background: transparent; color: var(--accent); }
+  button:disabled { opacity: .5; cursor: wait; }
+  section { background: var(--panel); border-radius: 8px; padding: 12px 16px; margin-top: 20px; }
+  section h2 { font-size: 16px; margin: 0 0 8px; }
+  .q { margin: 10px 0; }
+  .q .gap, .muted { color: var(--muted); font-size: 13px; }
+  .status-ok { color: var(--ok); font-weight: 600; }
+  .status-bad { color: var(--bad); font-weight: 600; }
+  pre { white-space: pre-wrap; word-break: break-word; font-size: 12px; max-height: 420px; overflow: auto; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1>nl2model</h1>
+  <p class="lead">Scenario description in, importable model file out.</p>
+
+  <label for="scenario">Scenario description</label>
+  <textarea id="scenario" placeholder="Describe the situation in natural language."></textarea>
+
+  <div class="row">
+    <div><label for="language">Language</label><select id="language"></select></div>
+    <div><label for="route">Route</label><select id="route"></select></div>
+    <div><label for="model">LLM</label><select id="model"></select></div>
+  </div>
+  <label class="check"><input type="checkbox" id="useClarify" checked> Check the description for gaps first (clarification step)</label>
+
+  <button id="start">Start</button>
+
+  <section id="clarSection" hidden>
+    <h2>Clarification</h2>
+    <div id="questions"></div>
+    <div id="assumptions"></div>
+    <button id="generate">Generate model</button>
+    <button id="skipAll" class="secondary">Skip all questions</button>
+  </section>
+
+  <section id="resultSection" hidden>
+    <h2>Result</h2>
+    <div id="result"></div>
+    <pre id="protocol" hidden></pre>
+  </section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+let config = null, token = null;
+
+function option(value, text) { const o = document.createElement("option"); o.value = value; o.textContent = text || value; return o; }
+
+function busy(on, text) {
+  for (const b of document.querySelectorAll("button")) b.disabled = on;
+  if (on) { $("resultSection").hidden = false; $("result").textContent = text; $("protocol").hidden = true; }
+}
+
+async function post(url, body) {
+  const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  const data = await r.json();
+  if (!r.ok) throw new Error(data.error || r.statusText);
+  return data;
+}
+
+function selection() {
+  return { scenario: $("scenario").value, language: $("language").value, route: $("route").value, model: $("model").value };
+}
+
+function fillRoutes() {
+  const lang = config.languages.find((l) => l.name === $("language").value);
+  $("route").replaceChildren(...lang.routes.map((r) => option(r, r === "A" ? "A: LLM writes the target file" : "B: LLM writes the intermediate representation")));
+}
+
+async function init() {
+  config = await (await fetch("/api/config")).json();
+  $("language").replaceChildren(...config.languages.map((l) => option(l.name, l.title)));
+  $("model").replaceChildren(...config.models.map((m) => option(m)));
+  fillRoutes();
+}
+
+function showClarification(data) {
+  token = data.token;
+  $("clarSection").hidden = false;
+  $("resultSection").hidden = true;
+  const qs = $("questions"); qs.replaceChildren();
+  if (!data.questions.length) qs.append(Object.assign(document.createElement("p"), { className: "muted", textContent: "No questions." }));
+  data.questions.forEach((q, i) => {
+    const div = document.createElement("div"); div.className = "q";
+    const label = document.createElement("label"); label.textContent = q.question; label.htmlFor = "a" + i;
+    const gap = document.createElement("div"); gap.className = "gap"; gap.textContent = "Gap: " + q.gap;
+    const input = document.createElement("input"); input.type = "text"; input.id = "a" + i; input.dataset.index = i;
+    input.placeholder = "Answer, or leave empty to skip";
+    div.append(label, gap, input); qs.append(div);
+  });
+  const as = $("assumptions"); as.replaceChildren();
+  if (data.assumptions.length) {
+    const h = document.createElement("label"); h.textContent = "Assumptions the model will be built on";
+    const ul = document.createElement("ul");
+    for (const a of data.assumptions) { const li = document.createElement("li"); li.textContent = a.assumption; ul.append(li); }
+    as.append(h, ul);
+  }
+}
+
+async function generate(answers) {
+  busy(true, "Generating; this can take a minute or two.");
+  try {
+    const data = await post("/api/run", { ...selection(), token, answers });
+    token = null;
+    $("clarSection").hidden = true;
+    showResult(data);
+  } catch (e) {
+    $("result").textContent = "Error: " + e.message;
+  } finally { busy(false); }
+}
+
+async function showResult(data) {
+  const res = $("result"); res.replaceChildren();
+  const s = document.createElement("p");
+  s.className = data.status === "ok" ? "status-ok" : "status-bad";
+  s.textContent = `${data.status}: ${data.calls} LLM call(s), ${data.calls - 1} repair round(s), ${data.seconds} s`;
+  res.append(s);
+  if (data.reason) res.append(Object.assign(document.createElement("p"), { textContent: data.reason }));
+  if (data.file) {
+    const a = document.createElement("a"); a.href = `/api/runs/${data.run}/${data.file}`; a.textContent = "Download " + data.file;
+    res.append(a, document.createTextNode(" "));
+  }
+  const show = document.createElement("button"); show.className = "secondary"; show.textContent = "Show protocol";
+  show.onclick = async () => {
+    const p = await (await fetch(`/api/runs/${data.run}/run.json`)).json();
+    $("protocol").textContent = JSON.stringify(p, null, 2); $("protocol").hidden = false;
+  };
+  res.append(document.createElement("br"), show);
+}
+
+$("language").onchange = fillRoutes;
+$("start").onclick = async () => {
+  if (!$("scenario").value.trim()) { $("scenario").focus(); return; }
+  if (!$("useClarify").checked) { token = null; return generate({}); }
+  busy(true, "Checking the description for gaps.");
+  try {
+    showClarification(await post("/api/clarify", selection()));
+    $("resultSection").hidden = true;
+  } catch (e) { $("result").textContent = "Error: " + e.message; }
+  finally { busy(false); }
+};
+$("generate").onclick = () => {
+  const answers = {};
+  for (const input of $("questions").querySelectorAll("input")) answers[input.dataset.index] = input.value;
+  generate(answers);
+};
+$("skipAll").onclick = () => generate({});
+init();
+</script>
+</body>
+</html>
