@@ -19,7 +19,7 @@ from .ir import validate_ir
 from .llm import Reply, complete
 from .package import FORMAT_VERSION, LanguagePackage
 from .prompt import PROMPT_PARTS, system_prompt
-from .schema import ir_schema
+from .schema import ir_schema, strip_nulls
 
 MAX_REPAIRS = 5
 
@@ -62,6 +62,7 @@ def _problems_b(pkg: LanguagePackage, schema: dict, reply: Reply) -> tuple[list[
     errors = [f"{'/'.join(map(str, e.path)) or '/'}: {e.message}" for e in jsonschema.Draft202012Validator(schema).iter_errors(ir)]
     if errors:
         return errors, ir
+    ir = strip_nulls(ir)
     return [str(i) for i in validate_ir(ir, pkg.metamodel)], ir
 
 

@@ -11,7 +11,7 @@ from .generate import generate
 from .ir import validate_ir
 from .package import LanguagePackage, load_package
 from .prompt import system_prompt
-from .schema import ir_schema
+from .schema import ir_schema, with_nulls
 
 
 @dataclass
@@ -81,7 +81,7 @@ def _check_example(pkg: LanguagePackage, ex, schema: dict, report: Report) -> No
     if ex.ir is None:
         report.add(f"{name}: IR", False, "ir.json missing")
         return
-    errors = sorted(jsonschema.Draft202012Validator(schema).iter_errors(ex.ir), key=str)
+    errors = sorted(jsonschema.Draft202012Validator(schema).iter_errors(with_nulls(ex.ir, schema)), key=str)
     if not report.add(f"{name}: IR matches schema", not errors, "; ".join(e.message for e in errors[:3])):
         return
     issues = validate_ir(ex.ir, pkg.metamodel)

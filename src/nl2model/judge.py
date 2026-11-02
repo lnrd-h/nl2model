@@ -15,6 +15,7 @@ from .llm import complete
 from .package import LanguagePackage, load_package
 from .prompt import _env
 from .render import render
+from .schema import strip_nulls
 
 PRESENT = {"yes": 1.0, "partial": 0.5, "no": 0.0}
 LANGUAGES = Path(__file__).resolve().parents[2] / "languages"
@@ -49,7 +50,7 @@ def model_ir(run_dir: Path, protocol: dict, pkg: LanguagePackage) -> dict | None
             raise RuntimeError(f"{target}: reader failed: {'; '.join(problems[:3])}")
         return ir
     if protocol.get("route") == "B":
-        return json.loads(protocol["rounds"][-1]["reply"])
+        return strip_nulls(json.loads(protocol["rounds"][-1]["reply"]))
     raise RuntimeError(f"{run_dir}: package has no reader, route A cannot be rendered")
 
 
@@ -134,7 +135,7 @@ def judge_prompt(facts: list[dict], weaknesses: list[dict], not_in_text: list[st
                                                 model=model_text.strip(), n=n)
 
 
-def judge_run(run_dir: Path, facts_path: Path, judge_name: str, cfg: dict, retries: int = 1) -> dict:
+def judge_run(run_dir: Path, facts_path: Path, judge_name: str, cfg: dict, retries: int = 1, out: str = "judge.json") -> dict:
     run_dir = Path(run_dir)
     protocol = json.loads((run_dir / "run.json").read_text(encoding="utf-8"))
     facts, weaknesses, not_in_text = load_facts(facts_path)
@@ -191,5 +192,5 @@ def judge_run(run_dir: Path, facts_path: Path, judge_name: str, cfg: dict, retri
             if isinstance(v, (int, float)):
                 totals[k] = totals.get(k, 0) + v
     result["usage_total"] = totals
-    (run_dir / "judge.json").write_text(json.dumps(result, indent=2, ensure_ascii=False), encoding="utf-8")
+    (run_dir / out).write_text(json.dumps(result, indent=2, ensure_ascii=False), encoding="utf-8")
     return result

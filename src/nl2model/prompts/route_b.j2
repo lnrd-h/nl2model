@@ -13,7 +13,7 @@ Return JSON with a list of models. Each model has an id, a type, a name, its obj
 - Every id is unique across all models.
 - An object has a class and attributes; "in" names the id of the object it is placed inside, if any.
 - A relation has a type, "from" and "to" (object ids) and attributes.
-- Leave out attributes the scenario says nothing about, unless they are required.
+- Set attributes the scenario says nothing about, and attributes the class does not have, to null; required attributes of the class need a value.
 {% if examples %}
 
 # Examples

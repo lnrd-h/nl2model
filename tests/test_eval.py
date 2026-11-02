@@ -11,6 +11,7 @@ from nl2model.judge import scores, verdict_problems
 from nl2model.package import load_package
 from nl2model.prompt import system_prompt
 from nl2model.render import render
+from nl2model.schema import with_nulls
 from nl2model.run import RunResult, prompt_parts, write_protocol
 
 LANGUAGES = Path(__file__).parents[1] / "languages"
@@ -168,7 +169,7 @@ def test_batch_and_judge_with_fake_llm(tmp_path, monkeypatch):
     from nl2model.llm import Reply
 
     ir = example_ir("4em", "fahrradwerkstatt")
-    monkeypatch.setattr(run, "complete", lambda cfg, system, messages, schema: Reply(json.dumps(ir), {"input": 10, "output": 5}, 0.1, "stop"))
+    monkeypatch.setattr(run, "complete", lambda cfg, system, messages, schema: Reply(json.dumps(with_nulls(ir, schema)), {"input": 10, "output": 5}, 0.1, "stop"))
 
     def fake_judge(cfg, system, messages, schema):
         n = int(re.search(r"from 1 to (\d+)", messages[0]["content"]).group(1))

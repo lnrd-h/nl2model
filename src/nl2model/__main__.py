@@ -83,6 +83,7 @@ def main(argv=None) -> int:
     p.add_argument("facts", type=Path)
     p.add_argument("--judge-model", default="judge", help="entry in models.yaml")
     p.add_argument("--retries", type=int, default=1, help="new attempts after an invalid answer")
+    p.add_argument("--out", default="judge.json", help="file name in the run folder")
     p.add_argument("--models", type=Path, default=Path("models.yaml"))
     p.add_argument("--env-file", type=Path, default=Path(".env"))
 
@@ -166,7 +167,7 @@ def main(argv=None) -> int:
 
         load_env(args.env_file)
         result = judge_run(args.run_dir, args.facts, args.judge_model, load_models(args.models)[args.judge_model],
-                           retries=args.retries)
+                           retries=args.retries, out=args.out)
         print(json.dumps({k: result.get(k) for k in ("status", "scores", "usage_total", "seconds", "problems")}, indent=2))
         return 0 if result["status"] == "ok" else 1
 

@@ -10,7 +10,7 @@ from nl2model.checks import check_wellformed
 from nl2model.generate import generate
 from nl2model.ir import validate_ir
 from nl2model.package import load_package
-from nl2model.schema import ir_schema
+from nl2model.schema import ir_schema, strip_nulls, with_nulls
 
 BPMN = Path(__file__).parents[1] / "languages" / "bpmn"
 
@@ -35,7 +35,10 @@ def test_package_checker_passes():
 
 
 def test_example_matches_generated_schema(pkg, ir):
-    jsonschema.validate(ir, ir_schema(pkg.metamodel))
+    schema = ir_schema(pkg.metamodel)
+    filled = with_nulls(ir, schema)
+    jsonschema.validate(filled, schema)
+    assert strip_nulls(filled) == ir
 
 
 def test_unknown_class(pkg, ir):
