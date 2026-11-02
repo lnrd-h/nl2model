@@ -1,6 +1,7 @@
 name: 4em
 title: 4EM (For Enterprise Modeling)
 version: 0.1.0
+format: 1
 file_extension: .adl
 routes: [A, B]
 sources:

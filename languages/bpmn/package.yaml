@@ -1,6 +1,7 @@
 name: bpmn
 title: BPMN 2.0
 version: 0.1.0
+format: 1
 file_extension: .bpmn
 routes: [A, B]
 sources:

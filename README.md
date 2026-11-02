@@ -37,7 +37,11 @@ uv run python -m nl2model prompt languages/bpmn --route A
 uv run python -m nl2model schema languages/bpmn
 uv run python -m nl2model generate languages/bpmn languages/bpmn/examples/bestellung/ir.json -o out.bpmn
 uv run pytest
+uv run python tools/count_lines.py languages/bpmn languages/4em   # lines per component, effort log
 ```
+
+`package.yaml` carries `format`, the version of the package format the core reads (currently 1).
+The core refuses a package written for another format.
 
 `tools/viewer/index.html?file=<path>` renders a BPMN file with bpmn-js when the
 repository is served over HTTP.

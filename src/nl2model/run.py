@@ -17,7 +17,7 @@ from .checks import apply_layout, check_wellformed, read_back
 from .generate import generate
 from .ir import validate_ir
 from .llm import Reply, complete
-from .package import LanguagePackage
+from .package import FORMAT_VERSION, LanguagePackage
 from .prompt import PROMPT_PARTS, system_prompt
 from .schema import ir_schema
 
@@ -160,7 +160,7 @@ def write_protocol(base: Path, pkg: LanguagePackage, model_name: str, model: dic
         totals.get("cache_read", 0) if model.get("provider") == "anthropic" else 0
     )
     protocol = {
-        "package": {"name": pkg.name, "version": pkg.version, "sha256": package_hash(pkg), "path": pkg.root.as_posix()},
+        "package": {"name": pkg.name, "version": pkg.version, "format": FORMAT_VERSION, "sha256": package_hash(pkg), "path": pkg.root.as_posix()},
         "core_commit": _git_commit(),
         "route": route,
         "prompt_parts": parts or prompt_parts(),

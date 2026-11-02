@@ -11,6 +11,7 @@ import yaml
 from .metamodel import Metamodel, load_metamodel
 
 ROUTES = {"A", "B"}
+FORMAT_VERSION = 1
 
 
 class PackageError(ValueError):
@@ -81,9 +82,11 @@ def load_package(root: Path) -> LanguagePackage:
     if not manifest_path.exists():
         raise PackageError(f"{root}: package.yaml missing")
     manifest = yaml.safe_load(manifest_path.read_text(encoding="utf-8"))
-    missing = [k for k in ("name", "version", "file_extension", "routes") if k not in manifest]
+    missing = [k for k in ("name", "version", "format", "file_extension", "routes") if k not in manifest]
     if missing:
         raise PackageError(f"package.yaml: missing {', '.join(missing)}")
+    if manifest["format"] != FORMAT_VERSION:
+        raise PackageError(f"package.yaml: format {manifest['format']}, core reads format {FORMAT_VERSION}")
     routes = [str(r) for r in manifest["routes"]]
     if not set(routes) <= ROUTES:
         raise PackageError(f"package.yaml: routes must be a subset of {sorted(ROUTES)}")

@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import importlib.util
-import re
 
 from jinja2 import Environment, FileSystemLoader
 
@@ -54,14 +53,6 @@ class View:
         return [r for r in self.relations(rtype=rtype) if r.get("from") == obj["id"]]
 
 
-def ncname(value: str) -> str:
-    """Turn an arbitrary id into a valid XML NCName, deterministically."""
-    s = re.sub(r"[^A-Za-z0-9_.-]", "_", str(value))
-    if not re.match(r"[A-Za-z_]", s):
-        s = "_" + s
-    return s
-
-
 def _load_extension(pkg: LanguagePackage, env: Environment) -> None:
     path = pkg.generator_dir / "extension.py"
     if not path.exists():
@@ -80,7 +71,6 @@ def generate(pkg: LanguagePackage, ir: dict) -> str:
         lstrip_blocks=True,
         keep_trailing_newline=True,
     )
-    env.filters["ncname"] = ncname
     spellings = pkg.tool.get("spellings", {})
     env.filters["spell"] = lambda name: spellings.get(name, name)
     _load_extension(pkg, env)
