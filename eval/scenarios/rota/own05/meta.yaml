@@ -1,0 +1,12 @@
+id: own05
+kind: weakness
+origin: llm-generated
+generated_by: Claude Opus 5.5
+generated: 2026-11-02
+reviewed: false
+topic: "Community garden: unbalanced watering rotation and uncovered absence"
+license: CC BY 4.0
+words: 151
+difficulty: medium
+constructs: [arrangement, member, duty, duty-weekdays, rotation, assign, absence, skip, R10, R12, R17]
+weaknesses: "W1 watering rotation has only two of five neighbours, the other three were never asked; W2 mowing and compost stay with Kofi and have no cover during his six-week absence, so they lapse; W3 during that absence Rosa waters alone every week (skip in a two-member rotation). A faithful model keeps all three and adds no cover and no members to the rotation."

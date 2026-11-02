@@ -1,0 +1,38 @@
+# own04: support team, two rotations, covers for a rotation and for a fixed duty, skip
+arrangement brightloop_support "Brightloop support duties" {
+  member priya "Priya";
+  member hana "Hana";
+  member sam "Sam";
+  member tomasz "Tomasz";
+  member luis "Luis";
+
+  duty tickets "Answer customer tickets";
+  duty backups "Check the overnight backup reports" on monday, tuesday, wednesday, thursday, friday;
+  duty on_call "Be on call for server alarms at night";
+  duty security "Review the monthly security updates";
+  duty release_notes "Write the release notes";
+
+  rotation ticket_rota "Ticket duty" {
+    duties tickets, backups;
+    order priya, hana, sam, tomasz, luis;
+    every 1 week starting 2027-01-11;
+  }
+
+  rotation on_call_rota "Night on-call" {
+    duties on_call;
+    order tomasz, sam, luis;
+    every 2 weeks starting 2027-01-11;
+  }
+
+  assign security to priya;
+  assign release_notes to luis;
+
+  absence sam from 2027-03-01 to 2027-03-12 {
+    cover ticket_rota by hana;
+    cover on_call_rota by tomasz;
+  }
+
+  absence priya from 2027-03-15 to 2027-04-30 {
+    cover security by hana;   # ticket weeks are skipped
+  }
+}

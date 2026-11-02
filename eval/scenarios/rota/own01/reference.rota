@@ -1,0 +1,20 @@
+# own01: shared flat, one weekly rotation and two fixed duties
+arrangement flat_leipzig "Shared flat in Leipzig" {
+  member mia "Mia";
+  member jonas "Jonas";
+  member lea "Lea";
+
+  duty kitchen "Clean the kitchen";
+  duty sink "Wipe the bathroom sink" on wednesday, saturday;
+  duty rubbish "Take out the rubbish";
+  duty supplies "Buy shared supplies";
+
+  rotation kitchen_rota "Kitchen week" {
+    duties kitchen, sink;
+    order mia, jonas, lea;
+    every 1 week starting 2026-11-09;
+  }
+
+  assign rubbish to jonas;
+  assign supplies to lea;
+}

@@ -1,0 +1,11 @@
+id: own03
+kind: regular
+origin: llm-generated
+generated_by: Claude Opus 5.5
+generated: 2026-11-02
+reviewed: false
+topic: "Choir helpers: monthly and three-monthly rotations, absence without cover"
+license: CC BY 4.0
+words: 171
+difficulty: medium
+constructs: [arrangement, member, duty, duty-weekdays, rotation, month-arithmetic, assign, absence, skip, R10, R12, R17]

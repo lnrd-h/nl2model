@@ -1,0 +1,11 @@
+id: own04
+kind: regular
+origin: llm-generated
+generated_by: Claude Opus 5.5
+generated: 2026-11-02
+reviewed: false
+topic: "Software support team: ticket and on-call rotations, covers for rotations and for a fixed duty"
+license: CC BY 4.0
+words: 185
+difficulty: hard
+constructs: [arrangement, member, duty, duty-weekdays, rotation, assign, absence, cover-rotation, cover-duty, skip, R10, R12, R13, R14, R15, R16, R17]

@@ -1,0 +1,31 @@
+# own03: choir, monthly and quarterly rotations, absence without cover
+arrangement riverside_choir "Riverside Community Choir" {
+  member agnes "Agnes";
+  member bill "Bill";
+  member chen "Chen";
+  member dorota "Dorota";
+  member emeka "Emeka";
+
+  duty refreshments "Prepare tea and biscuits for the rehearsals" on thursday;
+  duty chairs "Set up the chairs before the rehearsals" on thursday;
+  duty stands "Bring the music stands to the concert hall and back";
+  duty treasury "Act as treasurer";
+  duty membership "Keep the membership list up to date";
+
+  rotation helper_rota "Monthly rehearsal helper" {
+    duties refreshments, chairs;
+    order agnes, bill, chen, dorota, emeka;
+    every 1 month starting 2027-02-01;
+  }
+
+  rotation stands_rota "Music stands" {
+    duties stands;
+    order bill, emeka, chen;
+    every 3 months starting 2027-01-01;
+  }
+
+  assign treasury to dorota;
+  assign membership to dorota;
+
+  absence agnes from 2027-06-01 to 2027-07-31;
+}

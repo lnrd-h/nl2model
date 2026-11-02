@@ -1,0 +1,32 @@
+# own05 (weakness): the model keeps the flaws of the current arrangement
+#   W1 watering rotation has only two of five neighbours
+#   W2 mowing and compost have no cover during Kofi's six-week absence
+#   W3 during that absence Rosa waters alone every week (skip in a two-member rotation)
+arrangement linden_garden "Linden Court community garden" {
+  member rosa "Rosa";
+  member kofi "Kofi";
+  member ilse "Ilse";
+  member marek "Marek";
+  member yuki "Yuki";
+
+  duty watering "Water the vegetable beds";
+  duty mowing "Mow the lawn" on saturday;
+  duty compost "Look after the compost";
+  duty seeds "Order seeds";
+  duty tools "Repair the garden tools";
+  duty shed "Keep the shed key and open the shed for deliveries";
+
+  rotation watering_rota "Watering" {
+    duties watering;
+    order rosa, kofi;
+    every 1 week starting 2027-05-03;
+  }
+
+  assign mowing to kofi;
+  assign compost to kofi;
+  assign seeds to ilse;
+  assign tools to marek;
+  assign shed to yuki;
+
+  absence kofi from 2027-07-05 to 2027-08-15;
+}

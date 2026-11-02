@@ -1,0 +1,11 @@
+id: own02
+kind: regular
+origin: llm-generated
+generated_by: Claude Opus 5.5
+generated: 2026-11-02
+reviewed: false
+topic: "School carpool: weekly and two-weekly rotations, cover and skip during an absence"
+license: CC BY 4.0
+words: 171
+difficulty: medium
+constructs: [arrangement, member, duty, duty-weekdays, rotation, assign, absence, cover-rotation, skip, R10, R12, R13, R15, R17]

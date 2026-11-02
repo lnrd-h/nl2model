@@ -1,0 +1,13 @@
+id: own06
+kind: stress
+origin: llm-generated
+generated_by: Claude Opus 5.5
+generated: 2026-11-02
+reviewed: false
+topic: "Twelve-flat house: monthly cleaning rotation with absences, covers and a renovation pause"
+license: CC BY 4.0
+words: 200
+difficulty: hard
+constructs: [arrangement, member, duty, rotation, month-arithmetic, assign, absence, cover-rotation, cover-duty, skip, R10, R12, R13, R15, R16, R17]
+stress:
+  limit: "Rotation at the upper bound of R10 (12 members); monthly turns starting on the 31st, so later turns fall on the last day of shorter months (2027-02-28, 2027-04-30); flat 5 covers flat 4 for every turn overlapping 1 March to 30 April, i.e. up to the turn ending 2027-05-30, and is away from 2027-05-31, the day after (R15 boundary, valid); flat 5 is then skipped in its own turn right after covering. Not expressible: the staircase pause from 1 June to 31 July while the laundry room is still cleaned (both duties share one rotation, and the language has no pauses); a faithful model omits it rather than approximating it."

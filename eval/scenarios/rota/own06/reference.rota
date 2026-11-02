@@ -1,0 +1,41 @@
+# own06 (stress): twelve members (upper bound of R10), monthly turns from the 31st,
+# cover whose own absence starts the day after the last covered turn (R15 boundary),
+# skip, and a cover for a fixed duty.
+# Not expressible and therefore omitted: the staircase pause from 1 June to 31 July
+# while the laundry room is still cleaned (both duties share one rotation).
+arrangement elm_street_7 "House at 7 Elm Street" {
+  member flat_01 "Flat 1";
+  member flat_02 "Flat 2";
+  member flat_03 "Flat 3";
+  member flat_04 "Flat 4";
+  member flat_05 "Flat 5";
+  member flat_06 "Flat 6";
+  member flat_07 "Flat 7";
+  member flat_08 "Flat 8";
+  member flat_09 "Flat 9";
+  member flat_10 "Flat 10";
+  member flat_11 "Flat 11";
+  member flat_12 "Flat 12 (the Okafors)";
+
+  duty staircase "Clean the staircase";
+  duty laundry_room "Mop the laundry room";
+  duty front_garden "Look after the front garden";
+
+  rotation cleaning_rota "Monthly cleaning" {
+    duties staircase, laundry_room;
+    order flat_01, flat_02, flat_03, flat_04, flat_05, flat_06,
+          flat_07, flat_08, flat_09, flat_10, flat_11, flat_12;
+    every 1 month starting 2027-01-31;
+  }
+
+  assign front_garden to flat_12;
+
+  absence flat_04 from 2027-03-01 to 2027-04-30 {
+    cover cleaning_rota by flat_05;
+  }
+  absence flat_05 from 2027-05-31 to 2027-06-14;
+  absence flat_09 from 2027-08-01 to 2027-09-30;
+  absence flat_12 from 2027-07-01 to 2027-07-31 {
+    cover front_garden by flat_11;
+  }
+}

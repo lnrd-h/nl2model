@@ -1,0 +1,29 @@
+# own02: school carpool, two rotations with different periods, cover and skip
+arrangement oakridge_carpool "Oakridge school carpool" {
+  member patel "The Patels";
+  member nguyen "The Nguyens";
+  member fischer "The Fischers";
+  member okoye "The Okoyes";
+
+  duty morning_drive "Drive the children to school" on monday, tuesday, wednesday, thursday, friday;
+  duty pickup "Pick the children up after football training" on tuesday, thursday;
+  duty swimming "Take the children to the swimming lesson" on saturday;
+
+  rotation morning_rota "Morning school run" {
+    duties morning_drive;
+    order patel, nguyen, fischer, okoye;
+    every 1 week starting 2027-01-04;
+  }
+
+  rotation pickup_rota "Football pick-up" {
+    duties pickup;
+    order nguyen, okoye, patel;
+    every 2 weeks starting 2027-01-04;
+  }
+
+  assign swimming to fischer;
+
+  absence patel from 2027-02-01 to 2027-02-21 {
+    cover morning_rota by fischer;   # pick-up is skipped
+  }
+}

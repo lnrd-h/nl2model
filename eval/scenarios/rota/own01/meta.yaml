@@ -1,0 +1,11 @@
+id: own01
+kind: regular
+origin: llm-generated
+generated_by: Claude Opus 5.5
+generated: 2026-11-02
+reviewed: false
+topic: "Shared flat: weekly kitchen rotation, two fixed duties"
+license: CC BY 4.0
+words: 117
+difficulty: easy
+constructs: [arrangement, member, duty, duty-weekdays, rotation, assign, R10, R12]
