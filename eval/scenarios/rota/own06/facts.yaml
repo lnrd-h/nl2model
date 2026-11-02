@@ -1,0 +1,235 @@
+scenario: own06
+facts:
+  - id: F1
+    kind: element
+    text: "The house at 7 Elm Street has twelve flats (the group)"
+    evidence: "The house at 7 Elm Street has twelve flats"
+  - id: F2
+    kind: element
+    text: "Flat 1 is a household (member) in the house"
+    evidence: "The house at 7 Elm Street has twelve flats"
+  - id: F3
+    kind: element
+    text: "Flat 2 is a household (member) in the house"
+    evidence: "The house at 7 Elm Street has twelve flats"
+  - id: F4
+    kind: element
+    text: "Flat 3 is a household (member) in the house"
+    evidence: "The house at 7 Elm Street has twelve flats"
+  - id: F5
+    kind: element
+    text: "Flat 4 is a household (member) in the house"
+    evidence: "The house at 7 Elm Street has twelve flats"
+  - id: F6
+    kind: element
+    text: "Flat 5 is a household (member) in the house"
+    evidence: "The house at 7 Elm Street has twelve flats"
+  - id: F7
+    kind: element
+    text: "Flat 6 is a household (member) in the house"
+    evidence: "The house at 7 Elm Street has twelve flats"
+  - id: F8
+    kind: element
+    text: "Flat 7 is a household (member) in the house"
+    evidence: "The house at 7 Elm Street has twelve flats"
+  - id: F9
+    kind: element
+    text: "Flat 8 is a household (member) in the house"
+    evidence: "The house at 7 Elm Street has twelve flats"
+  - id: F10
+    kind: element
+    text: "Flat 9 is a household (member) in the house"
+    evidence: "The house at 7 Elm Street has twelve flats"
+  - id: F11
+    kind: element
+    text: "Flat 10 is a household (member) in the house"
+    evidence: "The house at 7 Elm Street has twelve flats"
+  - id: F12
+    kind: element
+    text: "Flat 11 is a household (member) in the house"
+    evidence: "The house at 7 Elm Street has twelve flats"
+  - id: F13
+    kind: element
+    text: "Flat 12 is a household (member) in the house"
+    evidence: "The house at 7 Elm Street has twelve flats"
+  - id: F14
+    kind: attribute
+    text: "The Okafors live in flat 12"
+    evidence: "The Okafors in flat 12"
+  - id: F15
+    kind: element
+    text: "Duty: cleaning the staircase"
+    evidence: "cleans the staircase"
+  - id: F16
+    kind: element
+    text: "Duty: mopping the laundry room in the basement"
+    evidence: "mops the laundry room in the basement"
+  - id: F17
+    kind: element
+    text: "A monthly cleaning rotation among the households"
+    evidence: "the households take turns keeping the common areas clean"
+  - id: F18
+    kind: relation
+    text: "Cleaning the staircase belongs to the rotation"
+    evidence: "Each month one household cleans the staircase"
+  - id: F19
+    kind: relation
+    text: "Mopping the laundry room belongs to the same rotation"
+    evidence: "and also mops the laundry room in the basement"
+  - id: F20
+    kind: attribute
+    text: "The rotation changes every month (each turn lasts one month)"
+    evidence: "each turn lasts one month"
+  - id: F21
+    kind: relation
+    text: "Flat 1 is number 1 in the rotation order (by flat number)"
+    evidence: "The rotation follows the flat numbers from flat 1 to flat 12 and then starts again with flat 1"
+  - id: F22
+    kind: relation
+    text: "Flat 2 is number 2 in the rotation order (by flat number)"
+    evidence: "The rotation follows the flat numbers from flat 1 to flat 12 and then starts again with flat 1"
+  - id: F23
+    kind: relation
+    text: "Flat 3 is number 3 in the rotation order (by flat number)"
+    evidence: "The rotation follows the flat numbers from flat 1 to flat 12 and then starts again with flat 1"
+  - id: F24
+    kind: relation
+    text: "Flat 4 is number 4 in the rotation order (by flat number)"
+    evidence: "The rotation follows the flat numbers from flat 1 to flat 12 and then starts again with flat 1"
+  - id: F25
+    kind: relation
+    text: "Flat 5 is number 5 in the rotation order (by flat number)"
+    evidence: "The rotation follows the flat numbers from flat 1 to flat 12 and then starts again with flat 1"
+  - id: F26
+    kind: relation
+    text: "Flat 6 is number 6 in the rotation order (by flat number)"
+    evidence: "The rotation follows the flat numbers from flat 1 to flat 12 and then starts again with flat 1"
+  - id: F27
+    kind: relation
+    text: "Flat 7 is number 7 in the rotation order (by flat number)"
+    evidence: "The rotation follows the flat numbers from flat 1 to flat 12 and then starts again with flat 1"
+  - id: F28
+    kind: relation
+    text: "Flat 8 is number 8 in the rotation order (by flat number)"
+    evidence: "The rotation follows the flat numbers from flat 1 to flat 12 and then starts again with flat 1"
+  - id: F29
+    kind: relation
+    text: "Flat 9 is number 9 in the rotation order (by flat number)"
+    evidence: "The rotation follows the flat numbers from flat 1 to flat 12 and then starts again with flat 1"
+  - id: F30
+    kind: relation
+    text: "Flat 10 is number 10 in the rotation order (by flat number)"
+    evidence: "The rotation follows the flat numbers from flat 1 to flat 12 and then starts again with flat 1"
+  - id: F31
+    kind: relation
+    text: "Flat 11 is number 11 in the rotation order (by flat number)"
+    evidence: "The rotation follows the flat numbers from flat 1 to flat 12 and then starts again with flat 1"
+  - id: F32
+    kind: relation
+    text: "Flat 12 is number 12 in the rotation order (by flat number)"
+    evidence: "The rotation follows the flat numbers from flat 1 to flat 12 and then starts again with flat 1"
+  - id: F33
+    kind: attribute
+    text: "The rotation begins with flat 1 on 31 January 2027"
+    evidence: "It begins with flat 1 on 31 January 2027"
+  - id: F34
+    kind: element
+    text: "Duty: looking after the front garden"
+    evidence: "have looked after the front garden for years"
+  - id: F35
+    kind: relation
+    text: "Looking after the front garden is permanently the Okafors' (flat 12)"
+    evidence: "have looked after the front garden for years and will continue to do so"
+  - id: F36
+    kind: element
+    text: "Absence of flat 4 (empty, owners abroad)"
+    evidence: "Flat 4 will be empty"
+  - id: F37
+    kind: relation
+    text: "The absence belongs to flat 4"
+    evidence: "Flat 4 will be empty from 1 March to 30 April 2027"
+  - id: F38
+    kind: attribute
+    text: "The absence starts on 1 March 2027"
+    evidence: "from 1 March"
+  - id: F39
+    kind: attribute
+    text: "The absence ends on 30 April 2027"
+    evidence: "to 30 April 2027"
+  - id: F40
+    kind: attribute
+    expressible: false
+    text: "Flat 4 is empty because the owners are abroad"
+    evidence: "while the owners are abroad"
+  - id: F41
+    kind: relation
+    text: "Flat 5 takes over any cleaning turn of flat 4 during that period"
+    evidence: "flat 5 has agreed to take over any cleaning turn of flat 4 during that period"
+  - id: F42
+    kind: element
+    text: "Absence of flat 5"
+    evidence: "Flat 5 itself is away"
+  - id: F43
+    kind: relation
+    text: "The absence belongs to flat 5"
+    evidence: "Flat 5 itself is away from 31 May to 14 June 2027"
+  - id: F44
+    kind: attribute
+    text: "The absence starts on 31 May 2027"
+    evidence: "from 31 May"
+  - id: F45
+    kind: attribute
+    text: "The absence ends on 14 June 2027"
+    evidence: "to 14 June 2027"
+  - id: F46
+    kind: element
+    text: "Absence of flat 9"
+    evidence: "flat 9 from 1 August to 30 September 2027"
+  - id: F47
+    kind: relation
+    text: "The absence belongs to flat 9"
+    evidence: "flat 9 from 1 August to 30 September 2027"
+  - id: F48
+    kind: attribute
+    text: "The absence starts on 1 August 2027"
+    evidence: "from 1 August"
+  - id: F49
+    kind: attribute
+    text: "The absence ends on 30 September 2027"
+    evidence: "to 30 September 2027"
+  - id: F50
+    kind: relation
+    text: "For the absences of flat 5 and flat 9 nobody stands in"
+    evidence: "nobody stands in"
+  - id: F51
+    kind: relation
+    text: "During the absences of flat 5 and flat 9, the next flat in line takes the turn"
+    evidence: "the next flat in line takes the turn"
+  - id: F52
+    kind: element
+    text: "Absence of the Okafors (holiday)"
+    evidence: "the Okafors are on holiday"
+  - id: F53
+    kind: relation
+    text: "The absence belongs to the Okafors (flat 12)"
+    evidence: "In July 2027 the Okafors are on holiday"
+  - id: F54
+    kind: attribute
+    text: "The absence is in July 2027"
+    evidence: "In July 2027"
+  - id: F55
+    kind: relation
+    text: "During the Okafors' absence flat 11 looks after the front garden for them"
+    evidence: "flat 11 looks after the front garden for them"
+  - id: F56
+    kind: relation
+    expressible: false
+    text: "From 1 June to 31 July the staircase is not cleaned, only the laundry room"
+    evidence: "From 1 June to 31 July the staircase is being renovated, so during that time only the laundry room needs to be cleaned"
+not_in_text:
+  - "A cover for flat 5 or flat 9 during their absences"
+  - "Flat 5 covering turns of flat 4 outside the period 1 March to 30 April"
+  - "An end date for the rotation"
+  - "The front garden duty placed in the rotation"
+  - "The staircase pause approximated by a separate duty or rotation"
+  - "A cover for the Okafors other than flat 11"

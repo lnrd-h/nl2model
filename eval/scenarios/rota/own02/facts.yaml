@@ -1,0 +1,159 @@
+scenario: own02
+facts:
+  - id: F1
+    kind: element
+    text: "Four families in Oakridge share the school run for their children"
+    evidence: "Four families in Oakridge share the school run"
+  - id: F2
+    kind: element
+    text: "The Patels are a family (member) in the school run"
+    evidence: "the Patels, the Nguyens, the Fischers and the Okoyes"
+  - id: F3
+    kind: element
+    text: "The Nguyens are a family (member) in the school run"
+    evidence: "the Patels, the Nguyens, the Fischers and the Okoyes"
+  - id: F4
+    kind: element
+    text: "The Fischers are a family (member) in the school run"
+    evidence: "the Patels, the Nguyens, the Fischers and the Okoyes"
+  - id: F5
+    kind: element
+    text: "The Okoyes are a family (member) in the school run"
+    evidence: "the Patels, the Nguyens, the Fischers and the Okoyes"
+  - id: F6
+    kind: element
+    text: "Duty: driving the children to school on weekday mornings"
+    evidence: "Driving the children to school on weekday mornings"
+  - id: F7
+    kind: attribute
+    text: "Driving the children to school is on Monday to Friday"
+    evidence: "Monday to Friday"
+  - id: F8
+    kind: element
+    text: "The school driving rotates between the families"
+    evidence: "rotates weekly between all four families"
+  - id: F9
+    kind: relation
+    text: "Driving to school belongs to the weekly rotation"
+    evidence: "Driving the children to school on weekday mornings, Monday to Friday, rotates weekly"
+  - id: F10
+    kind: attribute
+    text: "The school driving rotation changes every week"
+    evidence: "rotates weekly"
+  - id: F11
+    kind: relation
+    text: "The Patels are first in the school driving rotation"
+    evidence: "between all four families in exactly that order"
+  - id: F12
+    kind: relation
+    text: "The Nguyens are second in the school driving rotation"
+    evidence: "between all four families in exactly that order"
+  - id: F13
+    kind: relation
+    text: "The Fischers are third in the school driving rotation"
+    evidence: "between all four families in exactly that order"
+  - id: F14
+    kind: relation
+    text: "The Okoyes are fourth in the school driving rotation"
+    evidence: "between all four families in exactly that order"
+  - id: F15
+    kind: attribute
+    text: "The school driving rotation starts on Monday 4 January 2027"
+    evidence: "starting on Monday 4 January 2027"
+  - id: F16
+    kind: element
+    text: "Duty: picking the children up after football training"
+    evidence: "Picking the children up after football training"
+  - id: F17
+    kind: attribute
+    text: "Picking up is on Tuesdays and Thursdays"
+    evidence: "on Tuesdays and Thursdays"
+  - id: F18
+    kind: element
+    text: "The pick-up is organised in a separate rotation"
+    evidence: "is organised separately"
+  - id: F19
+    kind: relation
+    text: "Picking up belongs to the separate pick-up rotation"
+    evidence: "Picking the children up after football training on Tuesdays and Thursdays is organised separately"
+  - id: F20
+    kind: attribute
+    text: "The pick-up rotation changes every two weeks"
+    evidence: "It rotates every two weeks"
+  - id: F21
+    kind: relation
+    text: "The Nguyens are first in the pick-up rotation"
+    evidence: "between the Nguyens, the Okoyes and the Patels, in that order"
+  - id: F22
+    kind: relation
+    text: "The Okoyes are second in the pick-up rotation"
+    evidence: "between the Nguyens, the Okoyes and the Patels, in that order"
+  - id: F23
+    kind: relation
+    text: "The Patels are third in the pick-up rotation"
+    evidence: "between the Nguyens, the Okoyes and the Patels, in that order"
+  - id: F24
+    kind: attribute
+    text: "The pick-up rotation starts on 4 January 2027"
+    evidence: "also starting on 4 January 2027"
+  - id: F25
+    kind: relation
+    text: "The Fischers are not part of the pick-up rotation"
+    evidence: "The Fischers are not part of the pick-up rotation"
+  - id: F26
+    kind: attribute
+    expressible: false
+    text: "The Fischers are left out of the pick-up because both parents work late"
+    evidence: "because both parents work late"
+  - id: F27
+    kind: element
+    text: "Duty: taking all the children to their swimming lesson"
+    evidence: "take all the children to their swimming lesson"
+  - id: F28
+    kind: relation
+    text: "Taking the children to swimming is the Fischers' fixed duty"
+    evidence: "Instead, the Fischers take all the children to their swimming lesson every Saturday morning"
+  - id: F29
+    kind: attribute
+    text: "The swimming lesson duty is on Saturday"
+    evidence: "every Saturday morning"
+  - id: F30
+    kind: attribute
+    expressible: false
+    text: "The swimming lesson duty is in the morning"
+    evidence: "every Saturday morning"
+  - id: F31
+    kind: element
+    text: "Absence of the Patels visiting relatives in India"
+    evidence: "The Patels will be visiting relatives in India"
+  - id: F32
+    kind: relation
+    text: "The absence belongs to the Patels"
+    evidence: "The Patels will be visiting relatives in India from 1 February to 21 February 2027"
+  - id: F33
+    kind: attribute
+    text: "The absence starts on 1 February 2027"
+    evidence: "from 1 February"
+  - id: F34
+    kind: attribute
+    text: "The absence ends on 21 February 2027"
+    evidence: "to 21 February 2027"
+  - id: F35
+    kind: relation
+    text: "While the Patels are away, the Fischers drive in the mornings whenever it would be the Patels' turn (cover for the school driving rotation)"
+    evidence: "the Fischers will drive in the mornings whenever it would be the Patels' turn"
+  - id: F36
+    kind: relation
+    text: "For the afternoon pick-up nobody stands in for the Patels"
+    evidence: "For the afternoon pick-up nobody has been asked to stand in"
+  - id: F37
+    kind: relation
+    text: "If it is the Patels' turn for the pick-up, it passes to the next family in line"
+    evidence: "if it is the Patels' turn, the pick-up simply passes to the next family in line"
+not_in_text:
+  - "A cover for the Patels in the pick-up rotation"
+  - "The Fischers as a member of the pick-up rotation"
+  - "An end date for either rotation"
+  - "The Fischers' swimming duty included in a rotation"
+  - "A cover for the Patels on Saturdays or the swimming duty"
+  - "Weekdays on the swimming duty other than Saturday"

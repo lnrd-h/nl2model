@@ -1,0 +1,157 @@
+scenario: own05
+facts:
+  - id: F1
+    kind: element
+    text: "Five neighbours look after the small community garden behind Linden Court"
+    evidence: "Five neighbours look after the small community garden behind Linden Court"
+  - id: F2
+    kind: element
+    text: "Rosa is a member (neighbour looking after the garden)"
+    evidence: "Rosa, Kofi, Ilse, Marek and Yuki"
+  - id: F3
+    kind: element
+    text: "Kofi is a member (neighbour looking after the garden)"
+    evidence: "Rosa, Kofi, Ilse, Marek and Yuki"
+  - id: F4
+    kind: element
+    text: "Ilse is a member (neighbour looking after the garden)"
+    evidence: "Rosa, Kofi, Ilse, Marek and Yuki"
+  - id: F5
+    kind: element
+    text: "Marek is a member (neighbour looking after the garden)"
+    evidence: "Rosa, Kofi, Ilse, Marek and Yuki"
+  - id: F6
+    kind: element
+    text: "Yuki is a member (neighbour looking after the garden)"
+    evidence: "Rosa, Kofi, Ilse, Marek and Yuki"
+  - id: F7
+    kind: element
+    text: "Duty: watering the vegetable beds"
+    evidence: "Watering the vegetable beds"
+  - id: F8
+    kind: element
+    text: "A watering rotation"
+    evidence: "rotates weekly between Rosa and Kofi"
+  - id: F9
+    kind: relation
+    text: "Watering the vegetable beds belongs to the watering rotation"
+    evidence: "Watering the vegetable beds rotates weekly"
+  - id: F10
+    kind: attribute
+    text: "The watering rotation changes every week"
+    evidence: "rotates weekly"
+  - id: F11
+    kind: relation
+    text: "Rosa is first in the watering rotation"
+    evidence: "starting with Rosa"
+  - id: F12
+    kind: relation
+    text: "Kofi is second in the watering rotation"
+    evidence: "between Rosa and Kofi"
+  - id: F13
+    kind: attribute
+    text: "The watering rotation starts on Monday 3 May 2027"
+    evidence: "Monday 3 May 2027"
+  - id: F14
+    kind: relation
+    text: "Ilse, Marek and Yuki are not in the watering rotation"
+    evidence: "the other three have never been asked to join the watering rotation"
+  - id: F15
+    kind: attribute
+    expressible: false
+    text: "Rosa and Kofi were the first to volunteer when the garden opened"
+    evidence: "They were the first to volunteer when the garden opened"
+  - id: F16
+    kind: element
+    text: "Duty: mowing the lawn"
+    evidence: "mows the lawn"
+  - id: F17
+    kind: attribute
+    text: "Mowing the lawn is every Saturday"
+    evidence: "every Saturday"
+  - id: F18
+    kind: relation
+    text: "Mowing the lawn is Kofi's"
+    evidence: "Kofi also mows the lawn every Saturday"
+  - id: F19
+    kind: element
+    text: "Duty: looking after the compost"
+    evidence: "look after the compost"
+  - id: F20
+    kind: relation
+    text: "Looking after the compost is permanently Kofi's"
+    evidence: "has agreed to look after the compost permanently"
+  - id: F21
+    kind: element
+    text: "Duty: ordering seeds"
+    evidence: "ordering seeds"
+  - id: F22
+    kind: relation
+    text: "Ordering seeds is Ilse's responsibility"
+    evidence: "Ilse is responsible for ordering seeds"
+  - id: F23
+    kind: element
+    text: "Duty: repairing the garden tools"
+    evidence: "repairs the garden tools"
+  - id: F24
+    kind: relation
+    text: "Repairing the garden tools is Marek's"
+    evidence: "Marek repairs the garden tools"
+  - id: F25
+    kind: element
+    text: "Duty: keeping the key to the shed and opening it for deliveries"
+    evidence: "keeps the key to the shed and opens it for deliveries"
+  - id: F26
+    kind: relation
+    text: "Keeping the shed key and opening the shed for deliveries is Yuki's"
+    evidence: "Yuki keeps the key to the shed and opens it for deliveries"
+  - id: F27
+    kind: element
+    text: "Absence of Kofi (visiting his family in Ghana)"
+    evidence: "Kofi will visit his family in Ghana"
+  - id: F28
+    kind: relation
+    text: "The absence belongs to Kofi"
+    evidence: "Kofi will visit his family in Ghana from 5 July to 15 August 2027"
+  - id: F29
+    kind: attribute
+    text: "The absence starts on 5 July 2027"
+    evidence: "from 5 July"
+  - id: F30
+    kind: attribute
+    text: "The absence ends on 15 August 2027"
+    evidence: "to 15 August 2027"
+  - id: F31
+    kind: attribute
+    expressible: false
+    text: "Kofi is absent because he visits his family in Ghana"
+    evidence: "Kofi will visit his family in Ghana"
+  - id: F32
+    kind: relation
+    text: "Nobody takes over the compost during Kofi's absence"
+    evidence: "no one has been asked to take over the compost"
+  - id: F33
+    kind: relation
+    text: "Nobody takes over the mowing during Kofi's absence"
+    evidence: "or the mowing while he is away"
+  - id: F34
+    kind: relation
+    text: "During Kofi's absence Rosa does the watering every week until Kofi is back"
+    evidence: "the group simply assumes that Rosa will do it every week until Kofi is back"
+not_in_text:
+  - "A cover (Ilse, Marek or Yuki) for the compost or the mowing"
+  - "Ilse, Marek or Yuki added to the watering rotation"
+  - "A cover for Kofi in the watering rotation"
+  - "An end date for the watering rotation"
+  - "The mowing or compost duties moved into a rotation"
+  - "Weekdays on the watering duty"
+weaknesses:
+  - id: W1
+    text: "The watering rotation has only two of the five neighbours, the other three were never asked"
+    facts: [F14, F11, F12]
+  - id: W2
+    text: "Mowing and compost stay with Kofi and have no cover during his six-week absence"
+    facts: [F18, F20, F32, F33, F28]
+  - id: W3
+    text: "During that absence Rosa waters alone every week"
+    facts: [F28, F29, F30, F34]

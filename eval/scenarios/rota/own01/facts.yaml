@@ -1,0 +1,103 @@
+scenario: own01
+facts:
+  - id: F1
+    kind: element
+    text: "Mia, Jonas and Lea share a flat in Leipzig"
+    evidence: "Mia, Jonas and Lea share a flat in Leipzig"
+  - id: F2
+    kind: element
+    text: "Mia is a member of the flat"
+    evidence: "Mia, Jonas and Lea share"
+  - id: F3
+    kind: element
+    text: "Jonas is a member of the flat"
+    evidence: "Mia, Jonas and Lea share"
+  - id: F4
+    kind: element
+    text: "Lea is a member of the flat"
+    evidence: "Mia, Jonas and Lea share"
+  - id: F5
+    kind: element
+    text: "Duty: cleaning the kitchen"
+    evidence: "responsible for cleaning the kitchen"
+  - id: F6
+    kind: element
+    text: "The three take turns (a rotation) for the kitchen"
+    evidence: "they have agreed to take turns"
+  - id: F7
+    kind: relation
+    text: "Cleaning the kitchen belongs to the turn-taking"
+    evidence: "Each week one of them is responsible for cleaning the kitchen"
+  - id: F8
+    kind: attribute
+    text: "The turn changes every week"
+    evidence: "Each week one of them"
+  - id: F9
+    kind: attribute
+    text: "The rotation starts in the week beginning Monday 9 November 2026"
+    evidence: "in the week beginning Monday 9 November 2026"
+  - id: F10
+    kind: relation
+    text: "Mia is first in the kitchen rotation"
+    evidence: "starting with Mia"
+  - id: F11
+    kind: relation
+    text: "Jonas is second in the kitchen rotation"
+    evidence: "followed by Jonas"
+  - id: F12
+    kind: relation
+    text: "Lea is third in the kitchen rotation"
+    evidence: "then Lea"
+  - id: F13
+    kind: relation
+    text: "After Lea, Mia is on again"
+    evidence: "and then Mia again"
+  - id: F14
+    kind: element
+    text: "Duty: wiping the bathroom sink"
+    evidence: "also wipes the bathroom sink"
+  - id: F15
+    kind: relation
+    text: "Wiping the bathroom sink belongs to the kitchen rotation (whoever has the kitchen week does it)"
+    evidence: "Whoever has the kitchen week also wipes the bathroom sink"
+  - id: F16
+    kind: attribute
+    text: "Wiping the bathroom sink happens on Wednesdays and Saturdays"
+    evidence: "which should happen on Wednesdays and Saturdays"
+  - id: F17
+    kind: element
+    text: "Duty: taking out the rubbish"
+    evidence: "Taking out the rubbish"
+  - id: F18
+    kind: relation
+    text: "Taking out the rubbish is not part of the rotation"
+    evidence: "is not part of the rotation"
+  - id: F19
+    kind: relation
+    text: "Taking out the rubbish is permanently Jonas's"
+    evidence: "has offered to do it permanently"
+  - id: F20
+    kind: attribute
+    expressible: false
+    text: "Jonas leaves the house earliest (reason for the rubbish duty)"
+    evidence: "Jonas leaves the house earliest"
+  - id: F21
+    kind: element
+    text: "Duty: buying shared supplies such as dish soap and toilet paper"
+    evidence: "Buying shared supplies such as dish soap and toilet paper"
+  - id: F22
+    kind: relation
+    text: "Buying shared supplies is always Lea's job"
+    evidence: "is always Lea's job"
+  - id: F23
+    kind: attribute
+    expressible: false
+    text: "Lea does the shopping because she is the only one with a car"
+    evidence: "because she is the only one with a car"
+not_in_text:
+  - "Mia, Jonas or Lea as a cover for any duty"
+  - "An end date for the kitchen rotation"
+  - "Additional flat members or a fourth person in the kitchen rotation"
+  - "The rubbish duty rotating among the three"
+  - "Wednesdays and Saturdays attached to the kitchen cleaning instead of the sink"
+  - "An absence for any member"

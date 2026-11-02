@@ -1,0 +1,214 @@
+scenario: own04
+facts:
+  - id: F1
+    kind: element
+    text: "Brightloop, a small software company, is the group"
+    evidence: "At Brightloop, a small software company"
+  - id: F2
+    kind: element
+    text: "Priya is a member (developer sharing the support work)"
+    evidence: "five developers share the support work: Priya, Hana, Sam, Tomasz and Luis"
+  - id: F3
+    kind: element
+    text: "Hana is a member (developer sharing the support work)"
+    evidence: "five developers share the support work: Priya, Hana, Sam, Tomasz and Luis"
+  - id: F4
+    kind: element
+    text: "Sam is a member (developer sharing the support work)"
+    evidence: "five developers share the support work: Priya, Hana, Sam, Tomasz and Luis"
+  - id: F5
+    kind: element
+    text: "Tomasz is a member (developer sharing the support work)"
+    evidence: "five developers share the support work: Priya, Hana, Sam, Tomasz and Luis"
+  - id: F6
+    kind: element
+    text: "Luis is a member (developer sharing the support work)"
+    evidence: "five developers share the support work: Priya, Hana, Sam, Tomasz and Luis"
+  - id: F7
+    kind: element
+    text: "Duty: answering customer tickets"
+    evidence: "Answering customer tickets"
+  - id: F8
+    kind: element
+    text: "A ticket rotation among the five developers"
+    evidence: "Answering customer tickets rotates weekly"
+  - id: F9
+    kind: relation
+    text: "Answering customer tickets belongs to the ticket rotation"
+    evidence: "Answering customer tickets rotates weekly"
+  - id: F10
+    kind: attribute
+    text: "The ticket rotation changes every week"
+    evidence: "rotates weekly"
+  - id: F11
+    kind: relation
+    text: "Priya is first in the ticket rotation"
+    evidence: "in the order Priya, Hana, Sam, Tomasz, Luis"
+  - id: F12
+    kind: relation
+    text: "Hana is second in the ticket rotation"
+    evidence: "in the order Priya, Hana, Sam, Tomasz, Luis"
+  - id: F13
+    kind: relation
+    text: "Sam is third in the ticket rotation"
+    evidence: "in the order Priya, Hana, Sam, Tomasz, Luis"
+  - id: F14
+    kind: relation
+    text: "Tomasz is fourth in the ticket rotation"
+    evidence: "in the order Priya, Hana, Sam, Tomasz, Luis"
+  - id: F15
+    kind: relation
+    text: "Luis is fifth in the ticket rotation"
+    evidence: "in the order Priya, Hana, Sam, Tomasz, Luis"
+  - id: F16
+    kind: attribute
+    text: "The ticket rotation starts on Monday 11 January 2027"
+    evidence: "starting on Monday 11 January 2027"
+  - id: F17
+    kind: element
+    text: "Duty: checking the overnight backup reports"
+    evidence: "checks the overnight backup reports"
+  - id: F18
+    kind: relation
+    text: "Checking the backup reports belongs to the ticket rotation (the person on ticket duty does it)"
+    evidence: "The person on ticket duty also checks the overnight backup reports"
+  - id: F19
+    kind: attribute
+    text: "Checking the backup reports is every weekday morning from Monday to Friday"
+    evidence: "every weekday morning from Monday to Friday"
+  - id: F20
+    kind: element
+    text: "Duty: being on call for server alarms at night"
+    evidence: "being on call for server alarms at night"
+  - id: F21
+    kind: element
+    text: "A separate on-call rotation"
+    evidence: "Separately, being on call for server alarms at night rotates every two weeks"
+  - id: F22
+    kind: relation
+    text: "Being on call belongs to the on-call rotation"
+    evidence: "being on call for server alarms at night rotates every two weeks"
+  - id: F23
+    kind: attribute
+    text: "The on-call rotation changes every two weeks"
+    evidence: "rotates every two weeks"
+  - id: F24
+    kind: relation
+    text: "Tomasz is first in the on-call rotation"
+    evidence: "between Tomasz, Sam and Luis, in that order"
+  - id: F25
+    kind: relation
+    text: "Sam is second in the on-call rotation"
+    evidence: "between Tomasz, Sam and Luis, in that order"
+  - id: F26
+    kind: relation
+    text: "Luis is third in the on-call rotation"
+    evidence: "between Tomasz, Sam and Luis, in that order"
+  - id: F27
+    kind: attribute
+    text: "The on-call rotation starts on the same day, Monday 11 January 2027"
+    evidence: "beginning on the same day"
+  - id: F28
+    kind: relation
+    text: "Hana is not part of the on-call rotation"
+    evidence: "Hana is not part of the on-call rotation"
+  - id: F29
+    kind: attribute
+    expressible: false
+    text: "Hana is left out of the on-call rotation because she has a small baby"
+    evidence: "because she has a small baby"
+  - id: F30
+    kind: attribute
+    expressible: false
+    text: "Being on call is at night"
+    evidence: "at night"
+  - id: F31
+    kind: element
+    text: "Duty: reviewing the monthly security updates"
+    evidence: "Reviewing the monthly security updates"
+  - id: F32
+    kind: relation
+    text: "Reviewing the security updates is always Priya's responsibility"
+    evidence: "is always Priya's responsibility"
+  - id: F33
+    kind: element
+    text: "Duty: writing the release notes"
+    evidence: "writes the release notes"
+  - id: F34
+    kind: relation
+    text: "Writing the release notes is Luis's"
+    evidence: "Luis writes the release notes for every release"
+  - id: F35
+    kind: attribute
+    expressible: false
+    text: "The release notes are written for every release (event-driven, not a calendar frequency)"
+    evidence: "for every release"
+  - id: F36
+    kind: element
+    text: "Absence of Sam (training course)"
+    evidence: "Sam will attend a training course"
+  - id: F37
+    kind: relation
+    text: "The absence belongs to Sam"
+    evidence: "Sam will attend a training course from 1 March to 12 March 2027"
+  - id: F38
+    kind: attribute
+    text: "The absence starts on 1 March 2027"
+    evidence: "from 1 March"
+  - id: F39
+    kind: attribute
+    text: "The absence ends on 12 March 2027"
+    evidence: "to 12 March 2027"
+  - id: F40
+    kind: attribute
+    expressible: false
+    text: "Sam is absent because of a training course"
+    evidence: "Sam will attend a training course"
+  - id: F41
+    kind: relation
+    text: "During Sam's absence Hana takes over his ticket duty"
+    evidence: "Hana takes over his ticket duty"
+  - id: F42
+    kind: relation
+    text: "During Sam's absence Tomasz takes over his on-call shift"
+    evidence: "Tomasz takes over his on-call shift"
+  - id: F43
+    kind: element
+    text: "Absence of Priya (parental leave)"
+    evidence: "Priya will be on parental leave"
+  - id: F44
+    kind: relation
+    text: "The absence belongs to Priya"
+    evidence: "Priya will be on parental leave from 15 March to 30 April 2027"
+  - id: F45
+    kind: attribute
+    text: "The absence starts on 15 March 2027"
+    evidence: "from 15 March"
+  - id: F46
+    kind: attribute
+    text: "The absence ends on 30 April 2027"
+    evidence: "to 30 April 2027"
+  - id: F47
+    kind: attribute
+    expressible: false
+    text: "Priya is absent because of parental leave"
+    evidence: "Priya will be on parental leave"
+  - id: F48
+    kind: relation
+    text: "During Priya's absence Hana also reviews the security updates"
+    evidence: "Hana will also review the security updates"
+  - id: F49
+    kind: relation
+    text: "Nobody replaces Priya in the ticket rotation"
+    evidence: "nobody replaces Priya in the ticket rotation"
+  - id: F50
+    kind: relation
+    text: "Priya's weeks are passed to the next developer in line"
+    evidence: "her weeks are simply passed to the next developer in line"
+not_in_text:
+  - "A cover for Priya in the ticket rotation"
+  - "Hana as a member of the on-call rotation"
+  - "A cover for Sam's absence for the security updates or release notes"
+  - "A cover for Luis's release notes duty"
+  - "An end date for either rotation"
+  - "A cover for Priya's absence by Sam or Tomasz"

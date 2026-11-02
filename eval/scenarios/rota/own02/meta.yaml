@@ -7,5 +7,6 @@ reviewed: false
 topic: "School carpool: weekly and two-weekly rotations, cover and skip during an absence"
 license: CC BY 4.0
 words: 171
+facts: 37
 difficulty: medium
 constructs: [arrangement, member, duty, duty-weekdays, rotation, assign, absence, cover-rotation, skip, R10, R12, R13, R15, R17]

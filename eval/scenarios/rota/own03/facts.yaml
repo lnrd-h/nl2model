@@ -1,0 +1,167 @@
+scenario: own03
+facts:
+  - id: F1
+    kind: element
+    text: "The Riverside Community Choir is the group"
+    evidence: "The Riverside Community Choir"
+  - id: F2
+    kind: element
+    text: "Agnes is a member (helper in the organisation)"
+    evidence: "five of its members help with the organisation: Agnes, Bill, Chen, Dorota and Emeka"
+  - id: F3
+    kind: element
+    text: "Bill is a member (helper in the organisation)"
+    evidence: "five of its members help with the organisation: Agnes, Bill, Chen, Dorota and Emeka"
+  - id: F4
+    kind: element
+    text: "Chen is a member (helper in the organisation)"
+    evidence: "five of its members help with the organisation: Agnes, Bill, Chen, Dorota and Emeka"
+  - id: F5
+    kind: element
+    text: "Dorota is a member (helper in the organisation)"
+    evidence: "five of its members help with the organisation: Agnes, Bill, Chen, Dorota and Emeka"
+  - id: F6
+    kind: element
+    text: "Emeka is a member (helper in the organisation)"
+    evidence: "five of its members help with the organisation: Agnes, Bill, Chen, Dorota and Emeka"
+  - id: F7
+    kind: element
+    text: "Duty: preparing tea and biscuits for the rehearsals"
+    evidence: "prepares tea and biscuits for the rehearsals"
+  - id: F8
+    kind: element
+    text: "Duty: setting up the chairs beforehand"
+    evidence: "sets up the chairs beforehand"
+  - id: F9
+    kind: element
+    text: "A monthly rotation among the five"
+    evidence: "This monthly rotation"
+  - id: F10
+    kind: relation
+    text: "Preparing tea and biscuits belongs to the monthly rotation"
+    evidence: "Each month a different one of them prepares tea and biscuits"
+  - id: F11
+    kind: relation
+    text: "Setting up the chairs belongs to the monthly rotation"
+    evidence: "and also sets up the chairs beforehand"
+  - id: F12
+    kind: attribute
+    text: "The monthly rotation changes every month"
+    evidence: "Each month a different one of them"
+  - id: F13
+    kind: attribute
+    text: "The monthly rotation starts on 1 February 2027"
+    evidence: "starts with Agnes on 1 February 2027"
+  - id: F14
+    kind: relation
+    text: "Agnes is first in the monthly rotation (alphabetical order of first names)"
+    evidence: "starts with Agnes on 1 February 2027 and then continues in alphabetical order of first names"
+  - id: F15
+    kind: relation
+    text: "Bill is second in the monthly rotation (alphabetical order of first names)"
+    evidence: "starts with Agnes on 1 February 2027 and then continues in alphabetical order of first names"
+  - id: F16
+    kind: relation
+    text: "Chen is third in the monthly rotation (alphabetical order of first names)"
+    evidence: "starts with Agnes on 1 February 2027 and then continues in alphabetical order of first names"
+  - id: F17
+    kind: relation
+    text: "Dorota is fourth in the monthly rotation (alphabetical order of first names)"
+    evidence: "starts with Agnes on 1 February 2027 and then continues in alphabetical order of first names"
+  - id: F18
+    kind: relation
+    text: "Emeka is fifth in the monthly rotation (alphabetical order of first names)"
+    evidence: "starts with Agnes on 1 February 2027 and then continues in alphabetical order of first names"
+  - id: F19
+    kind: element
+    text: "Duty: bringing the music stands to the concert hall for performances and back again afterwards"
+    evidence: "bringing the music stands to the concert hall for performances and back again afterwards"
+  - id: F20
+    kind: element
+    text: "A second rotation for the music stands"
+    evidence: "A second rotation"
+  - id: F21
+    kind: relation
+    text: "Bringing the music stands belongs to the second rotation"
+    evidence: "A second rotation takes care of bringing the music stands"
+  - id: F22
+    kind: relation
+    text: "Bill is first in the music stand rotation"
+    evidence: "only Bill, Emeka and Chen take part, in that order"
+  - id: F23
+    kind: relation
+    text: "Emeka is second in the music stand rotation"
+    evidence: "only Bill, Emeka and Chen take part, in that order"
+  - id: F24
+    kind: relation
+    text: "Chen is third in the music stand rotation"
+    evidence: "only Bill, Emeka and Chen take part, in that order"
+  - id: F25
+    kind: relation
+    text: "Only Bill, Emeka and Chen take part in the music stand rotation (not Agnes and Dorota)"
+    evidence: "only Bill, Emeka and Chen take part"
+  - id: F26
+    kind: attribute
+    expressible: false
+    text: "Only three take part because bringing the music stands needs a car"
+    evidence: "Because this needs a car"
+  - id: F27
+    kind: attribute
+    text: "The music stand rotation changes every three months"
+    evidence: "The responsibility changes every three months"
+  - id: F28
+    kind: attribute
+    text: "The music stand rotation starts on 1 January 2027"
+    evidence: "beginning on 1 January 2027"
+  - id: F29
+    kind: element
+    text: "Duty: being the choir's treasurer"
+    evidence: "Dorota has been the choir's treasurer for years"
+  - id: F30
+    kind: element
+    text: "Duty: keeping the membership list up to date"
+    evidence: "keeps the membership list up to date"
+  - id: F31
+    kind: relation
+    text: "The treasurer role is Dorota's"
+    evidence: "Dorota has been the choir's treasurer for years"
+  - id: F32
+    kind: relation
+    text: "Keeping the membership list up to date is Dorota's"
+    evidence: "also keeps the membership list up to date"
+  - id: F33
+    kind: element
+    text: "Absence of Agnes (knee surgery)"
+    evidence: "Agnes is having knee surgery"
+  - id: F34
+    kind: relation
+    text: "The absence belongs to Agnes"
+    evidence: "Agnes is having knee surgery and will not be able to help from 1 June to 31 July 2027"
+  - id: F35
+    kind: attribute
+    text: "The absence starts on 1 June 2027"
+    evidence: "from 1 June"
+  - id: F36
+    kind: attribute
+    text: "The absence ends on 31 July 2027"
+    evidence: "to 31 July 2027"
+  - id: F37
+    kind: attribute
+    expressible: false
+    text: "Agnes is absent because of knee surgery"
+    evidence: "Agnes is having knee surgery"
+  - id: F38
+    kind: relation
+    text: "Nobody covers for Agnes"
+    evidence: "nobody needs to cover for her"
+  - id: F39
+    kind: relation
+    text: "Whenever it would be Agnes's month, the next person in the rotation takes over"
+    evidence: "whenever it would be her month, the next person in the rotation simply takes over"
+not_in_text:
+  - "A cover for Agnes during her absence"
+  - "Dorota as a member of the music stand rotation"
+  - "Agnes as a member of the music stand rotation"
+  - "An end date for either rotation"
+  - "Rehearsal on Thursday evenings as a duty with weekdays"
+  - "An absence for another member"
