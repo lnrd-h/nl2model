@@ -64,3 +64,29 @@ def test_reference_round_trip(ref):
     ir, problems = read_back(pkg, ref.read_text(encoding="utf-8"))
     assert not problems
     assert read_back(pkg, generate(pkg, ir))[0] == ir
+
+
+def test_route_b_repairs_a_date_only_the_parser_rejects(monkeypatch):
+    import json
+
+    from nl2model import run
+    from nl2model.llm import Reply
+    from nl2model.schema import with_nulls
+
+    pkg = load_package(ROOT / "languages/rota")
+    ir, _ = read_back(pkg, (ROOT / "eval/scenarios/rota/own02/reference.rota").read_text(encoding="utf-8"))
+    good = json.dumps(ir)
+    bad = good.replace("2027-02-01", "2027-02-29")
+    assert bad != good
+    replies = iter([bad, good])
+    seen = []
+
+    def fake(cfg, system, messages, schema):
+        seen.append(messages[-1]["content"])
+        return Reply(json.dumps(with_nulls(json.loads(next(replies)), schema)), {"input": 1, "output": 1}, 0.1, "stop")
+
+    monkeypatch.setattr(run, "complete", fake)
+    result, _ = run.run(pkg, "fake", {"provider": "fake"}, "x", "B")
+    assert result.status == "ok" and len(result.rounds) == 2
+    assert result.rounds[0].stage == "generated" and result.rounds[0].problems
+    assert "Generated file:" in seen[1] and "2027-02-29" in seen[1]

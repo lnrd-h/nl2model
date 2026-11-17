@@ -28,6 +28,12 @@ REPAIR = (
     "Return the complete corrected output. Keep everything else unchanged."
 )
 
+REPAIR_GENERATED = (
+    "The file generated from your JSON has the following problems:\n{problems}\n\n"
+    "Generated file:\n{text}\n\n"
+    "Return the complete corrected JSON. Keep everything else unchanged."
+)
+
 
 @dataclass
 class Round:
@@ -37,6 +43,7 @@ class Round:
     seconds: float
     stop_reason: str | None
     problems: list[str] = field(default_factory=list)
+    stage: str = "output"  # output, or generated: route B, file built from the JSON
 
 
 @dataclass
@@ -89,11 +96,10 @@ def run(pkg: LanguagePackage, model_name: str, model: dict, scenario: str, route
             rnd.problems, ir = _problems_b(pkg, schema, reply)
             if not rnd.problems:
                 text = generate(pkg, ir)
-                bad = check_wellformed(pkg, text)
-                if bad:
-                    # deterministic step failed: a repair round would give the same result
-                    result.status, result.reason = "aborted", "generated file not well-formed: " + "; ".join(bad[:5])
-                    break
+                # the checker sees what the schema cannot (e.g. calendar dates), so the JSON gets a repair round as in route A
+                rnd.problems = check_wellformed(pkg, text)
+                if rnd.problems:
+                    rnd.stage = "generated"
         else:
             text = _strip_fences(reply.text)
             rnd.problems = check_wellformed(pkg, text)
@@ -116,9 +122,11 @@ def run(pkg: LanguagePackage, model_name: str, model: dict, scenario: str, route
             result.status, result.output = "ok", text
             break
 
+        problems = "\n".join(f"- {p}" for p in rnd.problems[:30])
+        repair = REPAIR_GENERATED.format(problems=problems, text=text) if rnd.stage == "generated" else REPAIR.format(problems=problems)
         messages += [
             {"role": "assistant", "content": reply.text},
-            {"role": "user", "content": REPAIR.format(problems="\n".join(f"- {p}" for p in rnd.problems[:30]))},
+            {"role": "user", "content": repair},
         ]
     else:
         result.reason = f"still invalid after {max_repairs} repair rounds"
