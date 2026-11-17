@@ -1,0 +1,9 @@
+# Main runs: 2 routes x 2 LLMs x 32 scenarios
+# x 3 repetitions = 384 runs. Settings frozen since the pilot; scenarios released 2026-11-17.
+runs: runs/main
+scenarios: eval/scenarios
+repetitions: 3
+cells:
+  - {language: bpmn, route: [A, B], model: [glm, sonnet]}
+  - {language: 4em, route: [A, B], model: [glm, sonnet]}
+  - {language: rota, route: [A, B], model: [glm, sonnet]}
