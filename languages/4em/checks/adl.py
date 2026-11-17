@@ -157,8 +157,10 @@ def _set_position(unit, attr, value):
     pattern = rf'(ATTRIBUTE <{attr}>\s*\n\s*VALUE )"[^"]*"'
     if re.search(pattern, unit):
         return re.sub(pattern, lambda m: m.group(1) + value, unit, count=1)
-    head, _, rest = unit.partition("\n")
-    return f"{head}\n\n\tATTRIBUTE <{attr}>\n\tVALUE {value}\n{rest}"
+    # a relation keeps FROM and TO directly under its RELATION line, as the export does
+    m = RELATION.match(unit)
+    cut = m.end() if m else len(unit.partition("\n")[0])
+    return f"{unit[:cut]}\n\n\tATTRIBUTE <{attr}>\n\tVALUE {value}\n{unit[cut:].lstrip(chr(10))}"
 
 
 def layout(text):
