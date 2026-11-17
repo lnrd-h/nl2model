@@ -3,7 +3,8 @@ kind: weakness
 origin: llm-generated
 generated_by: Claude Opus 5.5
 generated: 2026-11-02
-reviewed: false
+reviewed: true
+reviewed_on: 2026-11-17
 topic: "Community garden: unbalanced watering rotation and uncovered absence"
 license: CC BY 4.0
 words: 151

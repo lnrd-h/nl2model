@@ -308,7 +308,7 @@ facts:
   - id: F62
     kind: relation
     perspective: concepts
-    text: "Work order refers to exactly one digital impression (n:1)"
+    text: "Each work order refers to exactly one digital impression"
     evidence: "A work order refers to exactly one digital impression"
   - id: F63
     kind: attribute

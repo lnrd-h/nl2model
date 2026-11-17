@@ -4,12 +4,13 @@ scenario_title: "Holmberg Kitchens (made-to-measure kitchens), as-is situation"
 source: "own"
 language: "en"
 origin: "llm-generated (Claude Opus 5.5)"
-reviewed: false
+reviewed: true
+reviewed_on: 2026-11-17
 words: 295
-facts: 61
+facts: 62
 facts_by_kind:
-  element: 28
-  relation: 27
+  element: 30
+  relation: 26
   attribute: 6
 cross_facts: 11
 difficulty: easy

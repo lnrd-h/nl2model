@@ -74,7 +74,7 @@ facts:
     evidence: "The person on ticket duty also checks the overnight backup reports"
   - id: F19
     kind: attribute
-    text: "Checking the backup reports is every weekday morning from Monday to Friday"
+    text: "Checking the backup reports is on weekdays, Monday to Friday"
     evidence: "every weekday morning from Monday to Friday"
   - id: F20
     kind: element
@@ -205,6 +205,11 @@ facts:
     kind: relation
     text: "Priya's weeks are passed to the next developer in line"
     evidence: "her weeks are simply passed to the next developer in line"
+  - id: F51
+    kind: attribute
+    expressible: false
+    text: "Checking the backup reports is in the morning"
+    evidence: "every weekday morning"
 not_in_text:
   - "A cover for Priya in the ticket rotation"
   - "Hana as a member of the on-call rotation"

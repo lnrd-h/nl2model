@@ -10,15 +10,14 @@ fixture (`tests/test_rota.py`), not a gold model: the judge only uses the fact l
 | own01 | 117 | 23 | 2 | easy | regular | one weekly rotation, two fixed duties |
 | own02 | 171 | 37 | 2 | medium | regular | weekly and two-weekly rotations, cover and skip during one absence |
 | own03 | 171 | 39 | 2 | medium | regular | monthly and three-monthly rotations, absence without cover |
-| own04 | 185 | 50 | 5 | hard | regular | two rotations, covers for a rotation and for a fixed duty, skip |
+| own04 | 185 | 51 | 6 | hard | regular | two rotations, covers for a rotation and for a fixed duty, skip |
 | own05 | 151 | 34 | 2 | medium | weakness | rotation with two of five members, fixed duties lapse during an absence |
 | own06 | 200 | 56 | 2 | hard | stress | twelve members (upper bound), monthly turns from the 31st, a pause the language cannot express |
 
-Total: 995 words, 239 facts. Difficulty by fact count, fixed before the runs: easy up to 25, medium
+Total: 995 words, 240 facts. Difficulty by fact count, fixed before the runs: easy up to 25, medium
 26 to 45, hard above 45.
 
-`origin: llm-generated, reviewed: false` in `meta.yaml`: scenarios and fact lists are read and
-approved by hand before the evaluation runs.
+`origin: llm-generated` in `meta.yaml`. Texts reviewed and released on 2026-11-17 (`reviewed: true`); fact lists checked by sample.
 
 ## Fact lists
 
@@ -32,6 +31,6 @@ Same format as `../bpmn/README.md` and `../4em/README.md`, with one addition:
 - Skipping an absent member is a fact where the text says so; in a model it follows from an absence
   without a cover for that rotation.
 
-Doubtful points found while writing the lists: own03 treats the treasurer role as a duty fixed to
+Doubtful points found while writing the lists, with the reading adopted: own03 treats the treasurer role as a duty fixed to
 Dorota; own05 treats the mowing as fixed to Kofi although only the compost is called permanent;
 own06 reads "the Okafors in flat 12" as the member flat 12 and "in July 2027" as one absence.

@@ -3,25 +3,25 @@
 14 scenarios: 10 process descriptions from the benchmark of Kourani et al. 2025 and 4 own
 scenarios (2 weakness, 2 stress). Each folder holds `scenario.md` (the input text),
 `facts.yaml` (the fact list the judge checks against) and `meta.yaml` (source, size, difficulty).
-Difficulty follows the fact count, fixed before the runs: easy under 15, medium 15 to 30,
-hard over 30.
+Difficulty follows the fact count, fixed before the runs: easy up to 25, medium 26 to 35,
+hard above 35 (recalibrated 26.10.2026 for atomic facts, as in `meta.yaml`).
 
 | id | source | words | facts | difficulty | kind | reason chosen |
 |---|---|---|---|---|---|---|
-| k01 | Kourani long/15 | 79 | 22 | medium | benchmark | shortest text; plain sequence with a decision whose negative outcome is not described |
-| k02 | Kourani long/01 | 88 | 21 | medium | benchmark | short; two decisions with only the positive outcome described, alternating roles |
-| k03 | Kourani long/08 | 92 | 22 | medium | benchmark | baseline without any branching: pure sequence with one named team |
-| k04 | Kourani long/09 | 97 | 23 | medium | benchmark | loop (refine and test again) and two different end outcomes |
-| k05 | Kourani long/13 | 99 | 24 | medium | benchmark | decision with both outcomes described, the paths merge again, optional step at the end |
-| k06 | Kourani long/19 | 109 | 23 | medium | benchmark | parallelism, exclusive choice, a branch independent of another, loop over returns |
-| k07 | Kourani long/14 | 126 | 25 | medium | benchmark | loop of several review rounds with optional adjustments, three roles |
+| k01 | Kourani long/15 | 79 | 22 | easy | benchmark | shortest text; plain sequence with a decision whose negative outcome is not described |
+| k02 | Kourani long/01 | 88 | 21 | easy | benchmark | short; two decisions with only the positive outcome described, alternating roles |
+| k03 | Kourani long/08 | 92 | 22 | easy | benchmark | baseline without any branching: pure sequence with one named team |
+| k04 | Kourani long/09 | 97 | 23 | easy | benchmark | loop (refine and test again) and two different end outcomes |
+| k05 | Kourani long/13 | 99 | 24 | easy | benchmark | decision with both outcomes described, the paths merge again, optional step at the end |
+| k06 | Kourani long/19 | 109 | 23 | easy | benchmark | parallelism, exclusive choice, a branch independent of another, loop over returns |
+| k07 | Kourani long/14 | 126 | 25 | easy | benchmark | loop of several review rounds with optional adjustments, three roles |
 | k08 | Kourani long/20 | 162 | 37 | hard | benchmark | parallel work of three roles with synchronisation, optional branch given as a percentage |
 | k09 | Kourani long/16 | 219 | 43 | hard | benchmark | most constructs: parallelism, any-order steps, two loops, conditional investigation, five roles |
 | k10 | Kourani long/18 | 230 | 42 | hard | benchmark | longest text: decisions, parallelism, deadline, grouped sub-steps, loop per semester |
 | own01 | own, LLM-generated | 162 | 27 | medium | weakness | as-is invoice processing with media break, duplicate check and a dead end for non-matching invoices |
 | own02 | own, LLM-generated | 160 | 29 | medium | weakness | as-is damage reports with duplicate inspection, media break and a tenant who is never informed |
 | own03 | own, LLM-generated | 146 | 30 | medium | stress | collaboration: three pools, lanes in two of them, seven messages between pools |
-| own04 | own, LLM-generated | 180 | 33 | hard | stress | constructs outside the package: sub-process, data object, interrupting and timer boundary events |
+| own04 | own, LLM-generated | 180 | 33 | medium | stress | constructs outside the package: sub-process, data object, interrupting and timer boundary events |
 
 Total: 1,949 words, 401 facts.
 
@@ -49,8 +49,8 @@ and it is the only text with an explicit independent branch; it stays in.
 
 ## Own scenarios
 
-Written by Claude Opus 5.5 on 2026-10-26, `origin: llm-generated, reviewed: false` in
-`meta.yaml`. They must be read and released before they are frozen. Topics avoid
+Written by Claude Opus 5.5 on 2026-10-26, `origin: llm-generated` in
+`meta.yaml`. Texts reviewed and released on 2026-11-17 (`reviewed: true`); fact lists checked by sample. Topics avoid
 the two package examples (leave request, online order).
 
 - **own01**: supplier invoices at a metalworking company. W1 media break (PDF printed, data typed

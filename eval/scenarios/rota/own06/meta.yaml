@@ -3,7 +3,8 @@ kind: stress
 origin: llm-generated
 generated_by: Claude Opus 5.5
 generated: 2026-11-02
-reviewed: false
+reviewed: true
+reviewed_on: 2026-11-17
 topic: "Twelve-flat house: monthly cleaning rotation with absences, covers and a renovation pause"
 license: CC BY 4.0
 words: 200

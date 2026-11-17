@@ -55,11 +55,6 @@ facts:
     perspective: goals
     text: "Problem (the biggest): kitchens are often delivered late"
     evidence: "The biggest problem is that kitchens are often delivered late"
-  - id: F12
-    kind: relation
-    perspective: goals
-    text: "Problem 'kitchens are often delivered late' works against goal 'deliver every kitchen on the date promised to the customer'"
-    evidence: "The biggest problem is that kitchens are often delivered late"
   - id: F13
     kind: element
     perspective: goals
@@ -305,6 +300,16 @@ facts:
     perspective: process
     text: "Delivery and installation follow after cutting and assembly"
     evidence: "After cutting and assembly, the kitchen is delivered and installed"
+  - id: F62
+    kind: element
+    perspective: actors
+    text: "External actor: customer (private customers)"
+    evidence: "builds made-to-measure kitchens for private customers"
+  - id: F63
+    kind: element
+    perspective: product
+    text: "Product: made-to-measure kitchen"
+    evidence: "builds made-to-measure kitchens"
 not_in_text:
   - "A process for recording or handling customer complaints"
   - "A step in which the customer approves or signs the kitchen plan before production"

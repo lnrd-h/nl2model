@@ -4,7 +4,8 @@ scenario_title: "Brightline Dental Lab (crowns and bridges)"
 source: "own"
 language: "en"
 origin: "llm-generated (Claude Opus 5.5)"
-reviewed: false
+reviewed: true
+reviewed_on: 2026-11-17
 words: 294
 facts: 71
 facts_by_kind:
