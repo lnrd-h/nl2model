@@ -1,0 +1,12 @@
+# Ablation: one prompt part left out per cell, GLM only.
+# Compared against the same scenarios and repetitions of the main matrix (runs/main).
+runs: runs/ablation
+scenarios: eval/scenarios
+repetitions: 3
+cells:
+  - {language: bpmn, route: [A, B], model: glm, scenarios: [k01, k08, own01, own02], leave_out: [examples]}
+  - {language: bpmn, route: [A, B], model: glm, scenarios: [k01, k08, own01, own02], leave_out: [descriptions]}
+  - {language: bpmn, route: [A, B], model: glm, scenarios: [k01, k08, own01, own02], leave_out: [fidelity]}
+  - {language: 4em, route: [A, B], model: glm, scenarios: [k-c1, k-c3, own01, own02], leave_out: [examples]}
+  - {language: 4em, route: [A, B], model: glm, scenarios: [k-c1, k-c3, own01, own02], leave_out: [descriptions]}
+  - {language: 4em, route: [A, B], model: glm, scenarios: [k-c1, k-c3, own01, own02], leave_out: [fidelity]}
