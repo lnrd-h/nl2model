@@ -76,6 +76,7 @@ def main(argv=None) -> int:
     p.add_argument("--env-file", type=Path, default=Path(".env"))
     p.add_argument("--dry-run", action="store_true", help="only list the planned runs")
     p.add_argument("--judge", action="store_true", help="also judge finished runs that have a facts.yaml")
+    p.add_argument("--judge-model", default="judge", help="entry in models.yaml used with --judge")
     p.add_argument("--summary-only", action="store_true", help="only rewrite the CSV summary")
 
     p = sub.add_parser("judge", help="judge one run against a fact list")
@@ -157,7 +158,7 @@ def main(argv=None) -> int:
             load_env(args.env_file)
             errors = execute(planned, args.models)
             if args.judge:
-                errors += judge_all(planned, args.models)
+                errors += judge_all(planned, args.models, args.judge_model)
         print(f"summary: {write_summary(planned, summary)}")
         return 1 if errors else 0
 
