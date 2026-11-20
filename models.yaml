@@ -44,6 +44,12 @@ judge_flash:
   model: deepseek-flash
   key_env: DEEPSEEK_API_KEY
   max_tokens: 32000
+judge_flash_low:
+  provider: deepseek
+  model: deepseek-flash
+  reasoning_effort: low
+  key_env: DEEPSEEK_API_KEY
+  max_tokens: 32000
 
 judge_flash_nothink:
   provider: deepseek

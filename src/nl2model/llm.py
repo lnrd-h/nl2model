@@ -133,6 +133,8 @@ def _deepseek(cfg: dict, system: str, messages: list[dict], schema: dict | None)
         body["temperature"] = cfg["temperature"]
     if "thinking" in cfg:
         body["thinking"] = {"type": cfg["thinking"]}
+    if "reasoning_effort" in cfg:
+        body["reasoning_effort"] = cfg["reasoning_effort"]
     if schema:
         body["response_format"] = {"type": "json_object"}
     r = httpx.post(
