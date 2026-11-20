@@ -2,224 +2,230 @@
   run: runs/pilot/4em_B_glm/own01/1
   fact: F2
   text: 'Goal: deliver every kitchen on the date promised to the customer'
-  present: ''
+  present: 'yes'
 - model: 1
   run: runs/pilot/4em_B_glm/own01/1
   fact: F30
   text: 'Resource: CNC saw'
-  present: ''
+  present: 'yes'
 - model: 1
   run: runs/pilot/4em_B_glm/own01/1
   fact: F23
   text: 'Individual: Ms Lindqvist'
-  present: ''
+  present: 'yes'
 - model: 1
   run: runs/pilot/4em_B_glm/own01/1
   fact: F60
   text: 'Process: installation of the kitchen'
-  present: ''
+  present: 'yes'
 - model: 1
   run: runs/pilot/4em_B_glm/own01/1
   fact: F37
   text: 'Process: visit the customer and take the measurements'
-  present: ''
+  present: 'yes'
 - model: 2
   run: runs/pilot/bpmn_B_glm_noex/k01/1
   fact: F18
   text: 'Task: award certification'
-  present: ''
+  present: 'yes'
 - model: 2
   run: runs/pilot/bpmn_B_glm_noex/k01/1
   fact: F3
   text: 'Task: gather evidence'
-  present: ''
+  present: 'yes'
 - model: 2
   run: runs/pilot/bpmn_B_glm_noex/k01/1
   fact: F14
   text: Identify gaps or issues happens before Make corrections or improvements
-  present: ''
+  present: 'yes'
 - model: 2
   run: runs/pilot/bpmn_B_glm_noex/k01/1
   fact: F21
   text: Award certification happens before Issue official documents
-  present: ''
+  present: 'yes'
 - model: 2
   run: runs/pilot/bpmn_B_glm_noex/k01/1
   fact: F20
   text: 'Task: issue official documents'
-  present: ''
+  present: 'yes'
 - model: 3
   run: runs/pilot/rota_B_sonnet/own05/1
   fact: F8
   text: A watering rotation
-  present: ''
+  present: 'yes'
 - model: 3
   run: runs/pilot/rota_B_sonnet/own05/1
   fact: F15
   text: Rosa and Kofi were the first to volunteer when the garden opened
-  present: ''
+  present: 'no'
+  note: Both are in the watering rotation (positions 1 and 2), but that they volunteered first, i.e. the reason, appears nowhere
+    in the model.
 - model: 3
   run: runs/pilot/rota_B_sonnet/own05/1
   fact: F33
   text: Nobody takes over the mowing during Kofi's absence
-  present: ''
+  present: partial
+  note: The absence is modelled and mowing is assigned to Kofi. No substitute is given, but the 'nobody' is only implicit
+    and could also just be omitted.
 - model: 3
   run: runs/pilot/rota_B_sonnet/own05/1
   fact: F7
   text: 'Duty: watering the vegetable beds'
-  present: ''
+  present: 'yes'
 - model: 3
   run: runs/pilot/rota_B_sonnet/own05/1
   fact: F19
   text: 'Duty: looking after the compost'
-  present: ''
+  present: 'yes'
 - model: 4
   run: runs/pilot/4em_B_sonnet/k-c1/1
   fact: F37
   text: Smart-Heat consists of the outdoor module
-  present: ''
+  present: 'yes'
 - model: 4
   run: runs/pilot/4em_B_sonnet/k-c1/1
   fact: F34
   text: 'Component: indoor module'
-  present: ''
+  present: 'yes'
 - model: 4
   run: runs/pilot/4em_B_sonnet/k-c1/1
   fact: F35
   text: 'Component: outdoor module'
-  present: ''
+  present: 'yes'
 - model: 4
   run: runs/pilot/4em_B_sonnet/k-c1/1
   fact: F28
   text: 'Technical component: version management system'
-  present: ''
+  present: 'yes'
 - model: 4
   run: runs/pilot/4em_B_sonnet/k-c1/1
   fact: F51
   text: Specification document defines the functional and non-functional characteristics to be achieved by a product
-  present: ''
+  present: 'yes'
 - model: 5
   run: runs/pilot/bpmn_A_sonnet_high/k01/1
   fact: F4
   text: 'Task: conduct a self-assessment'
-  present: ''
+  present: 'yes'
 - model: 5
   run: runs/pilot/bpmn_A_sonnet_high/k01/1
   fact: F10
   text: 'Task: identify gaps or issues'
-  present: ''
+  present: 'yes'
 - model: 5
   run: runs/pilot/bpmn_A_sonnet_high/k01/1
   fact: F21
   text: Award certification happens before Issue official documents
-  present: ''
+  present: 'yes'
 - model: 5
   run: runs/pilot/bpmn_A_sonnet_high/k01/1
   fact: F19
   text: If all criteria are met, Award certification follows the final audit
-  present: ''
+  present: 'yes'
 - model: 5
   run: runs/pilot/bpmn_A_sonnet_high/k01/1
   fact: F6
   text: Internal teams perform Gather evidence
-  present: ''
+  present: 'yes'
 - model: 6
   run: runs/pilot/rota_A_glm/own01/1
   fact: F9
   text: The rotation starts in the week beginning Monday 9 November 2026
-  present: ''
+  present: 'yes'
 - model: 6
   run: runs/pilot/rota_A_glm/own01/1
   fact: F11
   text: Jonas is second in the kitchen rotation
-  present: ''
+  present: 'yes'
 - model: 6
   run: runs/pilot/rota_A_glm/own01/1
   fact: F4
   text: Lea is a member of the flat
-  present: ''
+  present: 'yes'
 - model: 6
   run: runs/pilot/rota_A_glm/own01/1
   fact: F16
   text: Wiping the bathroom sink happens on Wednesdays and Saturdays
-  present: ''
+  present: 'yes'
 - model: 6
   run: runs/pilot/rota_A_glm/own01/1
   fact: F23
   text: Lea does the shopping because she is the only one with a car
-  present: ''
+  present: partial
+  note: The responsibility (Lea -> Buy shared supplies) is there, the reason (the car) is missing.
 - model: 7
   run: runs/pilot/4em_A_sonnet/k-c1/1
   fact: F2
   text: 'Problem: the energy consumption of the current product version is too high'
-  present: ''
+  present: 'yes'
 - model: 7
   run: runs/pilot/4em_A_sonnet/k-c1/1
   fact: F32
   text: 'Product: Smart-Heat'
-  present: ''
+  present: 'yes'
 - model: 7
   run: runs/pilot/4em_A_sonnet/k-c1/1
   fact: F11
   text: Product owner role is for the product Smart-Heat
-  present: ''
+  present: 'yes'
 - model: 7
   run: runs/pilot/4em_A_sonnet/k-c1/1
   fact: F44
   text: 'Concept: customer survey'
-  present: ''
+  present: 'yes'
 - model: 7
   run: runs/pilot/4em_A_sonnet/k-c1/1
   fact: F46
   text: 'Concept: feature'
-  present: ''
+  present: 'yes'
 - model: 8
   run: runs/pilot/bpmn_A_glm_noex/k01/1
   fact: F12
   text: Auditors perform Identify gaps or issues
-  present: ''
+  present: 'yes'
 - model: 8
   run: runs/pilot/bpmn_A_glm_noex/k01/1
   fact: F11
   text: Auditors perform Review the company's processes
-  present: ''
+  present: 'yes'
 - model: 8
   run: runs/pilot/bpmn_A_glm_noex/k01/1
   fact: F17
   text: 'Decision after the final audit: whether all criteria are met'
-  present: ''
+  present: 'yes'
 - model: 8
   run: runs/pilot/bpmn_A_glm_noex/k01/1
   fact: F14
   text: Identify gaps or issues happens before Make corrections or improvements
-  present: ''
+  present: 'yes'
 - model: 8
   run: runs/pilot/bpmn_A_glm_noex/k01/1
   fact: F5
   text: Internal teams perform Prepare documentation
-  present: ''
+  present: partial
+  note: The task sits in the lane 'Company', not in a lane for internal teams; the actor is only roughly matched.
 - model: 9
   run: runs/pilot/rota_B_glm/own01/1
   fact: F13
   text: After Lea, Mia is on again
-  present: ''
+  present: 'yes'
 - model: 9
   run: runs/pilot/rota_B_glm/own01/1
   fact: F3
   text: Jonas is a member of the flat
-  present: ''
+  present: 'yes'
 - model: 9
   run: runs/pilot/rota_B_glm/own01/1
   fact: F8
   text: The turn changes every week
-  present: ''
+  present: 'yes'
 - model: 9
   run: runs/pilot/rota_B_glm/own01/1
   fact: F15
   text: Wiping the bathroom sink belongs to the kitchen rotation (whoever has the kitchen week does it)
-  present: ''
+  present: 'yes'
 - model: 9
   run: runs/pilot/rota_B_glm/own01/1
   fact: F14
   text: 'Duty: wiping the bathroom sink'
-  present: ''
+  present: 'yes'
