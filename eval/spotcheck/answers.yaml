@@ -1,0 +1,108 @@
+- model: 1
+  run: runs/main/4em_B_sonnet/k-c3/3
+  fact: F103
+  text: SM repository is a component of the SM authoring system
+  present: ''
+  note: ''
+- model: 1
+  run: runs/main/4em_B_sonnet/k-c3/3
+  fact: F85
+  text: 'Technical component: production system'
+  present: ''
+  note: ''
+- model: 1
+  run: runs/main/4em_B_sonnet/k-c3/3
+  fact: F83
+  text: Marketing department is responsible for run print media campaign
+  present: ''
+  note: ''
+- model: 2
+  run: runs/main/4em_A_glm/k-t1/1
+  fact: F7
+  text: Smart-Heat is the next version the company will offer on the market
+  present: ''
+  note: ''
+- model: 2
+  run: runs/main/4em_A_glm/k-t1/1
+  fact: F22
+  text: Product owner is in charge of target setting (one of 'its two steps')
+  present: ''
+  note: ''
+- model: 2
+  run: runs/main/4em_A_glm/k-t1/1
+  fact: F15
+  text: Product owner is responsible for solving the problem 'energy consumption too high'
+  present: ''
+  note: ''
+- model: 3
+  run: runs/main/bpmn_B_glm/k08/3
+  fact: F24
+  text: Assign the order to the waiter happens before Ready a cart
+  present: ''
+  note: ''
+- model: 3
+  run: runs/main/bpmn_B_glm/k08/3
+  fact: F33
+  text: Deliver the order happens before Return to the room-service station
+  present: ''
+  note: ''
+- model: 3
+  run: runs/main/bpmn_B_glm/k08/3
+  fact: F36
+  text: Return to the room-service station happens before Debit the guest's account
+  present: ''
+  note: ''
+- model: 4
+  run: runs/main/bpmn_A_glm/k09/1
+  fact: F21
+  text: 'Task: conduct a risk assessment'
+  present: ''
+  note: ''
+- model: 4
+  run: runs/main/bpmn_A_glm/k09/1
+  fact: F36
+  text: The audit director performs Review the report
+  present: ''
+  note: ''
+- model: 4
+  run: runs/main/bpmn_A_glm/k09/1
+  fact: F28
+  text: 'Task: detailed investigation'
+  present: ''
+  note: ''
+- model: 5
+  run: runs/main/rota_A_glm/own01/2
+  fact: F22
+  text: Buying shared supplies is always Lea's job
+  present: ''
+  note: ''
+- model: 5
+  run: runs/main/rota_A_glm/own01/2
+  fact: F1
+  text: Mia, Jonas and Lea share a flat in Leipzig
+  present: ''
+  note: ''
+- model: 5
+  run: runs/main/rota_A_glm/own01/2
+  fact: F20
+  text: Jonas leaves the house earliest (reason for the rubbish duty)
+  present: ''
+  note: ''
+- model: 6
+  run: runs/main/rota_B_glm/own03/2
+  fact: F32
+  text: Keeping the membership list up to date is Dorota's
+  present: ''
+  note: ''
+- model: 6
+  run: runs/main/rota_B_glm/own03/2
+  fact: F18
+  text: Emeka is fifth in the monthly rotation (alphabetical order of first names)
+  present: ''
+  note: ''
+- model: 6
+  run: runs/main/rota_B_glm/own03/2
+  fact: F31
+  text: The treasurer role is Dorota's
+  present: ''
+  note: ''

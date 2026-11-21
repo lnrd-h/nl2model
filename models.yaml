@@ -51,6 +51,14 @@ judge_flash_low:
   key_env: DEEPSEEK_API_KEY
   max_tokens: 32000
 
+# same judge with room for the largest 4EM models, where reasoning plus answer exceed 32000 tokens
+judge_flash_low_64k:
+  provider: deepseek
+  model: deepseek-flash
+  reasoning_effort: low
+  key_env: DEEPSEEK_API_KEY
+  max_tokens: 64000
+
 judge_flash_nothink:
   provider: deepseek
   model: deepseek-flash
