@@ -1,9 +1,10 @@
 """Statistics for the main runs and the ablation (hypotheses H1 to H6).
 
 Scenario-level aggregation before every test: a scenario counts as valid when at least 2 of its 3 runs are;
-recall, precision and tokens are the mean over its valid runs. A against B is paired by scenario, separately
-per language and LLM. 4EM facts with perspective 'cross' are left out of recall and precision and reported
-on their own. No scipy: the tests are small enough to compute exactly.
+recall and precision are the mean over its valid runs, tokens and seconds over all its runs. A against B is paired
+by scenario, separately per language and LLM. Intervals are over scenarios too: the three runs of a scenario are not
+independent trials. 4EM facts with perspective 'cross' are left out of recall and precision and reported on their
+own. No scipy: the tests are small enough to compute exactly.
 """
 
 from __future__ import annotations
@@ -17,9 +18,15 @@ import statistics as st
 from collections import Counter, defaultdict
 from pathlib import Path
 
+import jsonschema
 import yaml
 
 from nl2model.batch import load_spec, plan
+from nl2model.checks import check_wellformed, read_back
+from nl2model.generate import generate
+from nl2model.ir import validate_ir
+from nl2model.package import load_package
+from nl2model.schema import ir_schema, strip_nulls
 
 PRESENT = {"yes": 1.0, "partial": 0.5, "no": 0.0}
 LANGS = ("bpmn", "4em", "rota")
@@ -63,8 +70,8 @@ def mcnemar(b: int, c: int) -> dict:
         return {"b": b, "c": c, "mid_p": None, "asym_p": None}
     pmf = [math.comb(n, k) / 2 ** n for k in range(n + 1)]
     k = min(b, c)
-    # two-sided mid-p: 2 * (P(X <= k) - P(X = k) / 2), X ~ Bin(b + c, 1/2)
-    mid = min(1.0, 2 * (sum(pmf[: k + 1]) - pmf[k] / 2))
+    # Fagerland et al. 2013, eq. (5); eq. (6) when the discordant counts are equal
+    mid = 1 - pmf[k] / 2 if b == c else 2 * sum(pmf[: k + 1]) - pmf[k]
     zsq = (b - c) ** 2 / n
     asym = math.erfc(math.sqrt(zsq / 2))
     return {"b": b, "c": c, "mid_p": mid, "asym_p": asym}
@@ -134,7 +141,9 @@ def load_runs(spec_path: Path) -> list[dict]:
                "rep": p.rep, "difficulty": meta.get("difficulty"), "ok": protocol["status"] == "ok",
                "status": protocol["status"], "repairs": protocol.get("repair_rounds", 0), "rounds": protocol.get("rounds") or [],
                "output": usage.get("output"), "seconds": protocol.get("seconds"), "folder": p.folder}
-        row["round0"] = row["ok"] and bool(row["rounds"]) and not row["rounds"][0]["problems"]
+        row["checked0"] = bool(row["rounds"]) and not row["rounds"][0]["problems"]
+        row["round0"] = row["ok"] and row["checked0"]
+        row["output0"] = row["rounds"][0]["usage"].get("output") if row["rounds"] else None
         judged = p.folder / "judge.json"
         if row["ok"] and judged.exists():
             j = json.loads(judged.read_text(encoding="utf-8"))
@@ -155,18 +164,22 @@ def content_scores(j: dict, facts_file: Path) -> dict:
     inner = [str(f["id"]) for f in facts if str(f["id"]) not in cross]
     # statements covered only by a cross fact count as neither covered nor invented
     known = set(inner) | weak
-    covered = invented = 0
+    covered = invented = both = 0
     for s in j["verdict"]["statements"]:
         by = set(s.get("covered_by") or [])
         if by & known:
             covered += 1
+            both += bool(s.get("invented"))
         elif s.get("invented") and not (by & cross):
             invented += 1
     n = len(j["verdict"]["statements"])
     kept = j["scores"].get("weaknesses_kept")
     return {"recall": rec(inner), "recall_all": rec([str(f["id"]) for f in facts]), "recall_cross": rec(sorted(cross)),
             "precision_judged": covered / (covered + invented) if covered + invented else None,
-            "precision": covered / n if n else None, "invented": invented, "weaknesses_kept": kept}
+            # statements marked covered and invented at once counted as invented instead
+            "precision_strict": (covered - both) / (covered + invented) if covered + invented else None,
+            "precision": covered / n if n else None, "invented": invented, "both": both, "statements": n,
+            "weaknesses_kept": kept}
 
 
 # ---------- aggregation ----------
@@ -195,19 +208,31 @@ def fp(p):
 
 # ---------- sections ----------
 
+def cell_rows(rows, lang, route, m) -> list[dict]:
+    return [r for r in rows if (r["language"], r["route"], r["model"]) == (lang, route, m)]
+
+
+def majority(rows, field) -> dict[str, bool]:
+    return {s: sum(bool(r[field]) for r in runs) >= 2 for s, runs in by_scenario(rows, lambda r: 0)[0].items()}
+
+
 def validity_table(rows) -> list[str]:
-    out = ["## Validity per cell (runs; 95 % Wilson with boundary modification)", "",
-           "| language | route | model | runs | valid round 0 | CI | valid final | CI | mean repair rounds |",
-           "|---|---|---|---|---|---|---|---|---|"]
+    out = ["## Validity per cell", "",
+           "Runs: counts only, no interval (three runs of one scenario are not independent). Scenarios: valid when at least"
+           " 2 of 3 runs are; 95 % Wilson interval with boundary modification (Brown et al. 2001) over scenarios.", "",
+           "| language | route | model | runs | runs valid round 0 | runs valid final | mean repair rounds | scenarios |"
+           " scenarios valid round 0 | CI | scenarios valid final | CI |",
+           "|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for lang in LANGS:
         for route in "AB":
             for m in MODELS:
-                rs = [r for r in rows if (r["language"], r["route"], r["model"]) == (lang, route, m)]
+                rs = cell_rows(rows, lang, route, m)
                 n, x0, x = len(rs), sum(r["round0"] for r in rs), sum(r["ok"] for r in rs)
-                lo0, hi0 = wilson(x0, n)
-                lo, hi = wilson(x, n)
-                out.append(f"| {lang} | {route} | {m} | {n} | {x0} ({x0/n:.2f}) | {lo0:.2f} to {hi0:.2f} | {x} ({x/n:.2f}) | "
-                           f"{lo:.2f} to {hi:.2f} | {st.mean(r['repairs'] for r in rs):.2f} |")
+                m0, mf = majority(rs, "round0"), majority(rs, "ok")
+                k, s0, sf = len(m0), sum(m0.values()), sum(mf.values())
+                (lo0, hi0), (lo, hi) = wilson(s0, k), wilson(sf, k)
+                out.append(f"| {lang} | {route} | {m} | {n} | {x0} ({x0/n:.2f}) | {x} ({x/n:.2f}) | {st.mean(r['repairs'] for r in rs):.2f} | "
+                           f"{k} | {s0} ({s0/k:.2f}) | {lo0:.2f} to {hi0:.2f} | {sf} ({sf/k:.2f}) | {lo:.2f} to {hi:.2f} |")
     return out + [""]
 
 
@@ -224,23 +249,23 @@ def cumulative_table(rows) -> list[str]:
     return out + [""]
 
 
-def mcnemar_table(rows) -> list[str]:
-    out = ["## H1: A against B, valid yes/no per scenario (at least 2 of 3 runs), McNemar", "",
-           "b: only A valid, c: only B valid; concordant pairs do not enter (Fagerland et al. 2013).", "",
-           "| language | model | measure | scenarios | A valid | B valid | b | c | mid-p | asymptotic p |",
-           "|---|---|---|---|---|---|---|---|---|---|"]
-    for lang in LANGS:
-        for m in MODELS:
-            for field, label in (("round0", "round 0"), ("ok", "final")):
-                agg = {route: {s: sum(r[field] for r in runs) >= 2 for s, runs in
-                               by_scenario([r for r in rows if (r["language"], r["route"], r["model"]) == (lang, route, m)],
-                                           lambda r: 0)[0].items()} for route in "AB"}
+def mcnemar_table(rows, fields=(("round0", "round 0"), ("ok", "final")), title=None) -> list[str]:
+    out = [f"## {title or 'H1: A against B, valid yes/no per scenario (at least 2 of 3 runs), McNemar'}", "",
+           "b: only A valid, c: only B valid; concordant pairs do not enter (Fagerland et al. 2013). Holm over the cells"
+           " of one measure that have discordant pairs.", "",
+           "| language | model | measure | scenarios | A valid | B valid | b | c | mid-p | asymptotic p | Holm mid-p |",
+           "|---|---|---|---|---|---|---|---|---|---|---|"]
+    for field, label in fields:
+        cells = []
+        for lang in LANGS:
+            for m in MODELS:
+                agg = {route: majority(cell_rows(rows, lang, route, m), field) for route in "AB"}
                 scen = sorted(set(agg["A"]) & set(agg["B"]))
                 b = sum(agg["A"][s] and not agg["B"][s] for s in scen)
                 c = sum(agg["B"][s] and not agg["A"][s] for s in scen)
-                t = mcnemar(b, c)
-                out.append(f"| {lang} | {m} | {label} | {len(scen)} | {sum(agg['A'][s] for s in scen)} | "
-                           f"{sum(agg['B'][s] for s in scen)} | {b} | {c} | {fp(t['mid_p'])} | {fp(t['asym_p'])} |")
+                cells.append((lang, m, len(scen), sum(agg["A"][s] for s in scen), sum(agg["B"][s] for s in scen), mcnemar(b, c)))
+        for (lang, m, n, va, vb, t), hp in zip(cells, holm([c[-1]["mid_p"] for c in cells])):
+            out.append(f"| {lang} | {m} | {label} | {n} | {va} | {vb} | {t['b']} | {t['c']} | {fp(t['mid_p'])} | {fp(t['asym_p'])} | {fp(hp)} |")
     return out + [""]
 
 
@@ -259,18 +284,20 @@ def paired(rows, lang, m, field, routes=("A", "B")) -> tuple[list[float], list[f
 
 def wilcoxon_table(rows, fields, title, note="") -> list[str]:
     out = [f"## {title}", ""] + ([note, ""] if note else []) + [
-        "| language | model | measure | scenarios | mean A | mean B | median B-A | B better | A better | T | exact p |",
-        "|---|---|---|---|---|---|---|---|---|---|---|"]
-    for lang in LANGS:
-        for m in MODELS:
-            for field in fields:
+        "Holm over the six cells of one measure.", "",
+        "| language | model | measure | scenarios | mean A | mean B | median B-A | B higher | A higher | T | exact p | Holm p |",
+        "|---|---|---|---|---|---|---|---|---|---|---|---|"]
+    for field in fields:
+        cells = []
+        for lang in LANGS:
+            for m in MODELS:
                 a, b, _ = paired(rows, lang, m, field)
-                if not a:
-                    continue
-                d = [y - x for x, y in zip(a, b)]
-                t = wilcoxon(d)
-                out.append(f"| {lang} | {m} | {field} | {len(d)} | {fmt(st.mean(a))} | {fmt(st.mean(b))} | {fmt(st.median(d))} | "
-                           f"{sum(x > 1e-12 for x in d)} | {sum(x < -1e-12 for x in d)} | {fmt(t['T'], 1)} | {fp(t['p'])} |")
+                if a:
+                    d = [y - x for x, y in zip(a, b)]
+                    cells.append((lang, m, d, a, b, wilcoxon(d)))
+        for (lang, m, d, a, b, t), hp in zip(cells, holm([c[-1]["p"] for c in cells])):
+            out.append(f"| {lang} | {m} | {field} | {len(d)} | {fmt(st.mean(a))} | {fmt(st.mean(b))} | {fmt(st.median(d))} | "
+                       f"{sum(x > 1e-12 for x in d)} | {sum(x < -1e-12 for x in d)} | {fmt(t['T'], 1)} | {fp(t['p'])} | {fp(hp)} |")
     return out + [""]
 
 
@@ -287,27 +314,27 @@ def cross_table(rows) -> list[str]:
 
 
 def difficulty_table(rows) -> list[str]:
-    out = ["## H4: recall by difficulty (scenario means, both LLMs pooled per scenario)", "",
-           "| language | difficulty | scenarios | recall A | recall B | B-A |", "|---|---|---|---|---|---|"]
+    out = ["## H4: recall by difficulty (scenario means; descriptive)", "",
+           "| language | model | difficulty | scenarios | recall A | recall B | B-A |", "|---|---|---|---|---|---|---|"]
     for lang in LANGS:
-        diffs = sorted({r["difficulty"] for r in rows if r["language"] == lang and r["difficulty"]},
-                       key=lambda d: ["easy", "medium", "hard", "very hard"].index(d) if d in ["easy", "medium", "hard", "very hard"] else 9)
-        for dif in diffs:
-            per = {}
-            for route in "AB":
-                g = by_scenario([r for r in rows if r["language"] == lang and r["route"] == route and r["difficulty"] == dif],
-                                lambda r: 0)[0]
-                per[route] = {s: scen_mean(v, "recall") for s, v in g.items()}
-            scen = [s for s in sorted(set(per["A"]) & set(per["B"])) if per["A"][s] is not None and per["B"][s] is not None]
-            if not scen:
-                continue
-            a, b = st.mean(per["A"][s] for s in scen), st.mean(per["B"][s] for s in scen)
-            out.append(f"| {lang} | {dif} | {len(scen)} | {fmt(a)} | {fmt(b)} | {fmt(b - a)} |")
+        for model in ("both",) + MODELS:
+            for dif in ("easy", "medium", "hard"):
+                per = {}
+                for route in "AB":
+                    sel = [r for r in rows if r["language"] == lang and r["route"] == route and r["difficulty"] == dif
+                           and model in ("both", r["model"])]
+                    per[route] = {s: scen_mean(v, "recall") for s, v in by_scenario(sel, lambda r: 0)[0].items()}
+                scen = [s for s in per["A"] if per["A"][s] is not None and per["B"].get(s) is not None]
+                if not scen:
+                    continue
+                a, b = st.mean(per["A"][s] for s in scen), st.mean(per["B"][s] for s in scen)
+                out.append(f"| {lang} | {model} | {dif} | {len(scen)} | {fmt(a)} | {fmt(b)} | {fmt(b - a)} |")
     return out + [""]
 
 
 def weakness_table(rows) -> list[str]:
     out = ["## H5: kept weaknesses (runs on scenarios with built-in weaknesses)", "",
+           "Not kept means missing or shown corrected; the judge does not tell the two apart.", "",
            "| language | route | model | runs | share of weaknesses kept | runs with all kept |", "|---|---|---|---|---|---|"]
     for lang in LANGS:
         for route in "AB":
@@ -357,7 +384,8 @@ CLASSES = [
     ("unknown or misplaced construct", re.compile(r"\[relation-unknown\]|\[attr-unknown\]|\[class-placement\]|\[relation-placement\]|is not allowed in|is not part of this language package")),
     ("containment", re.compile(r"\[in-class\]|\[in-model\]|\[in-missing\]")),
     ("relation end", re.compile(r"\[end-class\]|\[end-model\]|, not a ")),
-    ("identifiers and references", re.compile(r"\[id-duplicate\]|\[ref-missing\]|used twice|not declared")),
+    ("duplicate identifier", re.compile(r"\[id-duplicate\]|used twice")),
+    ("reference to nothing", re.compile(r"\[ref-missing\]|not declared|unknown instance")),
     ("required attribute missing", re.compile(r"\[attr-missing\]")),
     ("language rule", re.compile(r"\[rule\]")),
 ]
@@ -394,6 +422,57 @@ def error_tables(rows, title) -> tuple[list[str], list[str]]:
     return out + [""], others
 
 
+def checked_like_a(package, reply: str) -> str:
+    """Route B's JSON through what route A goes through: file, checker, reader, metamodel check. '' if it passes."""
+    try:
+        ir = json.loads(reply)
+        if next(jsonschema.Draft202012Validator(ir_schema(package.metamodel)).iter_errors(ir), None):
+            return "schema"
+        ir = strip_nulls(ir)
+        text = generate(package, ir)
+        if check_wellformed(package, text):
+            return "checker"
+        back, problems = read_back(package, text)
+        if problems or back is None:
+            return "reader"
+        if validate_ir(back, package.metamodel):
+            return "metamodel"
+        for kind in ("objects", "relations"):
+            if sum(len(m.get(kind, [])) for m in back["models"]) < sum(len(m.get(kind, [])) for m in ir["models"]):
+                return "elements lost"
+        return ""
+    except Exception as exc:
+        return f"generator: {type(exc).__name__}"
+
+
+def like_a_table(rows) -> list[str]:
+    packages = {lang: load_package(Path("languages") / lang) for lang in LANGS}
+    for r in rows:
+        r["like_a"] = r["no_in"] = r["round0"]
+        if r["route"] == "B":
+            first = r["rounds"][0]
+            r["like_a"] = not checked_like_a(packages[r["language"]], first["reply"])
+            r["no_in"] = all(p.startswith("[in-") for p in first["problems"])
+    out = ["## Sensitivity: route B's first answer under the check route A gets (exploratory, after the runs)", "",
+           "Route B's JSON can break rules that have no counterpart in the target file, so its check is stricter: the 4EM and"
+           " rota packages have no containment (the IR field 'in' is offered all the same), and the 4EM reader assigns the"
+           " identifiers itself. 'without in-*' ignores containment messages; 'as route A' generates the file from the first"
+           " JSON and runs checker, reader and metamodel check on it, lost elements counting as a failure. Route A is"
+           " unchanged. The main measure stays the one fixed before the runs.", "",
+           "| language | model | runs | B valid round 0 | B without in-* | B as route A | A valid round 0 |", "|---|---|---|---|---|---|---|"]
+    for lang in LANGS:
+        for m in MODELS:
+            b, a = cell_rows(rows, lang, "B", m), cell_rows(rows, lang, "A", m)
+            out.append(f"| {lang} | {m} | {len(b)} | {sum(r['round0'] for r in b)} | {sum(r['no_in'] for r in b)} | "
+                       f"{sum(r['like_a'] for r in b)} | {sum(r['round0'] for r in a)} |")
+    out += [""]
+    out += mcnemar_table(rows, (("no_in", "without in-*"), ("like_a", "as route A")),
+                         "Sensitivity: A against B in round 0 under these two readings, McNemar")
+    out += mcnemar_table(rows, (("checked0", "checks alone"),),
+                         "Sensitivity: round 0 by the checks alone (the aborted run bpmn_A_glm/k05/1 passed them)")
+    return out
+
+
 def failures(rows) -> list[str]:
     out = ["## Runs not valid at the end", "", "| cell | scenario | rep | status | last problems |", "|---|---|---|---|---|"]
     for r in rows:
@@ -417,8 +496,13 @@ def main() -> None:
     lines += validity_table(main_rows) + cumulative_table(main_rows) + mcnemar_table(main_rows)
     lines += wilcoxon_table(main_rows, ("recall", "precision_judged"), "H4: A against B, content per scenario (mean of valid runs), Wilcoxon signed-rank")
     lines += cross_table(main_rows) + difficulty_table(main_rows) + weakness_table(main_rows)
-    lines += wilcoxon_table(main_rows, ("output", "seconds"), "H6: A against B, output tokens and seconds per run (scenario means of valid runs)",
-                            "Tokens compared within one LLM only (own tokenizers).")
+    both, stated = sum(r.get("both", 0) for r in main_rows), sum(r.get("statements", 0) for r in main_rows)
+    lines += wilcoxon_table(main_rows, ("precision_strict",), "Sensitivity: precision with contradictory statements counted as invented",
+                            f"{both} of {stated} statements are marked covered and invented at once; the main measure counts them as covered.")
+    lines += wilcoxon_table(main_rows, ("output", "seconds"), "H6: A against B, output tokens and seconds per run (scenario means of all runs)",
+                            "Tokens compared within one LLM only (own tokenizers); all rounds of a run. Seconds include waiting for the provider.")
+    lines += wilcoxon_table(main_rows, ("output0",), "Sensitivity: output tokens of the first answer only")
+    lines += like_a_table(main_rows)
     lines += ablation_table(main_rows, abl_rows)
     t1, o1 = error_tables(main_rows, "main runs")
     t2, o2 = error_tables(abl_rows, "ablation")
