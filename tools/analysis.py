@@ -3,8 +3,9 @@
 Scenario-level aggregation before every test: a scenario counts as valid when at least 2 of its 3 runs are;
 recall and precision are the mean over its valid runs, tokens and seconds over all its runs. A against B is paired
 by scenario, separately per language and LLM. Intervals are over scenarios too: the three runs of a scenario are not
-independent trials. 4EM facts with perspective 'cross' are left out of recall and precision and reported on their
-own. No scipy: the tests are small enough to compute exactly.
+independent trials. Stress scenarios are left out of every rate and test and shown only in the
+sensitivity tables. 4EM facts with perspective 'cross' and rota facts with 'expressible: false' are left out of
+recall and precision and reported on their own. No scipy: the tests are small enough to compute exactly.
 """
 
 from __future__ import annotations
@@ -117,12 +118,14 @@ def wilcoxon(diffs: list[float]) -> dict:
 
 
 def holm(ps: list[float | None]) -> list[float | None]:
-    idx = sorted((i for i, p in enumerate(ps) if p is not None), key=lambda i: ps[i])
+    """Adjusted p over the whole list; a cell without a test counts as a comparison (p 1) but gets no value."""
+    idx = sorted(range(len(ps)), key=lambda i: 1.0 if ps[i] is None else ps[i])
     out: list[float | None] = [None] * len(ps)
-    m, running = len(idx), 0.0
+    m, running = len(ps), 0.0
     for rank, i in enumerate(idx):
-        running = max(running, min(1.0, (m - rank) * ps[i]))
-        out[i] = running
+        if ps[i] is not None:
+            running = max(running, min(1.0, (m - rank) * ps[i]))
+            out[i] = running
     return out
 
 
@@ -138,7 +141,7 @@ def load_runs(spec_path: Path) -> list[dict]:
         meta = yaml.safe_load(meta_file.read_text(encoding="utf-8")) if meta_file.exists() else {}
         usage = protocol.get("usage_total") or {}
         row = {"cell": p.cell, "language": p.language, "route": p.route, "model": p.model, "scenario": p.scenario,
-               "rep": p.rep, "difficulty": meta.get("difficulty"), "ok": protocol["status"] == "ok",
+               "rep": p.rep, "difficulty": meta.get("difficulty"), "kind": meta.get("kind"), "ok": protocol["status"] == "ok",
                "status": protocol["status"], "repairs": protocol.get("repair_rounds", 0), "rounds": protocol.get("rounds") or [],
                "output": usage.get("output"), "seconds": protocol.get("seconds"), "folder": p.folder}
         row["checked0"] = bool(row["rounds"]) and not row["rounds"][0]["problems"]
@@ -156,7 +159,7 @@ def load_runs(spec_path: Path) -> list[dict]:
 def content_scores(j: dict, facts_file: Path) -> dict:
     raw = yaml.safe_load(facts_file.read_text(encoding="utf-8"))
     facts = raw.get("facts") or []
-    cross = {str(f["id"]) for f in facts if f.get("perspective") == "cross"}
+    cross = {str(f["id"]) for f in facts if f.get("perspective") == "cross" or f.get("expressible") is False}
     weak = {str(w["id"]) for w in raw.get("weaknesses") or []}
     present = {f["id"]: f["present"] for f in j["verdict"]["facts"]}
     def rec(ids):
@@ -251,8 +254,8 @@ def cumulative_table(rows) -> list[str]:
 
 def mcnemar_table(rows, fields=(("round0", "round 0"), ("ok", "final")), title=None) -> list[str]:
     out = [f"## {title or 'H1: A against B, valid yes/no per scenario (at least 2 of 3 runs), McNemar'}", "",
-           "b: only A valid, c: only B valid; concordant pairs do not enter (Fagerland et al. 2013). Holm over the cells"
-           " of one measure that have discordant pairs.", "",
+           "b: only A valid, c: only B valid; concordant pairs do not enter (Fagerland et al. 2013). Holm over the six"
+           " cells of one measure.", "",
            "| language | model | measure | scenarios | A valid | B valid | b | c | mid-p | asymptotic p | Holm mid-p |",
            "|---|---|---|---|---|---|---|---|---|---|---|"]
     for field, label in fields:
@@ -302,14 +305,52 @@ def wilcoxon_table(rows, fields, title, note="") -> list[str]:
 
 
 def cross_table(rows) -> list[str]:
-    out = ["## 4EM: recall with and without cross facts (runs)", "",
-           "Cross facts link sub-models; the 4EM package has no relation for them (scope same_model).", "",
-           "| route | model | runs | recall without cross | recall all facts | recall of cross facts |", "|---|---|---|---|---|---|"]
-    for route in "AB":
-        for m in MODELS:
-            rs = [r for r in rows if (r["language"], r["route"], r["model"]) == ("4em", route, m) and r.get("recall") is not None]
-            out.append(f"| {route} | {m} | {len(rs)} | {fmt(st.mean(r['recall'] for r in rs))} | "
-                       f"{fmt(st.mean(r['recall_all'] for r in rs))} | {fmt(st.mean(r['recall_cross'] for r in rs))} |")
+    out = ["## Facts left out of recall: 4EM cross facts, rota facts marked expressible: false (mean over runs)", "",
+           "Cross facts link sub-models, for which the 4EM package has no relation; the rota facts cannot be expressed in the language.", "",
+           "| language | route | model | runs | recall without them | recall all facts | recall of these facts |", "|---|---|---|---|---|---|---|"]
+    for lang in ("4em", "rota"):
+        for route in "AB":
+            for m in MODELS:
+                rs = [r for r in cell_rows(rows, lang, route, m) if r.get("recall") is not None and r["recall_cross"] is not None]
+                out.append(f"| {lang} | {route} | {m} | {len(rs)} | {fmt(st.mean(r['recall'] for r in rs))} | "
+                           f"{fmt(st.mean(r['recall_all'] for r in rs))} | {fmt(st.mean(r['recall_cross'] for r in rs))} |")
+    return out + [""]
+
+
+def case_table(rows) -> list[str]:
+    out = ["## 4EM by case: the Kolev scenarios are one case (MultiHeat) in three styles, each version contained in the next", "",
+           "Scenarios of one case are not independent, so the tests above overstate the 4EM evidence; this table carries no test.", "",
+           "| model | case | scenarios | round 0 valid, runs A | runs B | recall A | recall B | B-A |", "|---|---|---|---|---|---|---|---|"]
+    for m in MODELS:
+        a, b = cell_rows(rows, "4em", "A", m), cell_rows(rows, "4em", "B", m)
+        for case in ("MultiHeat", "own01"):
+            mine = lambda r: r["scenario"].startswith("k-") if case == "MultiHeat" else r["scenario"] == case
+            ra, rb = [r for r in a if mine(r)], [r for r in b if mine(r)]
+            ga, gb = by_scenario(ra, lambda r: 0)[0], by_scenario(rb, lambda r: 0)[0]
+            va, vb = [st.mean(scen_mean(v, "recall") for v in g.values()) for g in (ga, gb)]
+            out.append(f"| {m} | {case} | {len(ga)} | {sum(r['round0'] for r in ra)} of {len(ra)} | {sum(r['round0'] for r in rb)} of {len(rb)} | "
+                       f"{fmt(va)} | {fmt(vb)} | {fmt(vb - va)} |")
+    return out + [""]
+
+
+def set_sensitivity(rows) -> list[str]:
+    sets = (("all scenarios", lambda r: True), ("without stress (main)", lambda r: r["kind"] != "stress"),
+            ("without stress and weakness", lambda r: r["kind"] not in ("stress", "weakness")))
+    out = ["## Sensitivity: which scenarios count", "",
+           "The plan leaves stress scenarios out of rates; for weakness scenarios it says only that the kept weaknesses are measured.", "",
+           "| scenarios | language | model | n | round 0 b / c (only A / only B valid) | mid-p | Recall A | Recall B | p (Wilcoxon) |",
+           "|---|---|---|---|---|---|---|---|---|"]
+    for name, keep in sets:
+        for lang in LANGS:
+            for m in MODELS:
+                sel = [r for r in rows if keep(r)]
+                maj = {route: majority(cell_rows(sel, lang, route, m), "round0") for route in "AB"}
+                scen = sorted(set(maj["A"]) & set(maj["B"]))
+                b, c = sum(maj["A"][x] and not maj["B"][x] for x in scen), sum(maj["B"][x] and not maj["A"][x] for x in scen)
+                va, vb, _ = paired(sel, lang, m, "recall")
+                t = wilcoxon([y - x for x, y in zip(va, vb)])
+                out.append(f"| {name} | {lang} | {m} | {len(scen)} | {b} / {c} | {fp(mcnemar(b, c)['mid_p'])} | {fmt(st.mean(va))} | "
+                           f"{fmt(st.mean(vb))} | {fp(t['p'])} |")
     return out + [""]
 
 
@@ -350,7 +391,7 @@ def ablation_table(main_rows, abl_rows) -> list[str]:
     out = ["## Ablation: each left-out part against the full prompt (GLM, same 4 scenarios), Holm over the 3 comparisons", "",
            "With 4 paired scenarios the smallest two-sided exact p of the signed-rank test is 2/16 = 0.125, so no comparison"
            " can reach 0.05; the table is descriptive in effect. Valid runs per scenario as in the main matrix.", "",
-           "| language | route | measure | left out | scenarios | mean full | mean ablated | B-A median | exact p | Holm p | valid runs |",
+           "| language | route | measure | left out | scenarios | mean full | mean ablated | median ablated - full | exact p | Holm p | valid runs |",
            "|---|---|---|---|---|---|---|---|---|---|---|"]
     for lang in ("bpmn", "4em"):
         scen = sorted({r["scenario"] for r in abl_rows if r["language"] == lang})
@@ -440,6 +481,13 @@ def checked_like_a(package, reply: str) -> str:
         for kind in ("objects", "relations"):
             if sum(len(m.get(kind, [])) for m in back["models"]) < sum(len(m.get(kind, [])) for m in ir["models"]):
                 return "elements lost"
+        for m in ir["models"]:
+            linked = {r[end] for r in m["relations"] for end in ("from", "to")}
+            ids = {o["id"] for o in m["objects"]}
+            if package.name == "4em" and any(o.get("in") in ids and o["id"] not in linked for o in m["objects"]):
+                return "containment lost"
+            if package.name == "4em" and len({o["attributes"].get("name") or o["id"] for o in m["objects"]}) < len(m["objects"]):
+                return "duplicate name renamed"
         return ""
     except Exception as exc:
         return f"generator: {type(exc).__name__}"
@@ -448,26 +496,28 @@ def checked_like_a(package, reply: str) -> str:
 def like_a_table(rows) -> list[str]:
     packages = {lang: load_package(Path("languages") / lang) for lang in LANGS}
     for r in rows:
-        r["like_a"] = r["no_in"] = r["round0"]
+        r["like_a"] = r["like_a_strict"] = r["no_in"] = r["round0"]
         if r["route"] == "B":
             first = r["rounds"][0]
-            r["like_a"] = not checked_like_a(packages[r["language"]], first["reply"])
+            verdict = checked_like_a(packages[r["language"]], first["reply"])
+            r["like_a"] = verdict in ("", "containment lost", "duplicate name renamed")
+            r["like_a_strict"] = verdict == ""
             r["no_in"] = all(p.startswith("[in-") for p in first["problems"])
     out = ["## Sensitivity: route B's first answer under the check route A gets (exploratory, after the runs)", "",
-           "Route B's JSON can break rules that have no counterpart in the target file, so its check is stricter: the 4EM and"
-           " rota packages have no containment (the IR field 'in' is offered all the same), and the 4EM reader assigns the"
-           " identifiers itself. 'without in-*' ignores containment messages; 'as route A' generates the file from the first"
-           " JSON and runs checker, reader and metamodel check on it, lost elements counting as a failure. Route A is"
-           " unchanged. The main measure stays the one fixed before the runs.", "",
-           "| language | model | runs | B valid round 0 | B without in-* | B as route A | A valid round 0 |", "|---|---|---|---|---|---|---|"]
+           "The checks differ in both directions. Stricter on B: containment (the IR field 'in' is offered to every language, 4EM"
+           " and rota have none) and identifier uniqueness, which the target files cannot break. More lenient on B: constrained"
+           " JSON, normalised identifiers, renamed duplicate names. Round 0 is therefore no neutral measure of A against B."
+           " 'without in-*' ignores containment messages; 'as A' generates the file from the first JSON and runs checker, reader"
+           " and metamodel check; 'as A, nothing lost' also fails objects tied only by 'in' and names the generator had to rename.", "",
+           "| language | model | runs | B valid round 0 | B without in-* | B as A | B as A, nothing lost | A valid round 0 |", "|---|---|---|---|---|---|---|---|"]
     for lang in LANGS:
         for m in MODELS:
             b, a = cell_rows(rows, lang, "B", m), cell_rows(rows, lang, "A", m)
             out.append(f"| {lang} | {m} | {len(b)} | {sum(r['round0'] for r in b)} | {sum(r['no_in'] for r in b)} | "
-                       f"{sum(r['like_a'] for r in b)} | {sum(r['round0'] for r in a)} |")
+                       f"{sum(r['like_a'] for r in b)} | {sum(r['like_a_strict'] for r in b)} | {sum(r['round0'] for r in a)} |")
     out += [""]
-    out += mcnemar_table(rows, (("no_in", "without in-*"), ("like_a", "as route A")),
-                         "Sensitivity: A against B in round 0 under these two readings, McNemar")
+    out += mcnemar_table(rows, (("no_in", "without in-*"), ("like_a", "as A"), ("like_a_strict", "as A, nothing lost")),
+                         "Sensitivity: A against B in round 0 under these readings, McNemar")
     out += mcnemar_table(rows, (("checked0", "checks alone"),),
                          "Sensitivity: round 0 by the checks alone (the aborted run bpmn_A_glm/k05/1 passed them)")
     return out
@@ -482,6 +532,22 @@ def failures(rows) -> list[str]:
     return out + [""]
 
 
+def ablation_validity(main_rows, abl_rows) -> list[str]:
+    out = ["## Ablation: valid runs (GLM, 4 scenarios, 12 runs per cell)", "",
+           "| language | route | full round 0 | full final | " + " | ".join(f"{x} round 0 | {x} final" for x in ("noex", "nodesc", "nofid")) + " |",
+           "|---|---|---|---|---|---|---|---|---|---|"]
+    for lang in ("bpmn", "4em"):
+        scen = {r["scenario"] for r in abl_rows if r["language"] == lang}
+        for route in "AB":
+            full = [r for r in cell_rows(main_rows, lang, route, "glm") if r["scenario"] in scen]
+            cells = [f"{sum(r['round0'] for r in full)} | {sum(r['ok'] for r in full)}"]
+            for part in ("noex", "nodesc", "nofid"):
+                rs = [r for r in abl_rows if r["cell"] == f"{lang}_{route}_glm_{part}"]
+                cells.append(f"{sum(r['round0'] for r in rs)} | {sum(r['ok'] for r in rs)}")
+            out.append(f"| {lang} | {route} | " + " | ".join(cells) + " |")
+    return out + [""]
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--main", type=Path, default=Path("eval/main.yaml"))
@@ -489,28 +555,33 @@ def main() -> None:
     ap.add_argument("-o", "--out", type=Path, default=Path("eval/results/analysis.md"))
     args = ap.parse_args()
     main_rows, abl_rows = load_runs(args.main), load_runs(args.ablation)
+    core = [r for r in main_rows if r["kind"] != "stress"]
     lines = ["# Analysis of the main runs and the ablation", "",
-             f"Generated by `tools/analysis.py` from {len(main_rows)} main runs and {len(abl_rows)} ablation runs. "
-             "Recall and precision without 4EM cross facts; precision_judged is the main precision measure "
-             "(covered / (covered + invented)).", ""]
-    lines += validity_table(main_rows) + cumulative_table(main_rows) + mcnemar_table(main_rows)
-    lines += wilcoxon_table(main_rows, ("recall", "precision_judged"), "H4: A against B, content per scenario (mean of valid runs), Wilcoxon signed-rank")
-    lines += cross_table(main_rows) + difficulty_table(main_rows) + weakness_table(main_rows)
-    both, stated = sum(r.get("both", 0) for r in main_rows), sum(r.get("statements", 0) for r in main_rows)
-    lines += wilcoxon_table(main_rows, ("precision_strict",), "Sensitivity: precision with contradictory statements counted as invented",
+             f"Generated by `tools/analysis.py` from {len(main_rows)} main runs and {len(abl_rows)} ablation runs. Stress scenarios are"
+             f" left out of every rate and test ({len(core)} runs stay). 4EM cross facts and inexpressible rota facts do not count in"
+             " recall and precision; precision_judged is the main precision measure (covered / (covered + invented)).", "",
+             "Scenarios of 4EM are not independent: ten of them are one case in several versions. p-values there are no evidence for"
+             " twelve independent texts; see the table by case.", ""]
+    lines += validity_table(core) + cumulative_table(core) + mcnemar_table(core)
+    lines += wilcoxon_table(core, ("recall", "precision_judged"), "H4: A against B, content per scenario (mean of valid runs), Wilcoxon signed-rank")
+    lines += case_table(main_rows) + cross_table(core) + difficulty_table(core) + weakness_table(main_rows)
+    both, stated = sum(r.get("both", 0) for r in core), sum(r.get("statements", 0) for r in core)
+    lines += wilcoxon_table(core, ("precision_strict",), "Sensitivity: precision with contradictory statements counted as invented",
                             f"{both} of {stated} statements are marked covered and invented at once; the main measure counts them as covered.")
-    lines += wilcoxon_table(main_rows, ("output", "seconds"), "H6: A against B, output tokens and seconds per run (scenario means of all runs)",
+    lines += ["Contradictory statements per cell: " + "; ".join(f"{l} {r} {m}: {sum(x.get('both', 0) for x in cell_rows(core, l, r, m))}"
+              for l in LANGS for m in MODELS for r in "AB"), ""]
+    lines += wilcoxon_table(core, ("output", "seconds"), "H6: A against B, output tokens and seconds per run (scenario means of all runs)",
                             "Tokens compared within one LLM only (own tokenizers); all rounds of a run. Seconds include waiting for the provider.")
-    lines += wilcoxon_table(main_rows, ("output0",), "Sensitivity: output tokens of the first answer only")
-    lines += like_a_table(main_rows)
-    lines += ablation_table(main_rows, abl_rows)
-    t1, o1 = error_tables(main_rows, "main runs")
+    lines += wilcoxon_table(core, ("output0",), "Sensitivity: output tokens of the first answer only")
+    lines += like_a_table(core) + set_sensitivity(main_rows)
+    lines += ablation_validity(main_rows, abl_rows) + ablation_table(main_rows, abl_rows)
+    t1, o1 = error_tables(main_rows, "main runs (all scenarios)")
     t2, o2 = error_tables(abl_rows, "ablation")
     lines += t1 + t2 + failures(main_rows + abl_rows)
     if o1 + o2:
         lines += ["## Unclassified messages", ""] + [f"- {m[:160]}" for m in sorted(set(o1 + o2))[:30]] + [""]
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text("\n".join(lines), encoding="utf-8")
+    args.out.write_text("\n".join(lines), encoding="utf-8", newline="\n")
     print(f"{args.out}: {len(lines)} lines")
 
 

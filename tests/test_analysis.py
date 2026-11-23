@@ -38,3 +38,4 @@ def test_wilcoxon_smallest_p():
 
 def test_holm():
     assert holm([0.01, 0.04, 0.03]) == pytest.approx([0.03, 0.06, 0.06])
+    assert holm([0.01, None]) == [pytest.approx(0.02), None]  # untested cells still count as comparisons
