@@ -1,0 +1,9 @@
+# Size test: one much larger scenario per language, 2 routes x 2 LLMs x 2 repetitions = 24 runs.
+# Same settings as the main runs; no fact lists, so no judging.
+runs: runs/size
+scenarios: eval/scenarios-size
+repetitions: 2
+cells:
+  - {language: bpmn, route: [A, B], model: [glm, sonnet]}
+  - {language: 4em, route: [A, B], model: [glm, sonnet]}
+  - {language: rota, route: [A, B], model: [glm, sonnet]}

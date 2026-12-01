@@ -1,0 +1,33 @@
+id: size01
+kind: size
+origin: llm-generated
+generated_by: Claude Opus 5.5
+generated: 2026-12-01
+reviewed: true
+reviewed_on: 2026-12-01
+topic: "Building permit procedure at a municipal building control authority, from application to certificate of occupancy"
+license: CC BY 4.0
+words: 1621
+facts: null
+size:
+  purpose: "size test: much longer and more complex than the corpus (longest BPMN text 230 words); no fact list, measured are validity, repair rounds, element count, tokens, duration and truncated outputs"
+  roles: 11
+  external_parties: 1
+  activities_estimate: 95
+  decisions: 15
+  parallel_blocks: 5
+  loops: 7
+  end_outcomes: 4
+constructs: [exclusive decisions, one three-way decision, parallel split and join, rework loops, multiple end outcomes, message exchange with external party, waiting for a reply]
+notes:
+  - "Withdrawal is described twice (after the completeness request and after the request for amended plans) with the same steps; one shared end or two separate ends are both plausible."
+  - "After a request to the applicant, the Registry Office waits for the reply and branches on its content (withdrawal or documents); this can be modelled as an exclusive decision after a receive step or as a choice between two incoming messages."
+  - "The consolidated assessment is a single decision with three outcomes (permit, refusal, request for amended plans)."
+  - "The minor-works path refers forward to 'prepare a permit' and 'prepare a refusal'; these merge with the matching outcomes of the full review."
+  - "The amended-plans loop returns to the four-way consultation split, so the inner loop (structural queries) and the conditional heritage step run again as well."
+  - "The structural and environmental branches exchange messages with the applicant while the other branches of the consultation run at the same time."
+  - "Within the zoning branch, the Heritage Section returns its statement to the Zoning Section, a handover between two roles inside one parallel branch."
+  - "In the final checks, the Fire Safety Section reports to the Inspection Team, which compiles both results; the join lies before 'compiles the results', and the deficiency loop returns to the start of the two parallel checks."
+  - "The Registry Office forwards the notice of completion to two recipients in one step."
+  - "The Head of Building Control reviews and signs the refusal notice without a described rejection outcome, unlike the permit draft review, which has a loop."
+  - "Receiving the notice of construction start and the notice of completion are waits for messages in the middle of the flow (receive step or intermediate message catch)."

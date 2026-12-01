@@ -1,0 +1,31 @@
+id: "size01"
+kind: "size"
+scenario_title: "Velmont Cycles: regional maker of electric cargo bikes, from product development to fleet service"
+source: "own"
+language: "en"
+origin: "llm-generated (Claude Opus 5.5)"
+generated: 2026-12-01
+reviewed: true
+reviewed_on: 2026-12-01
+words: 3294
+facts: null
+size:
+  purpose: "size test: clearly longer and richer than the corpus (longest 4EM text 1359 words without headings); no fact list, measured are validity, repair rounds, element count, tokens, duration and truncated outputs"
+  goals: 17
+  problems: 9
+  actors_roles_units_resources: 39
+  processes: 6
+  process_steps: 41
+  technical_components: 17
+  product_parts_features: 27
+  concepts: 29
+notes:
+  - "Controlled style with the six sub-model headings GM, ARM, BPM, TRM, PM, CM as plain lines, like k-c4; bullets only for business rules and concepts."
+  - "Counts are by hand from the text. goals: 2 top-level goals and 15 sub-goals. problems: 5 problems and 4 stated causes; not counted there are 1 opportunity, 1 constraint and 4 business rules. actors_roles_units_resources: 13 organisational units including the company, 15 roles, 6 external actors (frame supplier, battery supplier, carrier, customer with its two kinds), 5 resources. process_steps: 41 sub-processes across the 6 processes, 7 of them external. technical_components: 17 components; 5 requirements not counted. product_parts_features: 5 products and variants, 13 parts and service modules (the current and the new sealed motor connector counted separately), 9 features. concepts: 27 bullets plus the two kinds of customer."
+  - "Sub-goal 12 both refines sub-goal 1 and supports sub-goal 11; a modeller may draw it once or twice."
+  - "Business rules sit in GM as a bullet list, each tied to a goal or a process step; a modeller must decide whether they become goal-model rules or annotations of processes."
+  - "The Hauler variants (Family, Pro) can be read as specialisations or as parts of the Hauler; Fleet Care consists of service modules and of the product Hauler Pro."
+  - "The telematics module is a product part (PM) and also the data source of the telematics server (TRM); the online configurator is a part of the web shop and the subject of a problem cause in GM."
+  - "Process links across processes: 'order fleet bikes' feeds an order into the order-to-delivery process at 'check configuration'; pre-assembled frames from frame preparation feed 'assemble bike'; fleet report and warranty statistics feed 'collect requirements'."
+  - "Two loops: field test back to prototype design, and rework back to the end-of-line test; 'plan production' takes the delivery schedule only for large commercial orders."
+  - "Information sets in BPM (order, test protocol, leasing contract and others) share their names with CM concepts; the text does not state the link, as in k-c4."

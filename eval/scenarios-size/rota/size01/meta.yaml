@@ -1,0 +1,30 @@
+id: size01
+kind: size
+origin: llm-generated
+generated_by: Claude Opus 5.5
+generated: 2026-12-01
+reviewed: true
+reviewed_on: 2026-12-01
+topic: "Volunteer fire brigade: six rotations (every 3 days, weekly, two-weekly, monthly, two-monthly, three-monthly), nine fixed duties, ten absences with covers and skips"
+license: CC BY 4.0
+words: 1072
+facts: null
+size:
+  purpose: "size test: much longer and richer than the corpus (longest rota text 200 words); no fact list, measured are validity, repair rounds, element count, tokens, duration and truncated outputs"
+  members: 16
+  duties: 20
+  rotations: 6
+  fixed_assignments: 9
+  absences: 10
+  covers: 12
+  skips: 7
+constructs: [arrangement, member, member-only-cover, duty, duty-weekdays, rotation, day-unit, week-unit, month-arithmetic, assign, absence, one-day-absence, cover-rotation, cover-by-outsider, cover-duty, skip, lapse, R8, R9, R10, R11, R12, R13, R14, R15, R16, R17]
+notes:
+  - "Intended duties (20): station week = breathing apparatus (monday), siren (saturday), engine bay (no day); vehicle fortnight = fire engine check (tyres, fuel and pump as one duty, wednesday), water tanker (wednesday); hoses and ladders as two duties; first aid kits and refresher evening as two duties; pager; hydrants. Fixed (9): meetings and incident reports (Margaret), logbook (Owen), radios (Rashid), uniforms (Nadia), website (Hannah), generator (Tom), training records (Ingrid), defibrillator on sunday (Kwame). The text names it as one check with tyres, fuel and pump in brackets."
+  - "Ellis is a member with no rotation and no fixed duty; he appears only as cover (Priya's station week); the text limits his offer to this one cover. Luca covers Fatima's station week although he is not in that rotation; Owen covers Tom's vehicle fortnight although he is not in that rotation. Both are valid (R13 only needs the absent member in the rotation)."
+  - "Rotation starts: station week 2027-01-04 every 1 week; vehicle 2027-01-06 every 2 weeks; hoses 2027-02-01 every 1 month; first aid 2027-01-01 every 3 months; pager 2027-01-01 every 3 days; hydrants 2027-01-31 every 2 months (turns 2027-03-31, 2027-05-31, 2027-07-31, 2027-09-30, 2027-11-30). The text states the 31 March and 31 May starts to anchor the month arithmetic."
+  - "Covers are whole turns, as in the language: Nadia covers Kwame's hydrant turn 2027-09-30 to 2027-11-29 although his absence is only 4 to 17 October; Fatima covers Margaret's first aid quarter 2027-04-01 to 2027-06-30; Owen covers Tom's fortnight 2027-07-21 to 2027-08-03; Luca covers Fatima's station week 2027-07-05 to 2027-07-11 for a one-day absence. The text names the whole turn for Fatima and Nadia."
+  - "Skips stated in the text (7, as absence without cover for a rotation the member is in): Margaret pager, Dmitri station week, Rashid vehicle, Hannah station week, Hannah hoses, Ingrid (December) vehicle, Ingrid (December) hydrants. Six take effect (Hannah's station week has no turn in her absence). Pager: Owen takes the turns from 2027-04-10, 04-16 and 04-22. Other absences without a stated cover for a rotation (Tom and Kwame station week, Fatima first aid, Ingrid in February) need no extra element and have no effect."
+  - "Hannah's website lapses from 14 June to 4 July 2027 (fixed duty, no cover). Turns that overlap an absence are skipped as a whole: Hannah's hose month June 2027 goes to Bea; Ingrid's hydrant turn from 2027-11-30 and her vehicle fortnight from 2027-12-08 are skipped although they overlap her absence only in part."
+  - "Reasons for absences (course, hospital, wedding, holiday) and Ellis's retirement are narrative only and not modelled. Margaret, Owen and Luca being called officers carries no modelling content."
+  - "R9, R10, R12, R13, R14, R15, R16, R17 hold; all dates valid (R8); no repeated weekday (R11)."
