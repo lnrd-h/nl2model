@@ -31,9 +31,10 @@ Source: `github.com/humam-kourani/EvaluatingLLMsProcessModeling`, folder
 `ground_truth/ground_truth_process_descriptions`, commit `0a0f8cb` (2024-11-13), fetched
 2026-10-26. The folder holds three length variants per process (`short`, `med`, `long`); the 79 to
 230 word range cited in the paper is the `long` set, so all ten texts come from there. The
-repository states no license: the texts are used unchanged as test input only and are cited, not
-reprinted. Each `scenario.md` is byte-identical to the upstream file (git blob hash in
-`meta.yaml`).
+repository states no license, so the texts are not included here, and their fact lists carry no
+`evidence` spans. `uv run python tools/fetch_kourani.py` downloads the texts from the pinned commit
+and checks each against the git blob hash in `meta.yaml`; the result is byte-identical to the
+files the runs used.
 
 Selection: the 20 texts cluster between 79 and 99 words (15 of them), five are longer (109 to
 230). The ten chosen cover the whole range (79, 88, 92, 97, 99, 109, 126, 162, 219, 230) and each
@@ -82,7 +83,7 @@ missing step is in `not_in_text`; the weakness is kept if the model has the path
 - Order facts rest on explicit markers (then, after, once, before, finally) or, for lists of
   steps in one sentence, on the order of the list. Where the text leaves the order open, there is
   no order fact.
-- Every `evidence` is a verbatim span of `scenario.md`, curly apostrophes included.
+- Every `evidence` (own scenarios only) is a verbatim span of `scenario.md`, curly apostrophes included.
 - `not_in_text` lists what a model plausibly adds from general knowledge: missing negative paths,
   notifications, payments, limits on loops.
 

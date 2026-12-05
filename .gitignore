@@ -17,3 +17,6 @@ runs/
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# Kourani et al. texts, no license; tools/fetch_kourani.py restores them
+eval/scenarios/bpmn/k*/scenario.md

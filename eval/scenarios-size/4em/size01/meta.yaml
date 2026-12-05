@@ -4,6 +4,7 @@ scenario_title: "Velmont Cycles: regional maker of electric cargo bikes, from pr
 source: "own"
 language: "en"
 origin: "llm-generated (Claude Opus 5.5)"
+license: "CC BY 4.0"
 generated: 2026-12-01
 reviewed: true
 reviewed_on: 2026-12-01

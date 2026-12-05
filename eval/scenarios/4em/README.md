@@ -8,7 +8,8 @@ model against (recall, precision, kept weaknesses).
 
 Source of the Kolev texts: `scenarios_controlled.pdf`, `scenarios_organized.pdf`,
 `scenarios_tangled.pdf` in Kolev et al. 2026, dataset Zenodo
-10.5281/zenodo.17195451, licensed CC BY 4.0. Texts are unchanged.
+10.5281/zenodo.17195451, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Wording unchanged;
+line breaks, hyphenation and bullets normalised as described under Notes.
 
 ## Layout
 
