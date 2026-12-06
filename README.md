@@ -62,7 +62,7 @@ logs and the rota specification are in German.
 ## License
 
 Code: MIT, see `LICENSE`. Own scenarios, the fact lists of own and Kolev scenarios, and the
-results: CC BY 4.0. The fact lists for k01 to k10 describe third-party texts without a license;
+results: CC BY 4.0. The fact lists of the BPMN scenarios k01 to k10 describe third-party texts without a license;
 no license is granted for them. The 4EM scenario
 texts are from Kolev et al. 2026 (Zenodo 10.5281/zenodo.17195451, CC BY 4.0); the BPMN XML
 schemas are from the OMG (omg.org/spec/BPMN).
