@@ -1,4 +1,4 @@
-"""Statistics for the main runs and the ablation (hypotheses H1 to H6).
+"""Statistics for the main runs and the ablation, against the expectations listed in EXPECTATIONS.
 
 Scenario-level aggregation before every test: a scenario counts as valid when at least 2 of its 3 runs are;
 recall and precision are the mean over its valid runs, tokens and seconds over all its runs. A against B is paired
@@ -9,6 +9,14 @@ recall and precision and reported on their own. No scipy: the tests are small en
 """
 
 from __future__ import annotations
+
+EXPECTATIONS = [
+    "H1: route B's first answer is valid more often than route A's, most clearly for 4EM.",
+    'H2: the gap shrinks in the repair loop, with most of the gain in round 1.',
+    'H4: route B reaches a higher mean recall than route A, and the gap grows with difficulty.',
+    'H5: built-in weaknesses are partly smoothed over on both routes.',
+    'H6: route A produces more output tokens than route B.',
+]
 
 import argparse
 import itertools
@@ -337,7 +345,7 @@ def set_sensitivity(rows) -> list[str]:
     sets = (("all scenarios", lambda r: True), ("without stress (main)", lambda r: r["kind"] != "stress"),
             ("without stress and weakness", lambda r: r["kind"] not in ("stress", "weakness")))
     out = ["## Sensitivity: which scenarios count", "",
-           "The plan leaves stress scenarios out of rates; for weakness scenarios it says only that the kept weaknesses are measured.", "",
+           "Stress scenarios are left out of the rates by design. Weakness scenarios count in the main rates; the last block leaves them out too.", "",
            "| scenarios | language | model | n | round 0 b / c (only A / only B valid) | mid-p | Recall A | Recall B | p (Wilcoxon) |",
            "|---|---|---|---|---|---|---|---|---|"]
     for name, keep in sets:
@@ -561,7 +569,8 @@ def main() -> None:
              f" left out of every rate and test ({len(core)} runs stay). 4EM cross facts and inexpressible rota facts do not count in"
              " recall and precision; precision_judged is the main precision measure (covered / (covered + invented)).", "",
              "Scenarios of 4EM are not independent: ten of them are one case in several versions. p-values there are no evidence for"
-             " twelve independent texts; see the table by case.", ""]
+             " twelve independent texts; see the table by case.", "",
+             "Expectations checked below (the import rate is in `import_bpmn.md`):", ""] + [f"- {e}" for e in EXPECTATIONS] + [""]
     lines += validity_table(core) + cumulative_table(core) + mcnemar_table(core)
     lines += wilcoxon_table(core, ("recall", "precision_judged"), "H4: A against B, content per scenario (mean of valid runs), Wilcoxon signed-rank")
     lines += case_table(main_rows) + cross_table(core) + difficulty_table(core) + weakness_table(main_rows)

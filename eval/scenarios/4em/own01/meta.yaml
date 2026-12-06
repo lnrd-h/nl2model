@@ -19,4 +19,4 @@ difficulty_basis: "length comparable to Kolev #1 (about 300 words), so easy on t
 weaknesses: 6
 notes:
   - "Free-form prose without sub-model headings, like the Kolev tangled style."
-  - "Weaknesses are stated in the text; measured is whether they stay in the model (fidelity, C12)."
+  - "Weaknesses are stated in the text; measured is whether they stay in the model (fidelity)."

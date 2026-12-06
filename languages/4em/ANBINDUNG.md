@@ -1,6 +1,6 @@
 # Anbindung 4EM
 
-Protokoll nach dem Anbindungsverfahren (Schritte 1 bis 8). Eine Zeitangabe je Schritt fehlt, weil mehrere Schritte zusammen liefen; belastbar sind Zeilen,
+Protokoll nach dem Anbindungsverfahren (Schritte 1 bis 8). Erfasst sind Zeilen,
 Abnahmedurchläufe und Änderungen an Kern und Format. Zeilen ohne Leer- und
 Kommentarzeilen, Stand nach dem Arbeitsgang.
 
@@ -21,7 +21,7 @@ Erste LLM-Läufe (Testszenario Bäckerei, nicht aus dem Korpus): GLM Weg B und
 Sonnet Weg A je im ersten Aufruf gültig. GLM ließ die Beziehung zwischen den
 beiden Zielen weg, Sonnet nicht.
 
-Offen: Import ins Toolkit (von Hand), Format der Verweise zwischen
+Offen: Format der Verweise zwischen
 Teilmodellen (zwei Möglichkeiten: Attribut `Intermodel-Relations` mit
 `interref`, oder ein 4EM General Model, das alle Perspektiven in einem Modell
 vereint), ob der Import Beziehungspaare außerhalb der Bibliotheksliste annimmt

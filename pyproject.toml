@@ -1,10 +1,11 @@
 [project]
 name = "nl2model"
-version = "0.1.0"
+version = "1.0.0"
 description = "Language-independent LLM-based model generation from natural language (prototype)"
 authors = [
-    { name = "Lennard", email = "175160015+lennard-h@users.noreply.github.com" }
+    { name = "Lennard" }
 ]
+license = "MIT"
 requires-python = ">=3.14"
 dependencies = [
     "httpx>=0.28.1",

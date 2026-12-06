@@ -1,7 +1,7 @@
 # Anbindung BPMN
 
 Protokoll nach dem Anbindungsverfahren (Schritte 1 bis 8). Eine Zeile je
-Arbeitsgang, laufend geführt. Eine Zeitangabe je Schritt fehlt, weil mehrere Schritte zusammen liefen; belastbar sind Zeilen, Abnahmedurchläufe und
+Arbeitsgang, laufend geführt. Erfasst sind Zeilen, Abnahmedurchläufe und
 Änderungen an Kern und Format.
 
 Zeilen: ohne Leer- und Kommentarzeilen, Stand nach dem Arbeitsgang.

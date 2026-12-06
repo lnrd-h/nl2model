@@ -3,7 +3,7 @@
 Protokoll nach dem Anbindungsverfahren (Schritte 1 bis 8), laufend geführt. Angebunden gegen den
 eingefrorenen Stand `freeze-1` (Paketformat 1). Die Spezifikation entstand vorher und getrennt,
 ohne Kenntnis des Paketformats (`spec/rota/SPEZIFIKATION.md`, Commit 1176a62); hier beginnt die
-Anbindung. Eine Zeitangabe je Schritt fehlt, weil mehrere Schritte zusammen liefen; belastbar sind Zeilen
+Anbindung. Erfasst sind Zeilen
 (`tools/count_lines.py`), Abnahmedurchläufe und Änderungen an Kern und Format.
 
 | Datum | Schritt | Zeilen je Bestandteil | Abnahme | Änderung am Kern | Änderung am Format | Bemerkung |
