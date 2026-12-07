@@ -2,8 +2,8 @@
 
 Turns a scenario described in natural language into a model file for a target modelling
 language, using an LLM. Everything language-specific lives in a language package; the core
-contains no language-specific code. Packages included: BPMN 2.0, 4EM (ADL import into the ADOxx
-4EM toolkit) and rota, a small textual language.
+contains no language-specific code. Packages included: BPMN 2.0, 4EM (For Enterprise Modelling, as ADL
+import into the ADOxx 4EM toolkit) and rota, a small textual language.
 
 Two routes per run:
 
@@ -21,6 +21,8 @@ Python 3.14 with [uv](https://docs.astral.sh/uv/), Node.js for the BPMN layout.
 uv sync
 npm install --prefix languages/bpmn/layout
 ```
+
+Without the npm step the BPMN package check and its test fail; 4EM and rota do not need it.
 
 API keys in `.env` (template `.env.example`): `OPENROUTER_API_KEY`, `ANTHROPIC_API_KEY`,
 `DEEPSEEK_API_KEY` (judge).
@@ -57,12 +59,14 @@ Each package was built in the same eight steps, logged in `languages/<name>/ANBI
 syntax, 6 examples, 7 acceptance by the package checker, 8 the log itself. `F<n>` in a log row
 names a decision on the package format, described in that row. The tag `freeze-1` marks the core
 before the rota package was added; later core changes are listed in `NACH-EINFRIEREN.md`. These
-logs and the rota specification are in German.
+logs, `NACH-EINFRIEREN.md` and the rota specification are in German.
 
 ## License
 
-Code: MIT, see `LICENSE`. Own scenarios, the fact lists of own and Kolev scenarios, and the
-results: CC BY 4.0. The fact lists of the BPMN scenarios k01 to k10 describe third-party texts without a license;
-no license is granted for them. The 4EM scenario
-texts are from Kolev et al. 2026 (Zenodo 10.5281/zenodo.17195451, CC BY 4.0); the BPMN XML
-schemas are from the OMG (omg.org/spec/BPMN).
+Code and documentation: MIT, see `LICENSE`, unless stated otherwise. Own scenarios, the fact
+lists of own and Kolev scenarios, and the results: CC BY 4.0. The fact lists of the BPMN
+scenarios k01 to k10 describe third-party texts without a license; no license is granted for
+them, nor for the lines of the hand-rating files in `eval/pilot/` and `eval/spotcheck/` that
+quote them. The 4EM scenario texts are from Kolev et al. 2026 (Zenodo 10.5281/zenodo.17195451,
+CC BY 4.0). The BPMN XML schemas in `languages/bpmn/checks/xsd/` are unchanged files of the OMG
+(omg.org/spec/BPMN) and not covered by the MIT license.

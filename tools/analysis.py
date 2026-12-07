@@ -570,7 +570,7 @@ def main() -> None:
              " recall and precision; precision_judged is the main precision measure (covered / (covered + invented)).", "",
              "Scenarios of 4EM are not independent: ten of them are one case in several versions. p-values there are no evidence for"
              " twelve independent texts; see the table by case.", "",
-             "Expectations checked below (the import rate is in `import_bpmn.md`):", ""] + [f"- {e}" for e in EXPECTATIONS] + [""]
+             "Expectations checked below (H3, importability, is checked in `import_bpmn.md`):", ""] + [f"- {e}" for e in EXPECTATIONS] + [""]
     lines += validity_table(core) + cumulative_table(core) + mcnemar_table(core)
     lines += wilcoxon_table(core, ("recall", "precision_judged"), "H4: A against B, content per scenario (mean of valid runs), Wilcoxon signed-rank")
     lines += case_table(main_rows) + cross_table(core) + difficulty_table(core) + weakness_table(main_rows)
