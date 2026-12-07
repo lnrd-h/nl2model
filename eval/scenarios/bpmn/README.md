@@ -1,8 +1,10 @@
 # BPMN evaluation corpus
 
 14 scenarios: 10 process descriptions from the benchmark of Kourani et al. 2025 and 4 own
-scenarios (2 weakness, 2 stress). Each folder holds `scenario.md` (the input text),
-`facts.yaml` (the fact list the judge checks against) and `meta.yaml` (source, size, difficulty).
+scenarios (2 weakness, 2 stress). Each folder holds `facts.yaml` (the fact list the judge checks
+against) and `meta.yaml` (source, size, difficulty). The own scenarios also hold `scenario.md`
+(the input text). For k01 to k10 it is not included, `tools/fetch_kourani.py` restores it (see
+Kourani texts below).
 Difficulty follows the fact count, fixed before the runs: easy up to 25, medium 26 to 35,
 hard above 35 (recalibrated 26.10.2026 for atomic facts, as in `meta.yaml`).
 
@@ -119,4 +121,5 @@ Ambiguities a judge will meet; the fact lists do not resolve them, they only sta
 ## Validation
 
 All evidence spans, fact ids, weakness references and the `words`, `facts` and `difficulty`
-values in `meta.yaml` were checked by script against `scenario.md` and `facts.yaml`.
+values in `meta.yaml` were checked by script against `scenario.md` (for k01 to k10 the fetched
+texts) and `facts.yaml`.
